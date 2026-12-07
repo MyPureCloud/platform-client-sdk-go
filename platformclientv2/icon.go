@@ -7,11 +7,11 @@ import (
 	"strings"
 )
 
-// Icon - The icon for the launcher button
+// Icon - An icon used in messenger configuration
 type Icon struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// Url - Icon URL for the launcher button
+	// Url - URL for the icon image
 	Url *string `json:"url,omitempty"`
 }
 

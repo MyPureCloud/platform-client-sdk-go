@@ -266,8 +266,6 @@ func (a SpeechTextAnalyticsApi) DeleteSpeechandtextanalyticsProgram(programId st
 // DeleteSpeechandtextanalyticsReprocessingJob invokes DELETE /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}
 //
 // Delete a Speech & Text Analytics Reprocessing job by Id
-//
-// Preview: DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 func (a SpeechTextAnalyticsApi) DeleteSpeechandtextanalyticsReprocessingJob(jobId string) (*APIResponse, error) {
 	var httpMethod = "DELETE"
 	// create path and map variables
@@ -2640,8 +2638,6 @@ func (a SpeechTextAnalyticsApi) GetSpeechandtextanalyticsProgramsUnpublished(nex
 // GetSpeechandtextanalyticsReprocessingJob invokes GET /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}
 //
 // Get a Speech & Text Analytics reprocess job by id
-//
-// Preview: GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 func (a SpeechTextAnalyticsApi) GetSpeechandtextanalyticsReprocessingJob(jobId string) (*Reprocessjobresponse, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
@@ -2724,8 +2720,6 @@ func (a SpeechTextAnalyticsApi) GetSpeechandtextanalyticsReprocessingJob(jobId s
 // GetSpeechandtextanalyticsReprocessingJobInteractions invokes GET /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}/interactions
 //
 // Get a Speech & Text Analytics Reprocessing interactions statuses by job id
-//
-// Preview: GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 func (a SpeechTextAnalyticsApi) GetSpeechandtextanalyticsReprocessingJobInteractions(jobId string) (*Reprocessinteractionsbyjobidresponse, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
@@ -2808,8 +2802,6 @@ func (a SpeechTextAnalyticsApi) GetSpeechandtextanalyticsReprocessingJobInteract
 // GetSpeechandtextanalyticsReprocessingJobs invokes GET /api/v2/speechandtextanalytics/reprocessing/jobs
 //
 // Get the list of Speech & Text Analytics reprocess jobs
-//
-// Preview: GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 func (a SpeechTextAnalyticsApi) GetSpeechandtextanalyticsReprocessingJobs(pageSize int, pageNumber int, sortOrder string, name string) (*Reprocessjobentitylistingresponse, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
@@ -4540,8 +4532,6 @@ func (a SpeechTextAnalyticsApi) PostSpeechandtextanalyticsProgramsPublishjobs(bo
 // PostSpeechandtextanalyticsReprocessingJobs invokes POST /api/v2/speechandtextanalytics/reprocessing/jobs
 //
 // Create a Speech & Text Analytics reprocess job.
-//
-// Preview: PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 func (a SpeechTextAnalyticsApi) PostSpeechandtextanalyticsReprocessingJobs(body Createreprocessjobrequest) (*Reprocessjobresponse, *APIResponse, error) {
 	var httpMethod = "POST"
 	// create path and map variables

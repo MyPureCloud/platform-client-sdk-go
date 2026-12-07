@@ -10,7 +10,13 @@ import (
 // Automatedanswer
 type Automatedanswer struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
-	SetFieldNames map[string]bool `json:"-"`}
+	SetFieldNames map[string]bool `json:"-"`
+	// AnswerId - Answer ID automatically selected by the system
+	AnswerId *string `json:"answerId,omitempty"`
+
+	// VarType - Answer type automatically selected by the system
+	VarType *string `json:"type,omitempty"`
+}
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
 func (o *Automatedanswer) SetField(field string, fieldValue interface{}) {
@@ -74,8 +80,16 @@ func (o Automatedanswer) MarshalJSON() ([]byte, error) {
 	_  = timeutil.Timedelta{}
 	type Alias Automatedanswer
 	
-	return json.Marshal(&struct { Alias
-	}{ Alias:    (Alias)(o),
+	return json.Marshal(&struct { 
+		AnswerId *string `json:"answerId,omitempty"`
+		
+		VarType *string `json:"type,omitempty"`
+		Alias
+	}{ 
+		AnswerId: o.AnswerId,
+		
+		VarType: o.VarType,
+		Alias:    (Alias)(o),
 	})
 }
 
@@ -86,6 +100,14 @@ func (o *Automatedanswer) UnmarshalJSON(b []byte) error {
 		return err
 	}
 	
+	if AnswerId, ok := AutomatedanswerMap["answerId"].(string); ok {
+		o.AnswerId = &AnswerId
+	}
+    
+	if VarType, ok := AutomatedanswerMap["type"].(string); ok {
+		o.VarType = &VarType
+	}
+    
 
 	return nil
 }

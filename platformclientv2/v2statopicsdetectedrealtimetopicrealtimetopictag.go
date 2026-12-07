@@ -25,9 +25,6 @@ type V2statopicsdetectedrealtimetopicrealtimetopictag struct {
 
 	// MatchedTranscript
 	MatchedTranscript *string `json:"matchedTranscript,omitempty"`
-
-	// Confidence
-	Confidence *int `json:"confidence,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -102,8 +99,6 @@ func (o V2statopicsdetectedrealtimetopicrealtimetopictag) MarshalJSON() ([]byte,
 		TopicPhrase *string `json:"topicPhrase,omitempty"`
 		
 		MatchedTranscript *string `json:"matchedTranscript,omitempty"`
-		
-		Confidence *int `json:"confidence,omitempty"`
 		Alias
 	}{ 
 		TopicId: o.TopicId,
@@ -115,8 +110,6 @@ func (o V2statopicsdetectedrealtimetopicrealtimetopictag) MarshalJSON() ([]byte,
 		TopicPhrase: o.TopicPhrase,
 		
 		MatchedTranscript: o.MatchedTranscript,
-		
-		Confidence: o.Confidence,
 		Alias:    (Alias)(o),
 	})
 }
@@ -148,11 +141,6 @@ func (o *V2statopicsdetectedrealtimetopicrealtimetopictag) UnmarshalJSON(b []byt
 		o.MatchedTranscript = &MatchedTranscript
 	}
     
-	if Confidence, ok := V2statopicsdetectedrealtimetopicrealtimetopictagMap["confidence"].(float64); ok {
-		ConfidenceInt := int(Confidence)
-		o.Confidence = &ConfidenceInt
-	}
-	
 
 	return nil
 }

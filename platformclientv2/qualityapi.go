@@ -2035,7 +2035,7 @@ func (a QualityApi) GetQualityFormVersions(formId string, pageSize int, pageNumb
 // Get the list of evaluation forms. If you set \"expand=publishHistory\", then you will be able to get published versions for each corresponding evaluation form.
 //
 // Deprecated: GetQualityForms is deprecated
-func (a QualityApi) GetQualityForms(pageSize int, pageNumber int, sortBy string, nextPage string, previousPage string, expand string, name string, sortOrder string) (*Evaluationformresponseentitylisting, *APIResponse, error) {
+func (a QualityApi) GetQualityForms(pageSize int, pageNumber int, sortBy string, nextPage string, previousPage string, expand string, name string, sortOrder string, evaluationFormType string) (*Evaluationformresponseentitylisting, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
 	path := a.Configuration.BasePath + "/api/v2/quality/forms"
@@ -2077,6 +2077,8 @@ func (a QualityApi) GetQualityForms(pageSize int, pageNumber int, sortBy string,
 	queryParams["name"] = a.Configuration.APIClient.ParameterToString(name, "")
 	
 	queryParams["sortOrder"] = a.Configuration.APIClient.ParameterToString(sortOrder, "")
+	
+	queryParams["evaluationFormType"] = a.Configuration.APIClient.ParameterToString(evaluationFormType, "")
 	
 
 	// Find an replace keys that were altered to avoid clashes with go keywords 
@@ -2299,7 +2301,7 @@ func (a QualityApi) GetQualityFormsEvaluationVersions(formId string, pageSize in
 // Get the list of evaluation forms
 //
 // By default, \&quot;published\&quot; field is always returned as false for all evaluation forms. If you set \&quot;expand&#x3D;publishHistory\&quot;, then you will be able to get published versions for each corresponding evaluation form. In addition, \&quot;questionGroups\&quot;, the detailed information about evaluation form, is not returned. We will enhance this field in a future release.
-func (a QualityApi) GetQualityFormsEvaluations(pageSize int, pageNumber int, sortBy string, nextPage string, previousPage string, expand string, name string, sortOrder string) (*Evaluationformresponseentitylisting, *APIResponse, error) {
+func (a QualityApi) GetQualityFormsEvaluations(pageSize int, pageNumber int, sortBy string, nextPage string, previousPage string, expand string, name string, sortOrder string, evaluationFormType string) (*Evaluationformresponseentitylisting, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
 	path := a.Configuration.BasePath + "/api/v2/quality/forms/evaluations"
@@ -2341,6 +2343,8 @@ func (a QualityApi) GetQualityFormsEvaluations(pageSize int, pageNumber int, sor
 	queryParams["name"] = a.Configuration.APIClient.ParameterToString(name, "")
 	
 	queryParams["sortOrder"] = a.Configuration.APIClient.ParameterToString(sortOrder, "")
+	
+	queryParams["evaluationFormType"] = a.Configuration.APIClient.ParameterToString(evaluationFormType, "")
 	
 
 	// Find an replace keys that were altered to avoid clashes with go keywords 
@@ -3243,7 +3247,7 @@ func (a QualityApi) GetQualityPublishedform(formId string) (*Evaluationformrespo
 // Get the published evaluation forms.
 //
 // Deprecated: GetQualityPublishedforms is deprecated
-func (a QualityApi) GetQualityPublishedforms(pageSize int, pageNumber int, name string, onlyLatestPerContext bool) (*Evaluationformresponseentitylisting, *APIResponse, error) {
+func (a QualityApi) GetQualityPublishedforms(pageSize int, pageNumber int, name string, onlyLatestPerContext bool, evaluationFormType string) (*Evaluationformresponseentitylisting, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
 	path := a.Configuration.BasePath + "/api/v2/quality/publishedforms"
@@ -3277,6 +3281,8 @@ func (a QualityApi) GetQualityPublishedforms(pageSize int, pageNumber int, name 
 	queryParams["name"] = a.Configuration.APIClient.ParameterToString(name, "")
 	
 	queryParams["onlyLatestPerContext"] = a.Configuration.APIClient.ParameterToString(onlyLatestPerContext, "")
+	
+	queryParams["evaluationFormType"] = a.Configuration.APIClient.ParameterToString(evaluationFormType, "")
 	
 
 	// Find an replace keys that were altered to avoid clashes with go keywords 
@@ -3409,7 +3415,7 @@ func (a QualityApi) GetQualityPublishedformsEvaluation(formId string) (*Evaluati
 // GetQualityPublishedformsEvaluations invokes GET /api/v2/quality/publishedforms/evaluations
 //
 // Get the published evaluation forms.
-func (a QualityApi) GetQualityPublishedformsEvaluations(pageSize int, pageNumber int, name string, onlyLatestPerContext bool) (*Evaluationformresponseentitylisting, *APIResponse, error) {
+func (a QualityApi) GetQualityPublishedformsEvaluations(pageSize int, pageNumber int, name string, onlyLatestPerContext bool, evaluationFormType string) (*Evaluationformresponseentitylisting, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
 	path := a.Configuration.BasePath + "/api/v2/quality/publishedforms/evaluations"
@@ -3443,6 +3449,8 @@ func (a QualityApi) GetQualityPublishedformsEvaluations(pageSize int, pageNumber
 	queryParams["name"] = a.Configuration.APIClient.ParameterToString(name, "")
 	
 	queryParams["onlyLatestPerContext"] = a.Configuration.APIClient.ParameterToString(onlyLatestPerContext, "")
+	
+	queryParams["evaluationFormType"] = a.Configuration.APIClient.ParameterToString(evaluationFormType, "")
 	
 
 	// Find an replace keys that were altered to avoid clashes with go keywords 
@@ -3575,7 +3583,7 @@ func (a QualityApi) GetQualityPublishedformsEvaluationsDivisionview(evaluationFo
 // GetQualityPublishedformsEvaluationsDivisionviews invokes GET /api/v2/quality/publishedforms/evaluations/divisionviews
 //
 // Get the published evaluation forms across any division.
-func (a QualityApi) GetQualityPublishedformsEvaluationsDivisionviews(id []string, pageSize int, pageNumber int, name string, divisionId string) (*Evaluationformdivisionviewlisting, *APIResponse, error) {
+func (a QualityApi) GetQualityPublishedformsEvaluationsDivisionviews(id []string, pageSize int, pageNumber int, name string, evaluationFormType string, divisionId string) (*Evaluationformdivisionviewlisting, *APIResponse, error) {
 	var httpMethod = "GET"
 	// create path and map variables
 	path := a.Configuration.BasePath + "/api/v2/quality/publishedforms/evaluations/divisionviews"
@@ -3612,6 +3620,8 @@ func (a QualityApi) GetQualityPublishedformsEvaluationsDivisionviews(id []string
 	queryParams["pageNumber"] = a.Configuration.APIClient.ParameterToString(pageNumber, "")
 	
 	queryParams["name"] = a.Configuration.APIClient.ParameterToString(name, "")
+	
+	queryParams["evaluationFormType"] = a.Configuration.APIClient.ParameterToString(evaluationFormType, "")
 	
 	queryParams["divisionId"] = a.Configuration.APIClient.ParameterToString(divisionId, "")
 	

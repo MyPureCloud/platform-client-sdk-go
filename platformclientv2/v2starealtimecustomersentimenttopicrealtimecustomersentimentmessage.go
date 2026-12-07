@@ -11,9 +11,6 @@ import (
 type V2starealtimecustomersentimenttopicrealtimecustomersentimentmessage struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// OrganizationId
-	OrganizationId *string `json:"organizationId,omitempty"`
-
 	// ConversationId
 	ConversationId *string `json:"conversationId,omitempty"`
 
@@ -93,8 +90,6 @@ func (o V2starealtimecustomersentimenttopicrealtimecustomersentimentmessage) Mar
 	type Alias V2starealtimecustomersentimenttopicrealtimecustomersentimentmessage
 	
 	return json.Marshal(&struct { 
-		OrganizationId *string `json:"organizationId,omitempty"`
-		
 		ConversationId *string `json:"conversationId,omitempty"`
 		
 		CommunicationId *string `json:"communicationId,omitempty"`
@@ -106,8 +101,6 @@ func (o V2starealtimecustomersentimenttopicrealtimecustomersentimentmessage) Mar
 		Participants *[]V2starealtimecustomersentimenttopicconversationparticipant `json:"participants,omitempty"`
 		Alias
 	}{ 
-		OrganizationId: o.OrganizationId,
-		
 		ConversationId: o.ConversationId,
 		
 		CommunicationId: o.CommunicationId,
@@ -128,10 +121,6 @@ func (o *V2starealtimecustomersentimenttopicrealtimecustomersentimentmessage) Un
 		return err
 	}
 	
-	if OrganizationId, ok := V2starealtimecustomersentimenttopicrealtimecustomersentimentmessageMap["organizationId"].(string); ok {
-		o.OrganizationId = &OrganizationId
-	}
-    
 	if ConversationId, ok := V2starealtimecustomersentimenttopicrealtimecustomersentimentmessageMap["conversationId"].(string); ok {
 		o.ConversationId = &ConversationId
 	}

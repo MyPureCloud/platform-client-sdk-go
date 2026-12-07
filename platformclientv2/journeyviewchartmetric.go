@@ -25,6 +25,9 @@ type Journeyviewchartmetric struct {
 
 	// Attribute - Attribute name
 	Attribute *string `json:"attribute,omitempty"`
+
+	// IsSecondaryAxis - If true, this metric is plotted on the secondary (right) Y-axis
+	IsSecondaryAxis *bool `json:"isSecondaryAxis,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -99,6 +102,8 @@ func (o Journeyviewchartmetric) MarshalJSON() ([]byte, error) {
 		DisplayLabel *string `json:"displayLabel,omitempty"`
 		
 		Attribute *string `json:"attribute,omitempty"`
+		
+		IsSecondaryAxis *bool `json:"isSecondaryAxis,omitempty"`
 		Alias
 	}{ 
 		Id: o.Id,
@@ -110,6 +115,8 @@ func (o Journeyviewchartmetric) MarshalJSON() ([]byte, error) {
 		DisplayLabel: o.DisplayLabel,
 		
 		Attribute: o.Attribute,
+		
+		IsSecondaryAxis: o.IsSecondaryAxis,
 		Alias:    (Alias)(o),
 	})
 }
@@ -139,6 +146,10 @@ func (o *Journeyviewchartmetric) UnmarshalJSON(b []byte) error {
     
 	if Attribute, ok := JourneyviewchartmetricMap["attribute"].(string); ok {
 		o.Attribute = &Attribute
+	}
+    
+	if IsSecondaryAxis, ok := JourneyviewchartmetricMap["isSecondaryAxis"].(bool); ok {
+		o.IsSecondaryAxis = &IsSecondaryAxis
 	}
     
 

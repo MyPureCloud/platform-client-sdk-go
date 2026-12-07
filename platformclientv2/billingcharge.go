@@ -26,16 +26,16 @@ type Billingcharge struct {
 	// PrepaidQuantity - The quantity of usage that is prepaid.
 	PrepaidQuantity *float32 `json:"prepaidQuantity,omitempty"`
 
-	// FairuseAllocation - Quantity of usage allowed under fair-use policies.
-	FairuseAllocation *float32 `json:"fairuseAllocation,omitempty"`
+	// FreeAllocationQuantity - The quantity of usage included at no charge for the billing period, allocated per organization regardless of license count, in the product's unit of measure.
+	FreeAllocationQuantity *float32 `json:"freeAllocationQuantity,omitempty"`
 
-	// FairuseAmount - Monetary value of the fair-use allocation, in the same currency as overageCurrency.
-	FairuseAmount *float32 `json:"fairuseAmount,omitempty"`
+	// FairUseAllocationQuantity - The quantity of usage included for the billing period under the fair use policy, calculated from the licenses and add-ons consumed, in the product's unit of measure. The allocation is based on the greater of the prepaid (committed) license quantity or the actual license consumption for the period.
+	FairUseAllocationQuantity *float32 `json:"fairUseAllocationQuantity,omitempty"`
 
-	// ActualQuantity - The actual quantity of usage.
+	// ActualQuantity - The actual quantity of usage, in the product's unit of measure.
 	ActualQuantity *float32 `json:"actualQuantity,omitempty"`
 
-	// OverageQuantity - The quantity of usage that exceeds prepaid or fair use limits.
+	// OverageQuantity - The quantity of usage that exceeds the combined prepaid, free allocation, and fair use quantities, in the product's unit of measure.
 	OverageQuantity *float32 `json:"overageQuantity,omitempty"`
 
 	// OverageRate - The rate charged per unit of overage.
@@ -46,12 +46,6 @@ type Billingcharge struct {
 
 	// OverageCurrency - The currency in which the overage charge is billed.
 	OverageCurrency *string `json:"overageCurrency,omitempty"`
-
-	// ConvertedTokenCount - AI Token Count after the conversion for AI Products.
-	ConvertedTokenCount *float32 `json:"convertedTokenCount,omitempty"`
-
-	// TokenConversionRate - AI Token Conversion Rate — Units per token conversion ratio.
-	TokenConversionRate *float32 `json:"tokenConversionRate,omitempty"`
 
 	// AiSubItems - Usage that makes up this AI parent bundle, including the bundle's own token usage and each child product's usage converted to tokens; the converted total is the parent's actual quantity.
 	AiSubItems *[]Billingaisubitem `json:"aiSubItems,omitempty"`
@@ -130,9 +124,9 @@ func (o Billingcharge) MarshalJSON() ([]byte, error) {
 		
 		PrepaidQuantity *float32 `json:"prepaidQuantity,omitempty"`
 		
-		FairuseAllocation *float32 `json:"fairuseAllocation,omitempty"`
+		FreeAllocationQuantity *float32 `json:"freeAllocationQuantity,omitempty"`
 		
-		FairuseAmount *float32 `json:"fairuseAmount,omitempty"`
+		FairUseAllocationQuantity *float32 `json:"fairUseAllocationQuantity,omitempty"`
 		
 		ActualQuantity *float32 `json:"actualQuantity,omitempty"`
 		
@@ -143,10 +137,6 @@ func (o Billingcharge) MarshalJSON() ([]byte, error) {
 		OverageCharge *float32 `json:"overageCharge,omitempty"`
 		
 		OverageCurrency *string `json:"overageCurrency,omitempty"`
-		
-		ConvertedTokenCount *float32 `json:"convertedTokenCount,omitempty"`
-		
-		TokenConversionRate *float32 `json:"tokenConversionRate,omitempty"`
 		
 		AiSubItems *[]Billingaisubitem `json:"aiSubItems,omitempty"`
 		Alias
@@ -161,9 +151,9 @@ func (o Billingcharge) MarshalJSON() ([]byte, error) {
 		
 		PrepaidQuantity: o.PrepaidQuantity,
 		
-		FairuseAllocation: o.FairuseAllocation,
+		FreeAllocationQuantity: o.FreeAllocationQuantity,
 		
-		FairuseAmount: o.FairuseAmount,
+		FairUseAllocationQuantity: o.FairUseAllocationQuantity,
 		
 		ActualQuantity: o.ActualQuantity,
 		
@@ -174,10 +164,6 @@ func (o Billingcharge) MarshalJSON() ([]byte, error) {
 		OverageCharge: o.OverageCharge,
 		
 		OverageCurrency: o.OverageCurrency,
-		
-		ConvertedTokenCount: o.ConvertedTokenCount,
-		
-		TokenConversionRate: o.TokenConversionRate,
 		
 		AiSubItems: o.AiSubItems,
 		Alias:    (Alias)(o),
@@ -214,14 +200,14 @@ func (o *Billingcharge) UnmarshalJSON(b []byte) error {
 		o.PrepaidQuantity = &PrepaidQuantityFloat32
 	}
     
-	if FairuseAllocation, ok := BillingchargeMap["fairuseAllocation"].(float64); ok {
-		FairuseAllocationFloat32 := float32(FairuseAllocation)
-		o.FairuseAllocation = &FairuseAllocationFloat32
+	if FreeAllocationQuantity, ok := BillingchargeMap["freeAllocationQuantity"].(float64); ok {
+		FreeAllocationQuantityFloat32 := float32(FreeAllocationQuantity)
+		o.FreeAllocationQuantity = &FreeAllocationQuantityFloat32
 	}
     
-	if FairuseAmount, ok := BillingchargeMap["fairuseAmount"].(float64); ok {
-		FairuseAmountFloat32 := float32(FairuseAmount)
-		o.FairuseAmount = &FairuseAmountFloat32
+	if FairUseAllocationQuantity, ok := BillingchargeMap["fairUseAllocationQuantity"].(float64); ok {
+		FairUseAllocationQuantityFloat32 := float32(FairUseAllocationQuantity)
+		o.FairUseAllocationQuantity = &FairUseAllocationQuantityFloat32
 	}
     
 	if ActualQuantity, ok := BillingchargeMap["actualQuantity"].(float64); ok {
@@ -246,16 +232,6 @@ func (o *Billingcharge) UnmarshalJSON(b []byte) error {
     
 	if OverageCurrency, ok := BillingchargeMap["overageCurrency"].(string); ok {
 		o.OverageCurrency = &OverageCurrency
-	}
-    
-	if ConvertedTokenCount, ok := BillingchargeMap["convertedTokenCount"].(float64); ok {
-		ConvertedTokenCountFloat32 := float32(ConvertedTokenCount)
-		o.ConvertedTokenCount = &ConvertedTokenCountFloat32
-	}
-    
-	if TokenConversionRate, ok := BillingchargeMap["tokenConversionRate"].(float64); ok {
-		TokenConversionRateFloat32 := float32(TokenConversionRate)
-		o.TokenConversionRate = &TokenConversionRateFloat32
 	}
     
 	if AiSubItems, ok := BillingchargeMap["aiSubItems"].([]interface{}); ok {

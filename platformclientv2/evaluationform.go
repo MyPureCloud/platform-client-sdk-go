@@ -45,6 +45,9 @@ type Evaluationform struct {
 	// AiScoring - AI scoring settings for the evaluation form.
 	AiScoring *Aiscoringsettings `json:"aiScoring,omitempty"`
 
+	// EvaluationFormType - The type of the evaluation form. Automated forms cannot have disputesEnabled or revisionsEnabled set to true in evaluationSettings.
+	EvaluationFormType *string `json:"evaluationFormType,omitempty"`
+
 	// Redacted - Is this form redacted
 	Redacted *bool `json:"redacted,omitempty"`
 
@@ -148,6 +151,8 @@ func (o Evaluationform) MarshalJSON() ([]byte, error) {
 		
 		AiScoring *Aiscoringsettings `json:"aiScoring,omitempty"`
 		
+		EvaluationFormType *string `json:"evaluationFormType,omitempty"`
+		
 		Redacted *bool `json:"redacted,omitempty"`
 		
 		Dialect *string `json:"dialect,omitempty"`
@@ -176,6 +181,8 @@ func (o Evaluationform) MarshalJSON() ([]byte, error) {
 		LatestVersionFormName: o.LatestVersionFormName,
 		
 		AiScoring: o.AiScoring,
+		
+		EvaluationFormType: o.EvaluationFormType,
 		
 		Redacted: o.Redacted,
 		
@@ -243,6 +250,10 @@ func (o *Evaluationform) UnmarshalJSON(b []byte) error {
 		json.Unmarshal(AiScoringString, &o.AiScoring)
 	}
 	
+	if EvaluationFormType, ok := EvaluationformMap["evaluationFormType"].(string); ok {
+		o.EvaluationFormType = &EvaluationFormType
+	}
+    
 	if Redacted, ok := EvaluationformMap["redacted"].(bool); ok {
 		o.Redacted = &Redacted
 	}

@@ -122,6 +122,7 @@ docs/DeleteConversationsCallParticipantCommunicationPostflowaction-example.txt
 docs/DeleteConversationsCallParticipantConsult-example.txt
 docs/DeleteConversationsEmailDraft-example.txt
 docs/DeleteConversationsEmailMessagesDraftAttachment-example.txt
+docs/DeleteConversationsEmailsSummariesSetting-example.txt
 docs/DeleteConversationsMessagesCachedmediaCachedMediaItemId-example.txt
 docs/DeleteConversationsMessagingIntegrationsAppleIntegrationId-example.txt
 docs/DeleteConversationsMessagingIntegrationsFacebookIntegrationId-example.txt
@@ -187,7 +188,6 @@ docs/DeleteJourneyActionmap-example.txt
 docs/DeleteJourneyActiontemplate-example.txt
 docs/DeleteJourneyExternaleventsConfiguration-example.txt
 docs/DeleteJourneyExternaleventsSchema-example.txt
-docs/DeleteJourneyOutcome-example.txt
 docs/DeleteJourneyOutcomesPredictor-example.txt
 docs/DeleteJourneySegment-example.txt
 docs/DeleteJourneyView-example.txt
@@ -719,7 +719,9 @@ docs/GetConversationSecureattributes-example.txt
 docs/GetConversationSuggestion-example.txt
 docs/GetConversationSuggestions-example.txt
 docs/GetConversationSummaries-example.txt
+docs/GetConversationSummary-example.txt
 docs/GetConversations-example.txt
+docs/GetConversationsAllSummariesSettings-example.txt
 docs/GetConversationsCall-example.txt
 docs/GetConversationsCallParticipantCommunicationWrapup-example.txt
 docs/GetConversationsCallParticipantWrapup-example.txt
@@ -753,6 +755,8 @@ docs/GetConversationsEmailParticipantWrapup-example.txt
 docs/GetConversationsEmailParticipantWrapupcodes-example.txt
 docs/GetConversationsEmailSettings-example.txt
 docs/GetConversationsEmails-example.txt
+docs/GetConversationsEmailsSummariesSetting-example.txt
+docs/GetConversationsEmailsSummariesSettings-example.txt
 docs/GetConversationsInternalmessage-example.txt
 docs/GetConversationsInternalmessages-example.txt
 docs/GetConversationsKeyconfiguration-example.txt
@@ -925,6 +929,7 @@ docs/GetFlowVersionIntentHealth-example.txt
 docs/GetFlowVersionIntentUtteranceHealth-example.txt
 docs/GetFlowVersions-example.txt
 docs/GetFlows-example.txt
+docs/GetFlowsBusinessprocessExecution-example.txt
 docs/GetFlowsDatatable-example.txt
 docs/GetFlowsDatatableExportJob-example.txt
 docs/GetFlowsDatatableImportJob-example.txt
@@ -1141,8 +1146,6 @@ docs/GetJourneyExternaleventsSchemas-example.txt
 docs/GetJourneyExternaleventsSchemasCoretype-example.txt
 docs/GetJourneyExternaleventsSchemasCoretypes-example.txt
 docs/GetJourneyExternaleventsSchemasLimits-example.txt
-docs/GetJourneyOutcome-example.txt
-docs/GetJourneyOutcomes-example.txt
 docs/GetJourneyOutcomesAttributionsJob-example.txt
 docs/GetJourneyOutcomesAttributionsJobResults-example.txt
 docs/GetJourneyOutcomesPredictor-example.txt
@@ -1163,6 +1166,7 @@ docs/GetJourneyViewVersionJobResultsChart-example.txt
 docs/GetJourneyViewVersionJobsLatest-example.txt
 docs/GetJourneyViews-example.txt
 docs/GetJourneyViewsDataDetails-example.txt
+docs/GetJourneyViewsEffortScores-example.txt
 docs/GetJourneyViewsEventdefinition-example.txt
 docs/GetJourneyViewsEventdefinitions-example.txt
 docs/GetJourneyViewsEventdefinitionsExternal-example.txt
@@ -1358,6 +1362,7 @@ docs/GetOutboundContactlistsDivisionview-example.txt
 docs/GetOutboundContactlistsDivisionviews-example.txt
 docs/GetOutboundContactlisttemplate-example.txt
 docs/GetOutboundContactlisttemplates-example.txt
+docs/GetOutboundDiagnosticsCampaignCurrentstate-example.txt
 docs/GetOutboundDiagnosticsCampaignSummary-example.txt
 docs/GetOutboundDigitalruleset-example.txt
 docs/GetOutboundDigitalrulesets-example.txt
@@ -2209,7 +2214,6 @@ docs/PatchIntentsCustomerintent-example.txt
 docs/PatchJourneyActionmap-example.txt
 docs/PatchJourneyActiontemplate-example.txt
 docs/PatchJourneyExternaleventsConfiguration-example.txt
-docs/PatchJourneyOutcome-example.txt
 docs/PatchJourneySegment-example.txt
 docs/PatchJourneyViewVersionJob-example.txt
 docs/PatchKnowledgeConnection-example.txt
@@ -2522,6 +2526,7 @@ docs/PostAuthorizationSubjectDivisionRole-example.txt
 docs/PostAuthorizationSubjectDivisionsQuery-example.txt
 docs/PostAuthorizationSubjectDivisionsQuery-example.txt
 docs/PostBackgroundassistantToken-example.txt
+docs/PostBillingVendorusageOrganization-example.txt
 docs/PostBusinessrulesDecisiontableExecute-example.txt
 docs/PostBusinessrulesDecisiontableExports-example.txt
 docs/PostBusinessrulesDecisiontableImports-example.txt
@@ -2634,8 +2639,11 @@ docs/PostConversationsEmailMessagesDraftAttachmentsUploads-example.txt
 docs/PostConversationsEmailParticipantCommunicationWrapup-example.txt
 docs/PostConversationsEmailParticipantReplace-example.txt
 docs/PostConversationsEmailReconnect-example.txt
+docs/PostConversationsEmailSummaries-example.txt
 docs/PostConversationsEmails-example.txt
 docs/PostConversationsEmailsAgentless-example.txt
+docs/PostConversationsEmailsSummariesPreview-example.txt
+docs/PostConversationsEmailsSummariesSettings-example.txt
 docs/PostConversationsFaxes-example.txt
 docs/PostConversationsKeyconfigurations-example.txt
 docs/PostConversationsKeyconfigurationsValidate-example.txt
@@ -2750,6 +2758,7 @@ docs/PostFlowsActionsDeactivate-example.txt
 docs/PostFlowsActionsPublish-example.txt
 docs/PostFlowsActionsRevert-example.txt
 docs/PostFlowsActionsUnlock-example.txt
+docs/PostFlowsBusinessprocessExecutions-example.txt
 docs/PostFlowsDatatableExportJobs-example.txt
 docs/PostFlowsDatatableImportCsvJobs-example.txt
 docs/PostFlowsDatatableImportJobs-example.txt
@@ -2829,7 +2838,6 @@ docs/PostJourneyExternaleventsConfigurationEvents-example.txt
 docs/PostJourneyExternaleventsConfigurations-example.txt
 docs/PostJourneyExternaleventsSchemas-example.txt
 docs/PostJourneyFlowsPathsQuery-example.txt
-docs/PostJourneyOutcomes-example.txt
 docs/PostJourneyOutcomesAttributionsJobs-example.txt
 docs/PostJourneyOutcomesPredictors-example.txt
 docs/PostJourneySegments-example.txt
@@ -2957,6 +2965,7 @@ docs/PostOutboundContactlistContactsBulk-example.txt
 docs/PostOutboundContactlistContactsBulkRemove-example.txt
 docs/PostOutboundContactlistContactsBulkUpdate-example.txt
 docs/PostOutboundContactlistContactsSearch-example.txt
+docs/PostOutboundContactlistContactsSearchCounts-example.txt
 docs/PostOutboundContactlistExport-example.txt
 docs/PostOutboundContactlistfilters-example.txt
 docs/PostOutboundContactlistfiltersBulkRetrieve-example.txt
@@ -2968,6 +2977,7 @@ docs/PostOutboundContactlisttemplates-example.txt
 docs/PostOutboundContactlisttemplatesBulkAdd-example.txt
 docs/PostOutboundContactlisttemplatesBulkRetrieve-example.txt
 docs/PostOutboundConversationDnc-example.txt
+docs/PostOutboundDiagnosticsCampaignsCurrentstateBulk-example.txt
 docs/PostOutboundDigitalrulesets-example.txt
 docs/PostOutboundDnclistEmailaddresses-example.txt
 docs/PostOutboundDnclistExport-example.txt
@@ -3402,6 +3412,7 @@ docs/PutConversationsCobrowsesessionRecordingstate-example.txt
 docs/PutConversationsCustomattributesSchema-example.txt
 docs/PutConversationsEmailMessagesDraft-example.txt
 docs/PutConversationsEmailRecordingstate-example.txt
+docs/PutConversationsEmailsSummariesSetting-example.txt
 docs/PutConversationsKeyconfiguration-example.txt
 docs/PutConversationsMessageRecordingstate-example.txt
 docs/PutConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId-example.txt
@@ -3936,7 +3947,10 @@ platformclientv2/agentschedulingpreference.go
 platformclientv2/agentschedulingpreferencelisting.go
 platformclientv2/agentschedulingpreferencestiebreaker.go
 platformclientv2/agentscoringrule.go
+platformclientv2/agentscoringruleactions.go
+platformclientv2/agentscoringrulecreateevaluationaction.go
 platformclientv2/agentscoringruleentitylisting.go
+platformclientv2/agentscoringrulepublisheventaction.go
 platformclientv2/agentseffectiveschedulesetresponse.go
 platformclientv2/agentsintegrationslisting.go
 platformclientv2/agentstateactivitycategorycount.go
@@ -4079,6 +4093,7 @@ platformclientv2/anomalydetectionqueueanalysisresponse.go
 platformclientv2/anomalydetectionsettingsrequest.go
 platformclientv2/anomalydetectionsettingsresponse.go
 platformclientv2/anomalydetectiontimeintervaldata.go
+platformclientv2/anomalyeventsummary.go
 platformclientv2/anomalyfilterrequest.go
 platformclientv2/anomalyqueryclause.go
 platformclientv2/anomalyqueryfilters.go
@@ -4191,7 +4206,6 @@ platformclientv2/assistantqueueusersjobsrequest.go
 platformclientv2/assistantqueueusersjobsresponse.go
 platformclientv2/assistantqueueusersqueryrequest.go
 platformclientv2/assistantqueueusersqueryresponse.go
-platformclientv2/associatedvaluefield.go
 platformclientv2/asyncconversationquery.go
 platformclientv2/asyncforecastoperationresult.go
 platformclientv2/asyncintradayresponse.go
@@ -4550,6 +4564,9 @@ platformclientv2/bushorttermforecastlisting.go
 platformclientv2/bushorttermforecastlistitem.go
 platformclientv2/bushorttermforecastreference.go
 platformclientv2/bushorttermforecastweekreference.go
+platformclientv2/businessprocessflowexecution.go
+platformclientv2/businessprocessflowlaunchrequest.go
+platformclientv2/businessprocessflowlaunchresponse.go
 platformclientv2/businessrulesapi.go
 platformclientv2/businessrulesdataschema.go
 platformclientv2/businessrulesdataschemalisting.go
@@ -4631,8 +4648,14 @@ platformclientv2/campaigndiagnosticcampaignaction.go
 platformclientv2/campaigndiagnosticcampaignhealthstate.go
 platformclientv2/campaigndiagnosticcampaignstate.go
 platformclientv2/campaigndiagnosticconfigchange.go
+platformclientv2/campaigndiagnosticcurrentstate.go
+platformclientv2/campaigndiagnosticcurrentstatebulkretrievebody.go
+platformclientv2/campaigndiagnosticcurrentstateentitylisting.go
 platformclientv2/campaigndiagnostics.go
 platformclientv2/campaigndiagnosticsummary.go
+platformclientv2/campaigndiagnosticuserparam.go
+platformclientv2/campaigndiagnosticvalidationreport.go
+platformclientv2/campaigndiagnosticvalidationreportitem.go
 platformclientv2/campaigndiagnosticwindow.go
 platformclientv2/campaigndivisionview.go
 platformclientv2/campaigndivisionviewlisting.go
@@ -5045,6 +5068,8 @@ platformclientv2/contactlistuploadurlrequest.go
 platformclientv2/contactphonenumbercolumn.go
 platformclientv2/contactsbulkoperationjob.go
 platformclientv2/contactsbulkoperationjoblisting.go
+platformclientv2/contactsearchcountrequest.go
+platformclientv2/contactsearchcountresponse.go
 platformclientv2/contactsearchoperation.go
 platformclientv2/contactsearchrequest.go
 platformclientv2/contactsexport.go
@@ -5272,6 +5297,7 @@ platformclientv2/conversationcontentrichlink.go
 platformclientv2/conversationcontentrichlinkheader.go
 platformclientv2/conversationcontentroadsideassistance.go
 platformclientv2/conversationcontentstory.go
+platformclientv2/conversationcontentsurvey.go
 platformclientv2/conversationcontenttext.go
 platformclientv2/conversationcontentthumbnail.go
 platformclientv2/conversationcontentwheelpicker.go
@@ -6213,6 +6239,14 @@ platformclientv2/edgeversioninformation.go
 platformclientv2/edgeversionreport.go
 platformclientv2/education.go
 platformclientv2/effectiveconfiguration.go
+platformclientv2/effortscorebands.go
+platformclientv2/effortscorechange.go
+platformclientv2/effortscorecontributors.go
+platformclientv2/effortscoreflow.go
+platformclientv2/effortscoreresponse.go
+platformclientv2/effortscoretopflows.go
+platformclientv2/effortscoretopflowsmeta.go
+platformclientv2/effortscoretrends.go
 platformclientv2/email.go
 platformclientv2/emailaddress.go
 platformclientv2/emailattachment.go
@@ -6261,8 +6295,13 @@ platformclientv2/emailsettingreference.go
 platformclientv2/emailsettings.go
 platformclientv2/emailsetup.go
 platformclientv2/emailssettings.go
+platformclientv2/emailsummarycustomlabel.go
 platformclientv2/emailsummarygenerationconfig.go
+platformclientv2/emailsummarysetting.go
+platformclientv2/emailsummarysettingentitylisting.go
+platformclientv2/emailsummarysettingparticipantlabels.go
 platformclientv2/emailsummarysettingsentity.go
+platformclientv2/emailsummarysettingwithtranscript.go
 platformclientv2/emailthreadingsettings.go
 platformclientv2/emailuserestablishedevent.go
 platformclientv2/emailusertransferevent.go
@@ -7662,6 +7701,7 @@ platformclientv2/metadataproperty.go
 platformclientv2/metadataresultentity.go
 platformclientv2/metadataresults.go
 platformclientv2/metadataschema.go
+platformclientv2/meteredappusagecreate.go
 platformclientv2/meteredassignmentbyagent.go
 platformclientv2/meteredevaluationassignment.go
 platformclientv2/metric.go
@@ -7785,6 +7825,7 @@ platformclientv2/observationvalue.go
 platformclientv2/occurrencedetails.go
 platformclientv2/okta.go
 platformclientv2/ondemandconversationsummaryrequest.go
+platformclientv2/ondemandemailsummaryacceptedresponse.go
 platformclientv2/ondemandsummaryacceptedresponse.go
 platformclientv2/ondemandsummaryconfig.go
 platformclientv2/onelogin.go
@@ -7972,7 +8013,6 @@ platformclientv2/outboundvoicecampaignpostcontactoutboundvoicecampaignpostcontac
 platformclientv2/outboundvoicecampaignpostcontactvoiceattributes.go
 platformclientv2/outboundvoicecampaignprecontactoutboundvoicecampaignprecontactevent.go
 platformclientv2/outboundvoicecampaignprecontactvoiceattributes.go
-platformclientv2/outcome.go
 platformclientv2/outcomeachievedevent.go
 platformclientv2/outcomeachievedeventoutcome.go
 platformclientv2/outcomeachievement.go
@@ -7983,16 +8023,11 @@ platformclientv2/outcomeattributionrequest.go
 platformclientv2/outcomeattributionresponselisting.go
 platformclientv2/outcomeattributionresultsresponse.go
 platformclientv2/outcomeconfig.go
-platformclientv2/outcomelisting.go
-platformclientv2/outcomepercentilecondition.go
 platformclientv2/outcomepredictor.go
 platformclientv2/outcomepredictorlisting.go
 platformclientv2/outcomepredictorrequest.go
-platformclientv2/outcomeprobabilitycondition.go
-platformclientv2/outcomequantilecondition.go
 platformclientv2/outcomeref.go
 platformclientv2/outcomerefrequest.go
-platformclientv2/outcomerequest.go
 platformclientv2/outcomescore.go
 platformclientv2/outcomescoresresult.go
 platformclientv2/outgoingmessagerequest.go
@@ -8015,6 +8050,7 @@ platformclientv2/pagednamespacelisting.go
 platformclientv2/pagedskillcombinationlisting.go
 platformclientv2/pagelessdomainentitylistingevaluationversion.go
 platformclientv2/pagingspec.go
+platformclientv2/parkedsettings.go
 platformclientv2/parkingstaterequest.go
 platformclientv2/parsedcertificate.go
 platformclientv2/participant.go
@@ -8027,7 +8063,6 @@ platformclientv2/patchaction.go
 platformclientv2/patchactionmap.go
 platformclientv2/patchactionmapschedulegroups.go
 platformclientv2/patchactiontemplate.go
-platformclientv2/patchassociatedvaluefield.go
 platformclientv2/patchbureschedulingoptionsmanagementunitrequest.go
 platformclientv2/patchbureschedulingoptionsrequest.go
 platformclientv2/patchbuschedulerunrequest.go
@@ -8051,7 +8086,6 @@ platformclientv2/patchintegrationactionfields.go
 platformclientv2/patchjourney.go
 platformclientv2/patchjourneypattern.go
 platformclientv2/patchopportunityrequest.go
-platformclientv2/patchoutcome.go
 platformclientv2/patchpredictorrequest.go
 platformclientv2/patchsegment.go
 platformclientv2/patchshifttraderequest.go
@@ -8726,6 +8760,7 @@ platformclientv2/reportingexportmetadatajoblisting.go
 platformclientv2/reportingexportmetadatajobresponse.go
 platformclientv2/reportinginterval.go
 platformclientv2/reportingturn.go
+platformclientv2/reportingturna2ametadata.go
 platformclientv2/reportingturnaction.go
 platformclientv2/reportingturnactionagentdetails.go
 platformclientv2/reportingturnbotflowinvocationevent.go
@@ -8741,6 +8776,7 @@ platformclientv2/reportingturnknowledgefeedbackevent.go
 platformclientv2/reportingturnknowledgemetadata.go
 platformclientv2/reportingturnknowledgesearch.go
 platformclientv2/reportingturnknowledgesearchevent.go
+platformclientv2/reportingturnrepetitioncheckevent.go
 platformclientv2/reportingturnsresponse.go
 platformclientv2/reportingturntoolcall.go
 platformclientv2/reprocessinteractionsbyjobidresponse.go
@@ -9026,6 +9062,9 @@ platformclientv2/sentimentfeedback.go
 platformclientv2/sentimentfeedbackentitylisting.go
 platformclientv2/sentimentinsightentry.go
 platformclientv2/sentimentinsights.go
+platformclientv2/sentimentitem.go
+platformclientv2/sentimentitemduration.go
+platformclientv2/sentimentitemoffset.go
 platformclientv2/sequenceschedule.go
 platformclientv2/serverdate.go
 platformclientv2/servicegoaltemplate.go
@@ -9316,6 +9355,8 @@ platformclientv2/summarysettingentity.go
 platformclientv2/summarysettingentitylisting.go
 platformclientv2/summarysettingparticipantlabels.go
 platformclientv2/summarysettingpii.go
+platformclientv2/summarysettingslist.go
+platformclientv2/summarysettingslistitem.go
 platformclientv2/summarysettingwithtranscript.go
 platformclientv2/summarytransferconfig.go
 platformclientv2/supportcentercategory.go
@@ -10542,6 +10583,7 @@ platformclientv2/workitemoncreaterulecreate.go
 platformclientv2/workitemoncreaterulelisting.go
 platformclientv2/workitemoncreateruleupdate.go
 platformclientv2/workitempagedentitylisting.go
+platformclientv2/workitemparkdetail.go
 platformclientv2/workitempostqueryentitylisting.go
 platformclientv2/workitemqueryjobcreate.go
 platformclientv2/workitemqueryjoberror.go
@@ -10565,6 +10607,7 @@ platformclientv2/workitemsattributechangeinteger.go
 platformclientv2/workitemsattributechangelist.go
 platformclientv2/workitemsattributechangelistworkitemscoredagentdelta.go
 platformclientv2/workitemsattributechangemap.go
+platformclientv2/workitemsattributechangeparkedsettings.go
 platformclientv2/workitemsattributechangestring.go
 platformclientv2/workitemsattributechangeworkitemrulesettings.go
 platformclientv2/workitemsattributechangeworkitemstatuscategory.go

@@ -22,6 +22,9 @@ type Alertsummary struct {
 
 	// EntitiesAreTeamMembers - Flag that indicated whether or not the alert is for a rule with a condition for all members of a team.
 	EntitiesAreTeamMembers *bool `json:"entitiesAreTeamMembers,omitempty"`
+
+	// AnomalyEvent - A summary of the Anomaly event that triggered the alert.
+	AnomalyEvent *Anomalyeventsummary `json:"anomalyEvent,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -94,6 +97,8 @@ func (o Alertsummary) MarshalJSON() ([]byte, error) {
 		MetricType *string `json:"metricType,omitempty"`
 		
 		EntitiesAreTeamMembers *bool `json:"entitiesAreTeamMembers,omitempty"`
+		
+		AnomalyEvent *Anomalyeventsummary `json:"anomalyEvent,omitempty"`
 		Alias
 	}{ 
 		Entities: o.Entities,
@@ -103,6 +108,8 @@ func (o Alertsummary) MarshalJSON() ([]byte, error) {
 		MetricType: o.MetricType,
 		
 		EntitiesAreTeamMembers: o.EntitiesAreTeamMembers,
+		
+		AnomalyEvent: o.AnomalyEvent,
 		Alias:    (Alias)(o),
 	})
 }
@@ -132,6 +139,11 @@ func (o *Alertsummary) UnmarshalJSON(b []byte) error {
 		o.EntitiesAreTeamMembers = &EntitiesAreTeamMembers
 	}
     
+	if AnomalyEvent, ok := AlertsummaryMap["anomalyEvent"].(map[string]interface{}); ok {
+		AnomalyEventString, _ := json.Marshal(AnomalyEvent)
+		json.Unmarshal(AnomalyEventString, &o.AnomalyEvent)
+	}
+	
 
 	return nil
 }

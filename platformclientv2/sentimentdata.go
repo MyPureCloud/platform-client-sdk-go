@@ -13,6 +13,21 @@ type Sentimentdata struct {
 	SetFieldNames map[string]bool `json:"-"`
 	// Insights - The sentiment insights extracted from the conversation
 	Insights *Sentimentinsights `json:"insights,omitempty"`
+
+	// Sentiments - The sentiment of each customer phrase in the conversation
+	Sentiments *[]Sentimentitem `json:"sentiments,omitempty"`
+
+	// Score - The overall sentiment score of the conversation
+	Score *float64 `json:"score,omitempty"`
+
+	// Trend - The sentiment trend of the conversation
+	Trend *float64 `json:"trend,omitempty"`
+
+	// TrendClass - The classification of the sentiment trend
+	TrendClass *string `json:"trendClass,omitempty"`
+
+	// MediaType - The media type of the conversation
+	MediaType *string `json:"mediaType,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -79,9 +94,29 @@ func (o Sentimentdata) MarshalJSON() ([]byte, error) {
 	
 	return json.Marshal(&struct { 
 		Insights *Sentimentinsights `json:"insights,omitempty"`
+		
+		Sentiments *[]Sentimentitem `json:"sentiments,omitempty"`
+		
+		Score *float64 `json:"score,omitempty"`
+		
+		Trend *float64 `json:"trend,omitempty"`
+		
+		TrendClass *string `json:"trendClass,omitempty"`
+		
+		MediaType *string `json:"mediaType,omitempty"`
 		Alias
 	}{ 
 		Insights: o.Insights,
+		
+		Sentiments: o.Sentiments,
+		
+		Score: o.Score,
+		
+		Trend: o.Trend,
+		
+		TrendClass: o.TrendClass,
+		
+		MediaType: o.MediaType,
 		Alias:    (Alias)(o),
 	})
 }
@@ -98,6 +133,27 @@ func (o *Sentimentdata) UnmarshalJSON(b []byte) error {
 		json.Unmarshal(InsightsString, &o.Insights)
 	}
 	
+	if Sentiments, ok := SentimentdataMap["sentiments"].([]interface{}); ok {
+		SentimentsString, _ := json.Marshal(Sentiments)
+		json.Unmarshal(SentimentsString, &o.Sentiments)
+	}
+	
+	if Score, ok := SentimentdataMap["score"].(float64); ok {
+		o.Score = &Score
+	}
+    
+	if Trend, ok := SentimentdataMap["trend"].(float64); ok {
+		o.Trend = &Trend
+	}
+    
+	if TrendClass, ok := SentimentdataMap["trendClass"].(string); ok {
+		o.TrendClass = &TrendClass
+	}
+    
+	if MediaType, ok := SentimentdataMap["mediaType"].(string); ok {
+		o.MediaType = &MediaType
+	}
+    
 
 	return nil
 }

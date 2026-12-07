@@ -7,22 +7,19 @@ import (
 	"strings"
 )
 
-// Outcomequantilecondition
-type Outcomequantilecondition struct { 
+// Campaigndiagnosticcurrentstatebulkretrievebody
+type Campaigndiagnosticcurrentstatebulkretrievebody struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// OutcomeId - The outcome ID.
-	OutcomeId *string `json:"outcomeId,omitempty"`
+	// CampaignIds - The IDs of the Campaigns to retrieve diagnostic state for.
+	CampaignIds *[]string `json:"campaignIds,omitempty"`
 
-	// MaxQuantileThreshold - This Outcome Quantile Condition is met when sessionMaxQuantile of the OutcomeScore is above this value, (unless fallbackQuantile is set). Range 0.00-1.00
-	MaxQuantileThreshold *float32 `json:"maxQuantileThreshold,omitempty"`
-
-	// FallbackQuantileThreshold - (Optional) If set, this Condition is met when maxQuantileThreshold is met, AND the current quantile of the OutcomeScore is below this fallbackQuantileThreshold. Range 0.00-1.00
-	FallbackQuantileThreshold *float32 `json:"fallbackQuantileThreshold,omitempty"`
+	// DivisionIds
+	DivisionIds *[]string `json:"divisionIds,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Outcomequantilecondition) SetField(field string, fieldValue interface{}) {
+func (o *Campaigndiagnosticcurrentstatebulkretrievebody) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -43,7 +40,7 @@ func (o *Outcomequantilecondition) SetField(field string, fieldValue interface{}
 	o.SetFieldNames[field] = true
 }
 
-func (o Outcomequantilecondition) MarshalJSON() ([]byte, error) {
+func (o Campaigndiagnosticcurrentstatebulkretrievebody) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -81,44 +78,36 @@ func (o Outcomequantilecondition) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Outcomequantilecondition
+	type Alias Campaigndiagnosticcurrentstatebulkretrievebody
 	
 	return json.Marshal(&struct { 
-		OutcomeId *string `json:"outcomeId,omitempty"`
+		CampaignIds *[]string `json:"campaignIds,omitempty"`
 		
-		MaxQuantileThreshold *float32 `json:"maxQuantileThreshold,omitempty"`
-		
-		FallbackQuantileThreshold *float32 `json:"fallbackQuantileThreshold,omitempty"`
+		DivisionIds *[]string `json:"divisionIds,omitempty"`
 		Alias
 	}{ 
-		OutcomeId: o.OutcomeId,
+		CampaignIds: o.CampaignIds,
 		
-		MaxQuantileThreshold: o.MaxQuantileThreshold,
-		
-		FallbackQuantileThreshold: o.FallbackQuantileThreshold,
+		DivisionIds: o.DivisionIds,
 		Alias:    (Alias)(o),
 	})
 }
 
-func (o *Outcomequantilecondition) UnmarshalJSON(b []byte) error {
-	var OutcomequantileconditionMap map[string]interface{}
-	err := json.Unmarshal(b, &OutcomequantileconditionMap)
+func (o *Campaigndiagnosticcurrentstatebulkretrievebody) UnmarshalJSON(b []byte) error {
+	var CampaigndiagnosticcurrentstatebulkretrievebodyMap map[string]interface{}
+	err := json.Unmarshal(b, &CampaigndiagnosticcurrentstatebulkretrievebodyMap)
 	if err != nil {
 		return err
 	}
 	
-	if OutcomeId, ok := OutcomequantileconditionMap["outcomeId"].(string); ok {
-		o.OutcomeId = &OutcomeId
-	}
-    
-	if MaxQuantileThreshold, ok := OutcomequantileconditionMap["maxQuantileThreshold"].(float64); ok {
-		MaxQuantileThresholdFloat32 := float32(MaxQuantileThreshold)
-		o.MaxQuantileThreshold = &MaxQuantileThresholdFloat32
+	if CampaignIds, ok := CampaigndiagnosticcurrentstatebulkretrievebodyMap["campaignIds"].([]interface{}); ok {
+		CampaignIdsString, _ := json.Marshal(CampaignIds)
+		json.Unmarshal(CampaignIdsString, &o.CampaignIds)
 	}
 	
-	if FallbackQuantileThreshold, ok := OutcomequantileconditionMap["fallbackQuantileThreshold"].(float64); ok {
-		FallbackQuantileThresholdFloat32 := float32(FallbackQuantileThreshold)
-		o.FallbackQuantileThreshold = &FallbackQuantileThresholdFloat32
+	if DivisionIds, ok := CampaigndiagnosticcurrentstatebulkretrievebodyMap["divisionIds"].([]interface{}); ok {
+		DivisionIdsString, _ := json.Marshal(DivisionIds)
+		json.Unmarshal(DivisionIdsString, &o.DivisionIds)
 	}
 	
 
@@ -126,7 +115,7 @@ func (o *Outcomequantilecondition) UnmarshalJSON(b []byte) error {
 }
 
 // String returns a JSON representation of the model
-func (o *Outcomequantilecondition) String() string {
+func (o *Campaigndiagnosticcurrentstatebulkretrievebody) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

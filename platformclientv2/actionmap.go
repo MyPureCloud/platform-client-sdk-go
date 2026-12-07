@@ -30,15 +30,6 @@ type Actionmap struct {
 	// TriggerWithEventConditions - List of event conditions that must be satisfied to trigger the action map.
 	TriggerWithEventConditions *[]Eventcondition `json:"triggerWithEventConditions,omitempty"`
 
-	// TriggerWithOutcomeProbabilityConditions - Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map.
-	TriggerWithOutcomeProbabilityConditions *[]Outcomeprobabilitycondition `json:"triggerWithOutcomeProbabilityConditions,omitempty"`
-
-	// TriggerWithOutcomePercentileConditions - Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map.
-	TriggerWithOutcomePercentileConditions *[]Outcomepercentilecondition `json:"triggerWithOutcomePercentileConditions,omitempty"`
-
-	// TriggerWithOutcomeQuantileConditions - Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-	TriggerWithOutcomeQuantileConditions *[]Outcomequantilecondition `json:"triggerWithOutcomeQuantileConditions,omitempty"`
-
 	// PageUrlConditions - URL conditions that a page must match for web actions to be displayable.
 	PageUrlConditions *[]Urlcondition `json:"pageUrlConditions,omitempty"`
 
@@ -180,12 +171,6 @@ func (o Actionmap) MarshalJSON() ([]byte, error) {
 		
 		TriggerWithEventConditions *[]Eventcondition `json:"triggerWithEventConditions,omitempty"`
 		
-		TriggerWithOutcomeProbabilityConditions *[]Outcomeprobabilitycondition `json:"triggerWithOutcomeProbabilityConditions,omitempty"`
-		
-		TriggerWithOutcomePercentileConditions *[]Outcomepercentilecondition `json:"triggerWithOutcomePercentileConditions,omitempty"`
-		
-		TriggerWithOutcomeQuantileConditions *[]Outcomequantilecondition `json:"triggerWithOutcomeQuantileConditions,omitempty"`
-		
 		PageUrlConditions *[]Urlcondition `json:"pageUrlConditions,omitempty"`
 		
 		Activation *Activation `json:"activation,omitempty"`
@@ -220,12 +205,6 @@ func (o Actionmap) MarshalJSON() ([]byte, error) {
 		TriggerWithSegments: o.TriggerWithSegments,
 		
 		TriggerWithEventConditions: o.TriggerWithEventConditions,
-		
-		TriggerWithOutcomeProbabilityConditions: o.TriggerWithOutcomeProbabilityConditions,
-		
-		TriggerWithOutcomePercentileConditions: o.TriggerWithOutcomePercentileConditions,
-		
-		TriggerWithOutcomeQuantileConditions: o.TriggerWithOutcomeQuantileConditions,
 		
 		PageUrlConditions: o.PageUrlConditions,
 		
@@ -284,21 +263,6 @@ func (o *Actionmap) UnmarshalJSON(b []byte) error {
 	if TriggerWithEventConditions, ok := ActionmapMap["triggerWithEventConditions"].([]interface{}); ok {
 		TriggerWithEventConditionsString, _ := json.Marshal(TriggerWithEventConditions)
 		json.Unmarshal(TriggerWithEventConditionsString, &o.TriggerWithEventConditions)
-	}
-	
-	if TriggerWithOutcomeProbabilityConditions, ok := ActionmapMap["triggerWithOutcomeProbabilityConditions"].([]interface{}); ok {
-		TriggerWithOutcomeProbabilityConditionsString, _ := json.Marshal(TriggerWithOutcomeProbabilityConditions)
-		json.Unmarshal(TriggerWithOutcomeProbabilityConditionsString, &o.TriggerWithOutcomeProbabilityConditions)
-	}
-	
-	if TriggerWithOutcomePercentileConditions, ok := ActionmapMap["triggerWithOutcomePercentileConditions"].([]interface{}); ok {
-		TriggerWithOutcomePercentileConditionsString, _ := json.Marshal(TriggerWithOutcomePercentileConditions)
-		json.Unmarshal(TriggerWithOutcomePercentileConditionsString, &o.TriggerWithOutcomePercentileConditions)
-	}
-	
-	if TriggerWithOutcomeQuantileConditions, ok := ActionmapMap["triggerWithOutcomeQuantileConditions"].([]interface{}); ok {
-		TriggerWithOutcomeQuantileConditionsString, _ := json.Marshal(TriggerWithOutcomeQuantileConditions)
-		json.Unmarshal(TriggerWithOutcomeQuantileConditionsString, &o.TriggerWithOutcomeQuantileConditions)
 	}
 	
 	if PageUrlConditions, ok := ActionmapMap["pageUrlConditions"].([]interface{}); ok {

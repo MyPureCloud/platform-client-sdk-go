@@ -13,6 +13,19 @@
     "return": "Agenticvirtualagentjob",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewVirtualAgentsApiWithConfig(config)\n\nvar virtualAgentId string // Virtual Agent ID\n// Start the deletion of a virtualAgent.\ndata, response, err := apiInstance.DeleteAgenticVirtualagentJobs(virtualAgentId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteAgenticVirtualagentJobs: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "deleteconversationsemailssummariessetting": {
+    "operationId": "deleteconversationsemailssummariessetting",
+    "functionName": "DeleteConversationsEmailsSummariesSetting",
+    "signature": "DeleteConversationsEmailsSummariesSetting(summarySettingId)",
+    "parameters": [
+      {
+        "name": "summarySettingId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar summarySettingId string // Summary setting id\n// Delete an email summary setting.\nresponse, err := apiInstance.DeleteConversationsEmailsSummariesSetting(summarySettingId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteConversationsEmailsSummariesSetting: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
   "deleteconversationssummariessetting": {
     "operationId": "deleteconversationssummariessetting",
     "functionName": "DeleteConversationsSummariesSetting",
@@ -116,6 +129,93 @@
     ],
     "return": "Agenticvirtualagententitylisting",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewVirtualAgentsApiWithConfig(config)\n\nvar name string // Filter by matching name - case insensitive.\nvar nameContains string // Filter by name contains - case insensitive.\nvar status string // Filter by status.\nvar sortBy string // Sort by. Default value dateModified.\nvar sortOrder string // Sort Order. Default value desc.\nvar pageNumber int // Page number.\nvar pageSize int // Page size. The maximum page size is 100.\n// Get all virtual agents.\ndata, response, err := apiInstance.GetAgenticVirtualagents(name, nameContains, status, sortBy, sortOrder, pageNumber, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetAgenticVirtualagents: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "getconversationsallsummariessettings": {
+    "operationId": "getconversationsallsummariessettings",
+    "functionName": "GetConversationsAllSummariesSettings",
+    "signature": "GetConversationsAllSummariesSettings(pageNumber, pageSize, name, sortOrder, sortBy)",
+    "parameters": [
+      {
+        "name": "pageNumber",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": "false"
+      },
+      {
+        "name": "sortOrder",
+        "type": "string",
+        "required": "false"
+      },
+      {
+        "name": "sortBy",
+        "type": "string",
+        "required": "false"
+      }
+    ],
+    "return": "Summarysettingslist",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar pageNumber int // Page number.\nvar pageSize int // Page size. The maximum page size is 100.\nvar name string // Filter by partially matching name - case insensitive.\nvar sortOrder string // Sort Order. Default value desc.\nvar sortBy string // Sort by. Default value dateModified.\n// Get all email and live summary settings.\ndata, response, err := apiInstance.GetConversationsAllSummariesSettings(pageNumber, pageSize, name, sortOrder, sortBy)\nif err != nil {\n\tfmt.Printf(\"Error calling GetConversationsAllSummariesSettings: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "getconversationsemailssummariessetting": {
+    "operationId": "getconversationsemailssummariessetting",
+    "functionName": "GetConversationsEmailsSummariesSetting",
+    "signature": "GetConversationsEmailsSummariesSetting(summarySettingId)",
+    "parameters": [
+      {
+        "name": "summarySettingId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "return": "Emailsummarysetting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar summarySettingId string // Summary setting id\n// Retrieve an email summary setting.\ndata, response, err := apiInstance.GetConversationsEmailsSummariesSetting(summarySettingId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetConversationsEmailsSummariesSetting: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "getconversationsemailssummariessettings": {
+    "operationId": "getconversationsemailssummariessettings",
+    "functionName": "GetConversationsEmailsSummariesSettings",
+    "signature": "GetConversationsEmailsSummariesSettings(pageNumber, pageSize, name, sortOrder, language, sortBy)",
+    "parameters": [
+      {
+        "name": "pageNumber",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": "false"
+      },
+      {
+        "name": "sortOrder",
+        "type": "string",
+        "required": "false"
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "required": "false"
+      },
+      {
+        "name": "sortBy",
+        "type": "string",
+        "required": "false"
+      }
+    ],
+    "return": "Emailsummarysettingentitylisting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar pageNumber int // Page number.\nvar pageSize int // Page size. The maximum page size is 100.\nvar name string // Filter by partially matching name - case insensitive.\nvar sortOrder string // Sort Order. Default value desc.\nvar language string // Filter by matching language - case insensitive.\nvar sortBy string // Sort by. Default value dateModified.\n// Get all email summary settings.\ndata, response, err := apiInstance.GetConversationsEmailsSummariesSettings(pageNumber, pageSize, name, sortOrder, language, sortBy)\nif err != nil {\n\tfmt.Printf(\"Error calling GetConversationsEmailsSummariesSettings: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getconversationssummariessetting": {
     "operationId": "getconversationssummariessetting",
@@ -437,6 +537,33 @@
     "return": "Agenticvirtualagent",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewVirtualAgentsApiWithConfig(config)\n\nvar body platformclientv2.Createagenticvirtualagent // \n// Create a virtual agent.\ndata, response, err := apiInstance.PostAgenticVirtualagents(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostAgenticVirtualagents: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "postconversationsemailssummariespreview": {
+    "operationId": "postconversationsemailssummariespreview",
+    "functionName": "PostConversationsEmailsSummariesPreview",
+    "signature": "PostConversationsEmailsSummariesPreview(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Emailsummarysettingwithtranscript",
+        "required": "true"
+      }
+    ],
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar body platformclientv2.Emailsummarysettingwithtranscript // \n// Trigger summary preview event generation.\nresponse, err := apiInstance.PostConversationsEmailsSummariesPreview(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostConversationsEmailsSummariesPreview: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
+  "postconversationsemailssummariessettings": {
+    "operationId": "postconversationsemailssummariessettings",
+    "functionName": "PostConversationsEmailsSummariesSettings",
+    "signature": "PostConversationsEmailsSummariesSettings(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Emailsummarysetting",
+        "required": "true"
+      }
+    ],
+    "return": "Emailsummarysetting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar body platformclientv2.Emailsummarysetting // \n// Create an email summary setting.\ndata, response, err := apiInstance.PostConversationsEmailsSummariesSettings(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostConversationsEmailsSummariesSettings: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "postconversationssummariespreview": {
     "operationId": "postconversationssummariespreview",
     "functionName": "PostConversationsSummariesPreview",
@@ -605,6 +732,25 @@
     ],
     "return": "Uploadurlresponse",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewUploadsApiWithConfig(config)\n\nvar body platformclientv2.Uploadurlrequest // query\n// Generate presigned URL for uploading a file content to generate guide\ndata, response, err := apiInstance.PostGuidesUploads(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostGuidesUploads: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "putconversationsemailssummariessetting": {
+    "operationId": "putconversationsemailssummariessetting",
+    "functionName": "PutConversationsEmailsSummariesSetting",
+    "signature": "PutConversationsEmailsSummariesSetting(summarySettingId, body)",
+    "parameters": [
+      {
+        "name": "summarySettingId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Emailsummarysetting",
+        "required": "true"
+      }
+    ],
+    "return": "Emailsummarysetting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewAIStudioApiWithConfig(config)\n\nvar summarySettingId string // Summary setting id\nvar body platformclientv2.Emailsummarysetting // \n// Update an email summary setting.\ndata, response, err := apiInstance.PutConversationsEmailsSummariesSetting(summarySettingId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PutConversationsEmailsSummariesSetting: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "putconversationssummariessetting": {
     "operationId": "putconversationssummariessetting",
@@ -5948,6 +6094,20 @@
     "return": "Flowentitylisting",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewArchitectApiWithConfig(config)\n\nvar varType []string // Type\nvar pageNumber int // Page number\nvar pageSize int // Page size\nvar sortBy string // Sort by\nvar sortOrder string // Sort order\nvar id []string // ID. Deprecated, use GET /api/v2/flows/lookup with the ids parameter instead\nvar name string // Name\nvar description string // Description\nvar nameOrDescription string // Name or description\nvar publishVersionId string // Publish version ID\nvar editableBy string // Editable by\nvar lockedBy string // Locked by\nvar lockedByClientId string // Locked by client ID\nvar secure string // Secure\nvar deleted bool // Include deleted\nvar includeSchemas bool // Include variable schemas\nvar virtualAgentEnabled bool // Include/exclude virtual agent flows\nvar publishedAfter string // Published after\nvar publishedBefore string // Published before\nvar divisionId []string // division ID(s)\n// Get a pageable list of flows, filtered by query parameters\ndata, response, err := apiInstance.GetFlows(varType, pageNumber, pageSize, sortBy, sortOrder, id, name, description, nameOrDescription, publishVersionId, editableBy, lockedBy, lockedByClientId, secure, deleted, includeSchemas, virtualAgentEnabled, publishedAfter, publishedBefore, divisionId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetFlows: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "getflowsbusinessprocessexecution": {
+    "operationId": "getflowsbusinessprocessexecution",
+    "functionName": "GetFlowsBusinessprocessExecution",
+    "signature": "GetFlowsBusinessprocessExecution(flowExecutionId)",
+    "parameters": [
+      {
+        "name": "flowExecutionId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "return": "Businessprocessflowexecution",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewArchitectApiWithConfig(config)\n\nvar flowExecutionId string // flow execution ID\n// Get the details of a business process flow execution.\ndata, response, err := apiInstance.GetFlowsBusinessprocessExecution(flowExecutionId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetFlowsBusinessprocessExecution: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "getflowsdatatable": {
     "operationId": "getflowsdatatable",
     "functionName": "GetFlowsDatatable",
@@ -7173,6 +7333,20 @@
     ],
     "return": "Flow",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewArchitectApiWithConfig(config)\n\nvar flow string // Flow ID\n// Unlock flow\ndata, response, err := apiInstance.PostFlowsActionsUnlock(flow)\nif err != nil {\n\tfmt.Printf(\"Error calling PostFlowsActionsUnlock: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "postflowsbusinessprocessexecutions": {
+    "operationId": "postflowsbusinessprocessexecutions",
+    "functionName": "PostFlowsBusinessprocessExecutions",
+    "signature": "PostFlowsBusinessprocessExecutions(launchRequest)",
+    "parameters": [
+      {
+        "name": "launchRequest",
+        "type": "Businessprocessflowlaunchrequest",
+        "required": "true"
+      }
+    ],
+    "return": "Businessprocessflowlaunchresponse",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewArchitectApiWithConfig(config)\n\nvar launchRequest platformclientv2.Businessprocessflowlaunchrequest // \n// Launch an instance of a business process flow.\ndata, response, err := apiInstance.PostFlowsBusinessprocessExecutions(launchRequest)\nif err != nil {\n\tfmt.Printf(\"Error calling PostFlowsBusinessprocessExecutions: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "postflowsdatatableexportjobs": {
     "operationId": "postflowsdatatableexportjobs",
@@ -9214,16 +9388,21 @@
   "getbillingcontract": {
     "operationId": "getbillingcontract",
     "functionName": "GetBillingContract",
-    "signature": "GetBillingContract(contractId)",
+    "signature": "GetBillingContract(contractId, includeAiSubItemCharges)",
     "parameters": [
       {
         "name": "contractId",
         "type": "string",
         "required": "true"
+      },
+      {
+        "name": "includeAiSubItemCharges",
+        "type": "bool",
+        "required": "false"
       }
     ],
     "return": "Billingcontract",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewBillingApiWithConfig(config)\n\nvar contractId string // The contract number.\n// Get billing contract\ndata, response, err := apiInstance.GetBillingContract(contractId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetBillingContract: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewBillingApiWithConfig(config)\n\nvar contractId string // The contract number.\nvar includeAiSubItemCharges bool // Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans.\n// Get billing contract\ndata, response, err := apiInstance.GetBillingContract(contractId, includeAiSubItemCharges)\nif err != nil {\n\tfmt.Printf(\"Error calling GetBillingContract: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getbillingcontractbillingperiod": {
     "operationId": "getbillingcontractbillingperiod",
@@ -9412,6 +9591,25 @@
     ],
     "return": "Trusteebillingoverview",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewBillingApiWithConfig(config)\n\nvar trustorOrgId string // The organization ID of the trustor (customer) organization.\nvar billingPeriodIndex int // 0 for active period (overview data may change until period closes). 1 for prior completed billing period. 2 for two billing cycles prior, and so on.\n// Get the billing overview for an organization that is managed by a partner.\ndata, response, err := apiInstance.GetBillingTrusteebillingoverviewTrustorOrgId(trustorOrgId, billingPeriodIndex)\nif err != nil {\n\tfmt.Printf(\"Error calling GetBillingTrusteebillingoverviewTrustorOrgId: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "postbillingvendorusageorganization": {
+    "operationId": "postbillingvendorusageorganization",
+    "functionName": "PostBillingVendorusageOrganization",
+    "signature": "PostBillingVendorusageOrganization(organizationId, body)",
+    "parameters": [
+      {
+        "name": "organizationId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Meteredappusagecreate",
+        "required": "false"
+      }
+    ],
+    "return": "Meteredappusagecreate",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewBillingApiWithConfig(config)\n\nvar organizationId string // The ID of the customer organization to submit usage for.\nvar body platformclientv2.Meteredappusagecreate // App usage submission detail\n// Submit metered app usage data.\ndata, response, err := apiInstance.PostBillingVendorusageOrganization(organizationId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostBillingVendorusageOrganization: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "deletebusinessrulesdecisiontable": {
     "operationId": "deletebusinessrulesdecisiontable",
@@ -14038,6 +14236,25 @@
     "return": "Conversationsummariesgetresponse",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewConversationsApiWithConfig(config)\n\nvar conversationId string // Conversation ID\n// Get the summaries of the conversation.\ndata, response, err := apiInstance.GetConversationSummaries(conversationId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetConversationSummaries: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "getconversationsummary": {
+    "operationId": "getconversationsummary",
+    "functionName": "GetConversationSummary",
+    "signature": "GetConversationSummary(conversationId, summaryId)",
+    "parameters": [
+      {
+        "name": "conversationId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "summaryId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "return": "Conversationsummary",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewConversationsApiWithConfig(config)\n\nvar conversationId string // Conversation ID\nvar summaryId string // Summary ID\n// Get a single conversation summary by ID.\ndata, response, err := apiInstance.GetConversationSummary(conversationId, summaryId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetConversationSummary: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "getconversations": {
     "operationId": "getconversations",
     "functionName": "GetConversations",
@@ -17991,6 +18208,25 @@
       }
     ],
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewConversationsApiWithConfig(config)\n\nvar conversationId string // conversationId\n// Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation\nresponse, err := apiInstance.PostConversationsEmailReconnect(conversationId)\nif err != nil {\n\tfmt.Printf(\"Error calling PostConversationsEmailReconnect: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
+  "postconversationsemailsummaries": {
+    "operationId": "postconversationsemailsummaries",
+    "functionName": "PostConversationsEmailSummaries",
+    "signature": "PostConversationsEmailSummaries(conversationId, body)",
+    "parameters": [
+      {
+        "name": "conversationId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Ondemandconversationsummaryrequest",
+        "required": "false"
+      }
+    ],
+    "return": "Ondemandemailsummaryacceptedresponse",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewConversationsApiWithConfig(config)\n\nvar conversationId string // Conversation ID\nvar body platformclientv2.Ondemandconversationsummaryrequest // On-demand summary request\n// Request an on-demand summary for an email conversation.\ndata, response, err := apiInstance.PostConversationsEmailSummaries(conversationId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostConversationsEmailSummaries: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "postconversationsemails": {
     "operationId": "postconversationsemails",
@@ -28069,19 +28305,6 @@
     ],
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar schemaId string // Schema ID\n// Delete a schema\nresponse, err := apiInstance.DeleteJourneyExternaleventsSchema(schemaId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteJourneyExternaleventsSchema: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
   },
-  "deletejourneyoutcome": {
-    "operationId": "deletejourneyoutcome",
-    "functionName": "DeleteJourneyOutcome",
-    "signature": "DeleteJourneyOutcome(outcomeId)",
-    "parameters": [
-      {
-        "name": "outcomeId",
-        "type": "string",
-        "required": "true"
-      }
-    ],
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar outcomeId string // ID of the outcome.\n// Deprecated. Delete an outcome.\nresponse, err := apiInstance.DeleteJourneyOutcome(outcomeId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteJourneyOutcome: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
-  },
   "deletejourneyoutcomespredictor": {
     "operationId": "deletejourneyoutcomespredictor",
     "functionName": "DeleteJourneyOutcomesPredictor",
@@ -28476,59 +28699,6 @@
     "return": "Schemaquantitylimits",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\n// Get quantitative limits on schemas\ndata, response, err := apiInstance.GetJourneyExternaleventsSchemasLimits()\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneyExternaleventsSchemasLimits: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
-  "getjourneyoutcome": {
-    "operationId": "getjourneyoutcome",
-    "functionName": "GetJourneyOutcome",
-    "signature": "GetJourneyOutcome(outcomeId)",
-    "parameters": [
-      {
-        "name": "outcomeId",
-        "type": "string",
-        "required": "true"
-      }
-    ],
-    "return": "Outcome",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar outcomeId string // ID of the outcome.\n// Deprecated. Retrieve a single outcome.\ndata, response, err := apiInstance.GetJourneyOutcome(outcomeId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneyOutcome: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
-  },
-  "getjourneyoutcomes": {
-    "operationId": "getjourneyoutcomes",
-    "functionName": "GetJourneyOutcomes",
-    "signature": "GetJourneyOutcomes(pageNumber, pageSize, sortBy, outcomeIds, queryFields, queryValue)",
-    "parameters": [
-      {
-        "name": "pageNumber",
-        "type": "int",
-        "required": "false"
-      },
-      {
-        "name": "pageSize",
-        "type": "int",
-        "required": "false"
-      },
-      {
-        "name": "sortBy",
-        "type": "string",
-        "required": "false"
-      },
-      {
-        "name": "outcomeIds",
-        "type": "[]string",
-        "required": "false"
-      },
-      {
-        "name": "queryFields",
-        "type": "[]string",
-        "required": "false"
-      },
-      {
-        "name": "queryValue",
-        "type": "string",
-        "required": "false"
-      }
-    ],
-    "return": "Outcomelisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar pageNumber int // Page number\nvar pageSize int // Page size\nvar sortBy string // Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).\nvar outcomeIds []string // IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request.\nvar queryFields []string // Outcome field(s) to query on. Requires 'queryValue' to also be set.\nvar queryValue string // Value to query on using fuzzy matching. Requires 'queryFields' to also be set.\n// Deprecated. Retrieve all outcomes.\ndata, response, err := apiInstance.GetJourneyOutcomes(pageNumber, pageSize, sortBy, outcomeIds, queryFields, queryValue)\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneyOutcomes: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
-  },
   "getjourneyoutcomesattributionsjob": {
     "operationId": "getjourneyoutcomesattributionsjob",
     "functionName": "GetJourneyOutcomesAttributionsJob",
@@ -28639,7 +28809,7 @@
       }
     ],
     "return": "Segmentlisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar sortBy string // Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar isActive bool // Determines whether or not to show only active segments.\nvar segmentIds []string // IDs of segments to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 100 segments are allowed per request.\nvar queryFields []string // Segment field(s) to query on. Requires 'queryValue' to also be set.\nvar queryValue string // Value to query on using fuzzy matching. Requires 'queryFields' to also be set.\nvar displayNames []string // Display names of segments to return. Case-insensitive matching. Maximum of 5. Must not contain exact duplicates (case-sensitive). Use of this parameter is not compatible with pagination or sorting or querying or segmentIds.\n// Retrieve all segments.\ndata, response, err := apiInstance.GetJourneySegments(sortBy, pageSize, pageNumber, isActive, segmentIds, queryFields, queryValue, displayNames)\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneySegments: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar sortBy string // Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar isActive bool // Determines whether or not to show only active segments.\nvar segmentIds []string // IDs of segments to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 100 segments are allowed per request.\nvar queryFields []string // Segment field(s) to query on. Requires 'queryValue' to also be set.\nvar queryValue string // Value to query on using fuzzy matching. Requires 'queryFields' to also be set.\nvar displayNames []string // Display names of segments to return. Case-insensitive matching. Maximum of 5. Must not contain exact duplicates (case-sensitive). Use of this parameter is not compatible with pagination or sorting or querying or segmentIds.\n// Retrieve all segments.\ndata, response, err := apiInstance.GetJourneySegments(sortBy, pageSize, pageNumber, isActive, segmentIds, queryFields, queryValue, displayNames)\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneySegments: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getjourneysession": {
     "operationId": "getjourneysession",
@@ -28935,6 +29105,25 @@
     "return": "Datarange",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\n// Get details about the data available for journey queries including oldest and newest event dates\ndata, response, err := apiInstance.GetJourneyViewsDataDetails()\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneyViewsDataDetails: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "getjourneyviewseffortscores": {
+    "operationId": "getjourneyviewseffortscores",
+    "functionName": "GetJourneyViewsEffortScores",
+    "signature": "GetJourneyViewsEffortScores(days, band)",
+    "parameters": [
+      {
+        "name": "days",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "band",
+        "type": "string",
+        "required": "false"
+      }
+    ],
+    "return": "Effortscoreresponse",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar days int // Trailing window length, in days (window always includes today)\nvar band string // Effort score band to filter by\n// Get effort score data\ndata, response, err := apiInstance.GetJourneyViewsEffortScores(days, band)\nif err != nil {\n\tfmt.Printf(\"Error calling GetJourneyViewsEffortScores: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "getjourneyviewseventdefinition": {
     "operationId": "getjourneyviewseventdefinition",
     "functionName": "GetJourneyViewsEventdefinition",
@@ -29103,25 +29292,6 @@
     ],
     "return": "Externaleventsconfiguration",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar configId string // The ID of the external event configuration.\nvar body platformclientv2.Updateexternaleventsconfigurationrequest // \n// Update an external events configuration.\ndata, response, err := apiInstance.PatchJourneyExternaleventsConfiguration(configId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PatchJourneyExternaleventsConfiguration: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
-  },
-  "patchjourneyoutcome": {
-    "operationId": "patchjourneyoutcome",
-    "functionName": "PatchJourneyOutcome",
-    "signature": "PatchJourneyOutcome(outcomeId, body)",
-    "parameters": [
-      {
-        "name": "outcomeId",
-        "type": "string",
-        "required": "true"
-      },
-      {
-        "name": "body",
-        "type": "Patchoutcome",
-        "required": "false"
-      }
-    ],
-    "return": "Outcome",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar outcomeId string // ID of the outcome.\nvar body platformclientv2.Patchoutcome // \n// Deprecated. Update an outcome.\ndata, response, err := apiInstance.PatchJourneyOutcome(outcomeId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PatchJourneyOutcome: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "patchjourneysegment": {
     "operationId": "patchjourneysegment",
@@ -29329,20 +29499,6 @@
     ],
     "return": "Flowpaths",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar body platformclientv2.Flowpathsquery // \n// Query for flow paths.\ndata, response, err := apiInstance.PostJourneyFlowsPathsQuery(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostJourneyFlowsPathsQuery: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
-  },
-  "postjourneyoutcomes": {
-    "operationId": "postjourneyoutcomes",
-    "functionName": "PostJourneyOutcomes",
-    "signature": "PostJourneyOutcomes(body)",
-    "parameters": [
-      {
-        "name": "body",
-        "type": "Outcomerequest",
-        "required": "false"
-      }
-    ],
-    "return": "Outcome",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewJourneyApiWithConfig(config)\n\nvar body platformclientv2.Outcomerequest // \n// Deprecated. Create an outcome.\ndata, response, err := apiInstance.PostJourneyOutcomes(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostJourneyOutcomes: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "postjourneyoutcomesattributionsjobs": {
     "operationId": "postjourneyoutcomesattributionsjobs",
@@ -38116,6 +38272,20 @@
     "return": "Contactlisttemplateentitylisting",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewOutboundApiWithConfig(config)\n\nvar pageSize int // Page size. The max that will be returned is 100.\nvar pageNumber int // Page number\nvar allowEmptyResult bool // Whether to return an empty page when there are no results for that page\nvar filterType string // Filter type\nvar name string // Name\nvar timeZone string // Filter by time zone\nvar sortBy string // Sort by\nvar sortOrder string // Sort order\n// Query a list of contact list templates\ndata, response, err := apiInstance.GetOutboundContactlisttemplates(pageSize, pageNumber, allowEmptyResult, filterType, name, timeZone, sortBy, sortOrder)\nif err != nil {\n\tfmt.Printf(\"Error calling GetOutboundContactlisttemplates: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "getoutbounddiagnosticscampaigncurrentstate": {
+    "operationId": "getoutbounddiagnosticscampaigncurrentstate",
+    "functionName": "GetOutboundDiagnosticsCampaignCurrentstate",
+    "signature": "GetOutboundDiagnosticsCampaignCurrentstate(campaignId)",
+    "parameters": [
+      {
+        "name": "campaignId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "return": "Campaigndiagnosticcurrentstate",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewOutboundApiWithConfig(config)\n\nvar campaignId string // Campaign ID\n// Get current state for a campaign\ndata, response, err := apiInstance.GetOutboundDiagnosticsCampaignCurrentstate(campaignId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetOutboundDiagnosticsCampaignCurrentstate: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "getoutbounddiagnosticscampaignsummary": {
     "operationId": "getoutbounddiagnosticscampaignsummary",
     "functionName": "GetOutboundDiagnosticsCampaignSummary",
@@ -39417,6 +39587,25 @@
     "return": "Contactlistingresponse",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewOutboundApiWithConfig(config)\n\nvar contactListId string // Contact List ID\nvar body platformclientv2.Contactlistingrequest // Contact search parameters.\n// Query contacts from a contact list.\ndata, response, err := apiInstance.PostOutboundContactlistContactsSearch(contactListId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostOutboundContactlistContactsSearch: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "postoutboundcontactlistcontactssearchcounts": {
+    "operationId": "postoutboundcontactlistcontactssearchcounts",
+    "functionName": "PostOutboundContactlistContactsSearchCounts",
+    "signature": "PostOutboundContactlistContactsSearchCounts(contactListId, body)",
+    "parameters": [
+      {
+        "name": "contactListId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Contactsearchcountrequest",
+        "required": "true"
+      }
+    ],
+    "return": "Contactsearchcountresponse",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewOutboundApiWithConfig(config)\n\nvar contactListId string // Contact List ID\nvar body platformclientv2.Contactsearchcountrequest // Contact count parameters.\n// Count contacts from a contact list matching filter criteria.\ndata, response, err := apiInstance.PostOutboundContactlistContactsSearchCounts(contactListId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostOutboundContactlistContactsSearchCounts: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "postoutboundcontactlistexport": {
     "operationId": "postoutboundcontactlistexport",
     "functionName": "PostOutboundContactlistExport",
@@ -39574,6 +39763,20 @@
       }
     ],
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewOutboundApiWithConfig(config)\n\nvar conversationId string // Conversation ID\n// Add phone numbers to a Dialer DNC list.\nresponse, err := apiInstance.PostOutboundConversationDnc(conversationId)\nif err != nil {\n\tfmt.Printf(\"Error calling PostOutboundConversationDnc: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
+  "postoutbounddiagnosticscampaignscurrentstatebulk": {
+    "operationId": "postoutbounddiagnosticscampaignscurrentstatebulk",
+    "functionName": "PostOutboundDiagnosticsCampaignsCurrentstateBulk",
+    "signature": "PostOutboundDiagnosticsCampaignsCurrentstateBulk(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Campaigndiagnosticcurrentstatebulkretrievebody",
+        "required": "true"
+      }
+    ],
+    "return": "Campaigndiagnosticcurrentstateentitylisting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewOutboundApiWithConfig(config)\n\nvar body platformclientv2.Campaigndiagnosticcurrentstatebulkretrievebody // Campaign IDs to retrieve diagnostic state for.\n// Get current state for multiple campaigns\ndata, response, err := apiInstance.PostOutboundDiagnosticsCampaignsCurrentstateBulk(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostOutboundDiagnosticsCampaignsCurrentstateBulk: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "postoutbounddigitalrulesets": {
     "operationId": "postoutbounddigitalrulesets",
@@ -41506,7 +41709,7 @@
   "getqualityforms": {
     "operationId": "getqualityforms",
     "functionName": "GetQualityForms",
-    "signature": "GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+    "signature": "GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41547,10 +41750,15 @@
         "name": "sortOrder",
         "type": "string",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "string",
+        "required": "false"
       }
     ],
     "return": "Evaluationformresponseentitylisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // The total page size requested\nvar pageNumber int // The page number requested\nvar sortBy string // variable name requested to sort by\nvar nextPage string // next page token\nvar previousPage string // Previous page token\nvar expand string // If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\nvar name string // Name\nvar sortOrder string // Order to sort results, either asc or desc\n// Get the list of evaluation forms. If you set \\\"expand=publishHistory\\\", then you will be able to get published versions for each corresponding evaluation form.\ndata, response, err := apiInstance.GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityForms: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // The total page size requested\nvar pageNumber int // The page number requested\nvar sortBy string // variable name requested to sort by\nvar nextPage string // next page token\nvar previousPage string // Previous page token\nvar expand string // If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\nvar name string // Name\nvar sortOrder string // Order to sort results, either asc or desc\nvar evaluationFormType string // Return only forms of this type.\n// Get the list of evaluation forms. If you set \\\"expand=publishHistory\\\", then you will be able to get published versions for each corresponding evaluation form.\ndata, response, err := apiInstance.GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityForms: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getqualityformsevaluation": {
     "operationId": "getqualityformsevaluation",
@@ -41598,7 +41806,7 @@
   "getqualityformsevaluations": {
     "operationId": "getqualityformsevaluations",
     "functionName": "GetQualityFormsEvaluations",
-    "signature": "GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+    "signature": "GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41639,10 +41847,15 @@
         "name": "sortOrder",
         "type": "string",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "string",
+        "required": "false"
       }
     ],
     "return": "Evaluationformresponseentitylisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // The total page size requested\nvar pageNumber int // The page number requested\nvar sortBy string // variable name requested to sort by\nvar nextPage string // next page token\nvar previousPage string // Previous page token\nvar expand string // If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\nvar name string // Name\nvar sortOrder string // Order to sort results, either asc or desc\n// Get the list of evaluation forms\ndata, response, err := apiInstance.GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityFormsEvaluations: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // The total page size requested\nvar pageNumber int // The page number requested\nvar sortBy string // variable name requested to sort by\nvar nextPage string // next page token\nvar previousPage string // Previous page token\nvar expand string // If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\nvar name string // Name\nvar sortOrder string // Order to sort results, either asc or desc\nvar evaluationFormType string // Return only forms of this type.\n// Get the list of evaluation forms\ndata, response, err := apiInstance.GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityFormsEvaluations: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getqualityformsevaluationsbulk": {
     "operationId": "getqualityformsevaluationsbulk",
@@ -41847,7 +42060,7 @@
   "getqualitypublishedforms": {
     "operationId": "getqualitypublishedforms",
     "functionName": "GetQualityPublishedforms",
-    "signature": "GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext)",
+    "signature": "GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41868,10 +42081,15 @@
         "name": "onlyLatestPerContext",
         "type": "bool",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "string",
+        "required": "false"
       }
     ],
     "return": "Evaluationformresponseentitylisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar name string // Name\nvar onlyLatestPerContext bool // onlyLatestPerContext\n// Get the published evaluation forms.\ndata, response, err := apiInstance.GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityPublishedforms: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar name string // Name\nvar onlyLatestPerContext bool // onlyLatestPerContext\nvar evaluationFormType string // Return only forms of this type.\n// Get the published evaluation forms.\ndata, response, err := apiInstance.GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityPublishedforms: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getqualitypublishedformsevaluation": {
     "operationId": "getqualitypublishedformsevaluation",
@@ -41890,7 +42108,7 @@
   "getqualitypublishedformsevaluations": {
     "operationId": "getqualitypublishedformsevaluations",
     "functionName": "GetQualityPublishedformsEvaluations",
-    "signature": "GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext)",
+    "signature": "GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41911,10 +42129,15 @@
         "name": "onlyLatestPerContext",
         "type": "bool",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "string",
+        "required": "false"
       }
     ],
     "return": "Evaluationformresponseentitylisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar name string // Name\nvar onlyLatestPerContext bool // onlyLatestPerContext\n// Get the published evaluation forms.\ndata, response, err := apiInstance.GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityPublishedformsEvaluations: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar name string // Name\nvar onlyLatestPerContext bool // onlyLatestPerContext\nvar evaluationFormType string // Return only forms of this type.\n// Get the published evaluation forms.\ndata, response, err := apiInstance.GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityPublishedformsEvaluations: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getqualitypublishedformsevaluationsdivisionview": {
     "operationId": "getqualitypublishedformsevaluationsdivisionview",
@@ -41933,7 +42156,7 @@
   "getqualitypublishedformsevaluationsdivisionviews": {
     "operationId": "getqualitypublishedformsevaluationsdivisionviews",
     "functionName": "GetQualityPublishedformsEvaluationsDivisionviews",
-    "signature": "GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, divisionId)",
+    "signature": "GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId)",
     "parameters": [
       {
         "name": "id",
@@ -41956,13 +42179,18 @@
         "required": "false"
       },
       {
+        "name": "evaluationFormType",
+        "type": "string",
+        "required": "false"
+      },
+      {
         "name": "divisionId",
         "type": "string",
         "required": "false"
       }
     ],
     "return": "Evaluationformdivisionviewlisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar id []string // A comma-delimited list of valid, published evaluation form ids\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar name string // Name\nvar divisionId string // divisionId\n// Get the published evaluation forms across any division.\ndata, response, err := apiInstance.GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, divisionId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityPublishedformsEvaluationsDivisionviews: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewQualityApiWithConfig(config)\n\nvar id []string // A comma-delimited list of valid, published evaluation form ids\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar name string // Name\nvar evaluationFormType string // Return only forms of this type.\nvar divisionId string // divisionId\n// Get the published evaluation forms across any division.\ndata, response, err := apiInstance.GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetQualityPublishedformsEvaluationsDivisionviews: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getqualitypublishedformssurvey": {
     "operationId": "getqualitypublishedformssurvey",

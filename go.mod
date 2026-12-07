@@ -1,4 +1,4 @@
-module github.com/mypurecloud/platform-client-sdk-go/v204
+module github.com/mypurecloud/platform-client-sdk-go/v205
 
 go 1.26.10
 

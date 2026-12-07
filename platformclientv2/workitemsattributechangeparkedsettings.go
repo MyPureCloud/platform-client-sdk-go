@@ -7,22 +7,19 @@ import (
 	"strings"
 )
 
-// Outcomeprobabilitycondition
-type Outcomeprobabilitycondition struct { 
+// Workitemsattributechangeparkedsettings
+type Workitemsattributechangeparkedsettings struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// OutcomeId - The outcome ID.
-	OutcomeId *string `json:"outcomeId,omitempty"`
+	// NewValue - New property value
+	NewValue *Parkedsettings `json:"newValue,omitempty"`
 
-	// MaximumProbability - Probability value for the selected outcome at or above which the action map will trigger.
-	MaximumProbability *float32 `json:"maximumProbability,omitempty"`
-
-	// Probability - Additional probability condition, where if set, the action map will trigger if the current outcome probability is lower or equal to the value.
-	Probability *float32 `json:"probability,omitempty"`
+	// OldValue - Old property value
+	OldValue *Parkedsettings `json:"oldValue,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Outcomeprobabilitycondition) SetField(field string, fieldValue interface{}) {
+func (o *Workitemsattributechangeparkedsettings) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -43,7 +40,7 @@ func (o *Outcomeprobabilitycondition) SetField(field string, fieldValue interfac
 	o.SetFieldNames[field] = true
 }
 
-func (o Outcomeprobabilitycondition) MarshalJSON() ([]byte, error) {
+func (o Workitemsattributechangeparkedsettings) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -81,44 +78,36 @@ func (o Outcomeprobabilitycondition) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Outcomeprobabilitycondition
+	type Alias Workitemsattributechangeparkedsettings
 	
 	return json.Marshal(&struct { 
-		OutcomeId *string `json:"outcomeId,omitempty"`
+		NewValue *Parkedsettings `json:"newValue,omitempty"`
 		
-		MaximumProbability *float32 `json:"maximumProbability,omitempty"`
-		
-		Probability *float32 `json:"probability,omitempty"`
+		OldValue *Parkedsettings `json:"oldValue,omitempty"`
 		Alias
 	}{ 
-		OutcomeId: o.OutcomeId,
+		NewValue: o.NewValue,
 		
-		MaximumProbability: o.MaximumProbability,
-		
-		Probability: o.Probability,
+		OldValue: o.OldValue,
 		Alias:    (Alias)(o),
 	})
 }
 
-func (o *Outcomeprobabilitycondition) UnmarshalJSON(b []byte) error {
-	var OutcomeprobabilityconditionMap map[string]interface{}
-	err := json.Unmarshal(b, &OutcomeprobabilityconditionMap)
+func (o *Workitemsattributechangeparkedsettings) UnmarshalJSON(b []byte) error {
+	var WorkitemsattributechangeparkedsettingsMap map[string]interface{}
+	err := json.Unmarshal(b, &WorkitemsattributechangeparkedsettingsMap)
 	if err != nil {
 		return err
 	}
 	
-	if OutcomeId, ok := OutcomeprobabilityconditionMap["outcomeId"].(string); ok {
-		o.OutcomeId = &OutcomeId
-	}
-    
-	if MaximumProbability, ok := OutcomeprobabilityconditionMap["maximumProbability"].(float64); ok {
-		MaximumProbabilityFloat32 := float32(MaximumProbability)
-		o.MaximumProbability = &MaximumProbabilityFloat32
+	if NewValue, ok := WorkitemsattributechangeparkedsettingsMap["newValue"].(map[string]interface{}); ok {
+		NewValueString, _ := json.Marshal(NewValue)
+		json.Unmarshal(NewValueString, &o.NewValue)
 	}
 	
-	if Probability, ok := OutcomeprobabilityconditionMap["probability"].(float64); ok {
-		ProbabilityFloat32 := float32(Probability)
-		o.Probability = &ProbabilityFloat32
+	if OldValue, ok := WorkitemsattributechangeparkedsettingsMap["oldValue"].(map[string]interface{}); ok {
+		OldValueString, _ := json.Marshal(OldValue)
+		json.Unmarshal(OldValueString, &o.OldValue)
 	}
 	
 
@@ -126,7 +115,7 @@ func (o *Outcomeprobabilitycondition) UnmarshalJSON(b []byte) error {
 }
 
 // String returns a JSON representation of the model
-func (o *Outcomeprobabilitycondition) String() string {
+func (o *Workitemsattributechangeparkedsettings) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

@@ -7,43 +7,25 @@ import (
 	"strings"
 )
 
-// Outcomelisting
-type Outcomelisting struct { 
+// Effortscoretopflows - Top flows for the filtered window, grouped by panel
+type Effortscoretopflows struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// Entities
-	Entities *[]Outcome `json:"entities,omitempty"`
+	// Digital - Top digital flows, ordered by descending count. Empty when the panel has no qualifying flows; null only if the backend omitted the panel
+	Digital *[]Effortscoreflow `json:"digital,omitempty"`
 
-	// PageSize
-	PageSize *int `json:"pageSize,omitempty"`
+	// Voice - Top voice flows, ordered by descending count. Empty when the panel has no qualifying flows; null only if the backend omitted the panel
+	Voice *[]Effortscoreflow `json:"voice,omitempty"`
 
-	// PageNumber
-	PageNumber *int `json:"pageNumber,omitempty"`
+	// DigitalBot - Top digital bot flows, ordered by descending count. Empty when the panel has no qualifying flows; null only if the backend omitted the panel
+	DigitalBot *[]Effortscoreflow `json:"digitalBot,omitempty"`
 
-	// Total
-	Total *int `json:"total,omitempty"`
-
-	// NextUri
-	NextUri *string `json:"nextUri,omitempty"`
-
-	// PreviousUri
-	PreviousUri *string `json:"previousUri,omitempty"`
-
-	// LastUri
-	LastUri *string `json:"lastUri,omitempty"`
-
-	// FirstUri
-	FirstUri *string `json:"firstUri,omitempty"`
-
-	// SelfUri
-	SelfUri *string `json:"selfUri,omitempty"`
-
-	// PageCount
-	PageCount *int `json:"pageCount,omitempty"`
+	// Meta - Limits applied to this ranking. Not a panel - do not iterate it as one
+	Meta *Effortscoretopflowsmeta `json:"meta,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Outcomelisting) SetField(field string, fieldValue interface{}) {
+func (o *Effortscoretopflows) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -64,7 +46,7 @@ func (o *Outcomelisting) SetField(field string, fieldValue interface{}) {
 	o.SetFieldNames[field] = true
 }
 
-func (o Outcomelisting) MarshalJSON() ([]byte, error) {
+func (o Effortscoretopflows) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -102,103 +84,54 @@ func (o Outcomelisting) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Outcomelisting
+	type Alias Effortscoretopflows
 	
 	return json.Marshal(&struct { 
-		Entities *[]Outcome `json:"entities,omitempty"`
+		Digital *[]Effortscoreflow `json:"digital,omitempty"`
 		
-		PageSize *int `json:"pageSize,omitempty"`
+		Voice *[]Effortscoreflow `json:"voice,omitempty"`
 		
-		PageNumber *int `json:"pageNumber,omitempty"`
+		DigitalBot *[]Effortscoreflow `json:"digitalBot,omitempty"`
 		
-		Total *int `json:"total,omitempty"`
-		
-		NextUri *string `json:"nextUri,omitempty"`
-		
-		PreviousUri *string `json:"previousUri,omitempty"`
-		
-		LastUri *string `json:"lastUri,omitempty"`
-		
-		FirstUri *string `json:"firstUri,omitempty"`
-		
-		SelfUri *string `json:"selfUri,omitempty"`
-		
-		PageCount *int `json:"pageCount,omitempty"`
+		Meta *Effortscoretopflowsmeta `json:"meta,omitempty"`
 		Alias
 	}{ 
-		Entities: o.Entities,
+		Digital: o.Digital,
 		
-		PageSize: o.PageSize,
+		Voice: o.Voice,
 		
-		PageNumber: o.PageNumber,
+		DigitalBot: o.DigitalBot,
 		
-		Total: o.Total,
-		
-		NextUri: o.NextUri,
-		
-		PreviousUri: o.PreviousUri,
-		
-		LastUri: o.LastUri,
-		
-		FirstUri: o.FirstUri,
-		
-		SelfUri: o.SelfUri,
-		
-		PageCount: o.PageCount,
+		Meta: o.Meta,
 		Alias:    (Alias)(o),
 	})
 }
 
-func (o *Outcomelisting) UnmarshalJSON(b []byte) error {
-	var OutcomelistingMap map[string]interface{}
-	err := json.Unmarshal(b, &OutcomelistingMap)
+func (o *Effortscoretopflows) UnmarshalJSON(b []byte) error {
+	var EffortscoretopflowsMap map[string]interface{}
+	err := json.Unmarshal(b, &EffortscoretopflowsMap)
 	if err != nil {
 		return err
 	}
 	
-	if Entities, ok := OutcomelistingMap["entities"].([]interface{}); ok {
-		EntitiesString, _ := json.Marshal(Entities)
-		json.Unmarshal(EntitiesString, &o.Entities)
+	if Digital, ok := EffortscoretopflowsMap["digital"].([]interface{}); ok {
+		DigitalString, _ := json.Marshal(Digital)
+		json.Unmarshal(DigitalString, &o.Digital)
 	}
 	
-	if PageSize, ok := OutcomelistingMap["pageSize"].(float64); ok {
-		PageSizeInt := int(PageSize)
-		o.PageSize = &PageSizeInt
+	if Voice, ok := EffortscoretopflowsMap["voice"].([]interface{}); ok {
+		VoiceString, _ := json.Marshal(Voice)
+		json.Unmarshal(VoiceString, &o.Voice)
 	}
 	
-	if PageNumber, ok := OutcomelistingMap["pageNumber"].(float64); ok {
-		PageNumberInt := int(PageNumber)
-		o.PageNumber = &PageNumberInt
+	if DigitalBot, ok := EffortscoretopflowsMap["digitalBot"].([]interface{}); ok {
+		DigitalBotString, _ := json.Marshal(DigitalBot)
+		json.Unmarshal(DigitalBotString, &o.DigitalBot)
 	}
 	
-	if Total, ok := OutcomelistingMap["total"].(float64); ok {
-		TotalInt := int(Total)
-		o.Total = &TotalInt
-	}
-	
-	if NextUri, ok := OutcomelistingMap["nextUri"].(string); ok {
-		o.NextUri = &NextUri
-	}
-    
-	if PreviousUri, ok := OutcomelistingMap["previousUri"].(string); ok {
-		o.PreviousUri = &PreviousUri
-	}
-    
-	if LastUri, ok := OutcomelistingMap["lastUri"].(string); ok {
-		o.LastUri = &LastUri
-	}
-    
-	if FirstUri, ok := OutcomelistingMap["firstUri"].(string); ok {
-		o.FirstUri = &FirstUri
-	}
-    
-	if SelfUri, ok := OutcomelistingMap["selfUri"].(string); ok {
-		o.SelfUri = &SelfUri
-	}
-    
-	if PageCount, ok := OutcomelistingMap["pageCount"].(float64); ok {
-		PageCountInt := int(PageCount)
-		o.PageCount = &PageCountInt
+	if Meta, ok := EffortscoretopflowsMap["meta"].(map[string]interface{}); ok {
+		MetaString, _ := json.Marshal(Meta)
+		json.Unmarshal(MetaString, &o.Meta)
 	}
 	
 
@@ -206,7 +139,7 @@ func (o *Outcomelisting) UnmarshalJSON(b []byte) error {
 }
 
 // String returns a JSON representation of the model
-func (o *Outcomelisting) String() string {
+func (o *Effortscoretopflows) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

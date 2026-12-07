@@ -7,22 +7,19 @@ import (
 	"strings"
 )
 
-// Outcomepercentilecondition
-type Outcomepercentilecondition struct { 
+// Contactsearchcountrequest
+type Contactsearchcountrequest struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// OutcomeId - The outcome ID.
-	OutcomeId *string `json:"outcomeId,omitempty"`
+	// ContactListFilterId - Contact List Filter ID. Either this property or criteria is required.
+	ContactListFilterId *string `json:"contactListFilterId,omitempty"`
 
-	// MaximumPercentile - Percentile value for the selected outcome, at or above which the action map will trigger.
-	MaximumPercentile *float32 `json:"maximumPercentile,omitempty"`
-
-	// FallbackPercentile - Additional percentile condition, where if set, the action map will trigger if the current outcome percentile is lower or equal to the value.
-	FallbackPercentile *float32 `json:"fallbackPercentile,omitempty"`
+	// Criteria - Criteria to filter the contacts by. Either this property or contactListFilterId is required.
+	Criteria *Contactbulksearchcriteria `json:"criteria,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Outcomepercentilecondition) SetField(field string, fieldValue interface{}) {
+func (o *Contactsearchcountrequest) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -43,7 +40,7 @@ func (o *Outcomepercentilecondition) SetField(field string, fieldValue interface
 	o.SetFieldNames[field] = true
 }
 
-func (o Outcomepercentilecondition) MarshalJSON() ([]byte, error) {
+func (o Contactsearchcountrequest) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -81,44 +78,35 @@ func (o Outcomepercentilecondition) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Outcomepercentilecondition
+	type Alias Contactsearchcountrequest
 	
 	return json.Marshal(&struct { 
-		OutcomeId *string `json:"outcomeId,omitempty"`
+		ContactListFilterId *string `json:"contactListFilterId,omitempty"`
 		
-		MaximumPercentile *float32 `json:"maximumPercentile,omitempty"`
-		
-		FallbackPercentile *float32 `json:"fallbackPercentile,omitempty"`
+		Criteria *Contactbulksearchcriteria `json:"criteria,omitempty"`
 		Alias
 	}{ 
-		OutcomeId: o.OutcomeId,
+		ContactListFilterId: o.ContactListFilterId,
 		
-		MaximumPercentile: o.MaximumPercentile,
-		
-		FallbackPercentile: o.FallbackPercentile,
+		Criteria: o.Criteria,
 		Alias:    (Alias)(o),
 	})
 }
 
-func (o *Outcomepercentilecondition) UnmarshalJSON(b []byte) error {
-	var OutcomepercentileconditionMap map[string]interface{}
-	err := json.Unmarshal(b, &OutcomepercentileconditionMap)
+func (o *Contactsearchcountrequest) UnmarshalJSON(b []byte) error {
+	var ContactsearchcountrequestMap map[string]interface{}
+	err := json.Unmarshal(b, &ContactsearchcountrequestMap)
 	if err != nil {
 		return err
 	}
 	
-	if OutcomeId, ok := OutcomepercentileconditionMap["outcomeId"].(string); ok {
-		o.OutcomeId = &OutcomeId
+	if ContactListFilterId, ok := ContactsearchcountrequestMap["contactListFilterId"].(string); ok {
+		o.ContactListFilterId = &ContactListFilterId
 	}
     
-	if MaximumPercentile, ok := OutcomepercentileconditionMap["maximumPercentile"].(float64); ok {
-		MaximumPercentileFloat32 := float32(MaximumPercentile)
-		o.MaximumPercentile = &MaximumPercentileFloat32
-	}
-	
-	if FallbackPercentile, ok := OutcomepercentileconditionMap["fallbackPercentile"].(float64); ok {
-		FallbackPercentileFloat32 := float32(FallbackPercentile)
-		o.FallbackPercentile = &FallbackPercentileFloat32
+	if Criteria, ok := ContactsearchcountrequestMap["criteria"].(map[string]interface{}); ok {
+		CriteriaString, _ := json.Marshal(Criteria)
+		json.Unmarshal(CriteriaString, &o.Criteria)
 	}
 	
 
@@ -126,7 +114,7 @@ func (o *Outcomepercentilecondition) UnmarshalJSON(b []byte) error {
 }
 
 // String returns a JSON representation of the model
-func (o *Outcomepercentilecondition) String() string {
+func (o *Contactsearchcountrequest) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

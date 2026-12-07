@@ -533,8 +533,6 @@
                 }, 
                 {
                     "name": "SelfUri",
-                    "description": "The URI for this object",
-                    "readOnly": true,
                     "dataType": "string"
                 }
             ]
@@ -1157,21 +1155,6 @@
                     "name": "TriggerWithEventConditions",
                     "description": "List of event conditions that must be satisfied to trigger the action map.",
                     "dataType": "[]Eventcondition"
-                }, 
-                {
-                    "name": "TriggerWithOutcomeProbabilityConditions",
-                    "description": "Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map.",
-                    "dataType": "[]Outcomeprobabilitycondition"
-                }, 
-                {
-                    "name": "TriggerWithOutcomePercentileConditions",
-                    "description": "Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map.",
-                    "dataType": "[]Outcomepercentilecondition"
-                }, 
-                {
-                    "name": "TriggerWithOutcomeQuantileConditions",
-                    "description": "Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/",
-                    "dataType": "[]Outcomequantilecondition"
                 }, 
                 {
                     "name": "PageUrlConditions",
@@ -7645,6 +7628,14 @@
                 }
             ]
         }, 
+        "agentscoringruleactions": { 
+            "properties": [
+            ]
+        }, 
+        "agentscoringrulecreateevaluationaction": { 
+            "properties": [
+            ]
+        }, 
         "agentscoringruleentitylisting": { 
             "properties": [
                 {
@@ -7687,6 +7678,10 @@
                     "name": "PageCount",
                     "dataType": "int"
                 }
+            ]
+        }, 
+        "agentscoringrulepublisheventaction": { 
+            "properties": [
             ]
         }, 
         "agentseffectiveschedulesetresponse": { 
@@ -7782,6 +7777,11 @@
                     "name": "SessionFilter",
                     "description": "Filters that target session-level data",
                     "dataType": "Agentstatesessionfilter"
+                }, 
+                {
+                    "name": "WorkitemFilter",
+                    "description": "Filters that target workitem-level data",
+                    "dataType": "Agentstateworkitemfilter"
                 }
             ]
         }, 
@@ -7903,6 +7903,23 @@
                 {
                     "name": "SessionOrder",
                     "description": "Search session order direction; default to asc",
+                    "dataType": "string",
+                    "enum": ["asc", "desc"]
+                }, 
+                {
+                    "name": "WorkitemFilter",
+                    "description": "Filters that target workitem-level data",
+                    "dataType": "Agentstateworkitemfilter"
+                }, 
+                {
+                    "name": "WorkitemOrderBy",
+                    "description": "Search workitem order dimension names; default to dateCreated",
+                    "dataType": "string",
+                    "enum": ["dateDue", "dateExpires", "dateStatusChanged", "priority", "dateAssignmentStateChanged", "dateCreated"]
+                }, 
+                {
+                    "name": "WorkitemOrder",
+                    "description": "Search workitem order direction; default to asc",
                     "dataType": "string",
                     "enum": ["asc", "desc"]
                 }
@@ -9353,6 +9370,11 @@
                     "description": "Flag that indicated whether or not the alert is for a rule with a condition for all members of a team.",
                     "required": true,
                     "dataType": "bool"
+                }, 
+                {
+                    "name": "AnomalyEvent",
+                    "description": "A summary of the Anomaly event that triggered the alert.",
+                    "dataType": "Anomalyeventsummary"
                 }
             ]
         }, 
@@ -10110,6 +10132,16 @@
                     "description": "The user's actual activity category",
                     "dataType": "string",
                     "enum": ["OnQueueWork", "Break", "Meal", "Meeting", "OffQueueWork", "TimeOff", "Training", "Unavailable", "Unscheduled", "Unknown"]
+                }, 
+                {
+                    "name": "WorkitemCount",
+                    "description": "The count of workitems assigned to the user",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Workitems",
+                    "description": "List of workitems assigned to the user",
+                    "dataType": "[]Analyticsagentstateagentworkitemresult"
                 }
             ]
         }, 
@@ -10282,6 +10314,16 @@
                     "name": "ActualActivityCategoryCounts",
                     "description": "List of count by actual activity category",
                     "dataType": "[]Agentstateactivitycategorycount"
+                }, 
+                {
+                    "name": "WorkitemStatusCategoryCounts",
+                    "description": "List of workitem count by status category",
+                    "dataType": "[]Agentstateworkitemstatuscategorycount"
+                }, 
+                {
+                    "name": "WorkitemAssignmentStateCounts",
+                    "description": "List of workitem count by assignment state",
+                    "dataType": "[]Agentstateworkitemassignmentstatecount"
                 }
             ]
         }, 
@@ -12249,6 +12291,54 @@
                 }
             ]
         }, 
+        "anomalyeventsummary": { 
+            "properties": [
+                {
+                    "name": "MetricName",
+                    "description": "The metric that was being monitored by the rule that triggered the alert.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "QueueName",
+                    "description": "The queue that was being monitored by the rule that triggered the alert.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "MediaType",
+                    "description": "The media type that was being monitored by the rule that triggred the alert.",
+                    "required": true,
+                    "dataType": "string",
+                    "enum": ["Voice", "Chat", "Email", "Callback", "Message"]
+                }, 
+                {
+                    "name": "ExpectedValue",
+                    "description": "The expected value of the metric.",
+                    "required": true,
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "ActualValue",
+                    "description": "The reported value of the metric at the time the alert was triggred.",
+                    "required": true,
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "AnomalyScore",
+                    "description": "The reported score at the time the alert was triggered.",
+                    "required": true,
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "MetricValueType",
+                    "description": "The value type of the metric monitored in the event.",
+                    "required": true,
+                    "dataType": "string",
+                    "enum": ["Count", "Min", "Timer", "Max", "Percentage", "Average", "Observation"]
+                }
+            ]
+        }, 
         "anomalyfilterrequest": { 
             "properties": [
                 {
@@ -12764,7 +12854,7 @@
             "properties": [
                 {
                     "name": "EventName",
-                    "description": "Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment and outcome conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. screen_viewed, search_performed, user_registered.",
+                    "description": "Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. screen_viewed, search_performed, user_registered.",
                     "required": true,
                     "dataType": "string"
                 }, 
@@ -15623,23 +15713,6 @@
                 }
             ]
         }, 
-        "associatedvaluefield": { 
-            "properties": [
-                {
-                    "name": "DataType",
-                    "description": "The data type of the value field.",
-                    "required": true,
-                    "dataType": "string",
-                    "enum": ["Number", "Integer"]
-                }, 
-                {
-                    "name": "Name",
-                    "description": "The field name for extracting value from event.",
-                    "required": true,
-                    "dataType": "string"
-                }
-            ]
-        }, 
         "asyncconversationquery": { 
             "properties": [
                 {
@@ -17362,6 +17435,19 @@
         }, 
         "automatedanswer": { 
             "properties": [
+                {
+                    "name": "AnswerId",
+                    "description": "Answer ID automatically selected by the system",
+                    "readOnly": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "VarType",
+                    "description": "Answer type automatically selected by the system",
+                    "readOnly": true,
+                    "dataType": "string",
+                    "enum": ["HighestScoring", "NotApplicable", "AiScoring", "EvaluationAssistance", "LowestScoring", "UserDefined"]
+                }
             ]
         }, 
         "automatictimezonemappingsettings": { 
@@ -18310,23 +18396,23 @@
                     "dataType": "float32"
                 }, 
                 {
-                    "name": "FairuseAllocation",
-                    "description": "Quantity of usage allowed under fair-use policies.",
+                    "name": "FreeAllocationQuantity",
+                    "description": "The quantity of usage included at no charge for the billing period, allocated per organization regardless of license count, in the product's unit of measure.",
                     "dataType": "float32"
                 }, 
                 {
-                    "name": "FairuseAmount",
-                    "description": "Monetary value of the fair-use allocation, in the same currency as overageCurrency.",
+                    "name": "FairUseAllocationQuantity",
+                    "description": "The quantity of usage included for the billing period under the fair use policy, calculated from the licenses and add-ons consumed, in the product's unit of measure. The allocation is based on the greater of the prepaid (committed) license quantity or the actual license consumption for the period.",
                     "dataType": "float32"
                 }, 
                 {
                     "name": "ActualQuantity",
-                    "description": "The actual quantity of usage.",
+                    "description": "The actual quantity of usage, in the product's unit of measure.",
                     "dataType": "float32"
                 }, 
                 {
                     "name": "OverageQuantity",
-                    "description": "The quantity of usage that exceeds prepaid or fair use limits.",
+                    "description": "The quantity of usage that exceeds the combined prepaid, free allocation, and fair use quantities, in the product's unit of measure.",
                     "dataType": "float32"
                 }, 
                 {
@@ -18343,16 +18429,6 @@
                     "name": "OverageCurrency",
                     "description": "The currency in which the overage charge is billed.",
                     "dataType": "string"
-                }, 
-                {
-                    "name": "ConvertedTokenCount",
-                    "description": "AI Token Count after the conversion for AI Products.",
-                    "dataType": "float32"
-                }, 
-                {
-                    "name": "TokenConversionRate",
-                    "description": "AI Token Conversion Rate — Units per token conversion ratio.",
-                    "dataType": "float32"
                 }, 
                 {
                     "name": "AiSubItems",
@@ -18487,12 +18563,12 @@
                 }, 
                 {
                     "name": "DateEnd",
-                    "description": "The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
+                    "description": "The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.",
                     "dataType": "time.Time"
                 }, 
                 {
                     "name": "Status",
-                    "description": "The type of address.",
+                    "description": "The status of the billing period. Valid values: Open, Closed.",
                     "dataType": "string",
                     "enum": ["Open", "Closed"]
                 }
@@ -18513,12 +18589,12 @@
                 }, 
                 {
                     "name": "DateEnd",
-                    "description": "The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
+                    "description": "The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.",
                     "dataType": "time.Time"
                 }, 
                 {
                     "name": "Status",
-                    "description": "The type of address.",
+                    "description": "The status of the billing period. Valid values: Open, Closed.",
                     "dataType": "string",
                     "enum": ["Open", "Closed"]
                 }, 
@@ -18862,12 +18938,17 @@
                 }, 
                 {
                     "name": "DateEffectiveStart",
-                    "description": "The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
+                    "description": "The date when the item becomes effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.",
                     "dataType": "time.Time"
                 }, 
                 {
                     "name": "DateEffectiveEnd",
-                    "description": "The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
+                    "description": "The date when the item stops being effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "DateFreeUntil",
+                    "description": "The last day of the item's free trial. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
                     "dataType": "time.Time"
                 }, 
                 {
@@ -24735,6 +24816,159 @@
                 }
             ]
         }, 
+        "businessprocessflowexecution": { 
+            "description": "The details of an execution of a business process flow, including the current values of its output variables.",
+            "properties": [
+                {
+                    "name": "Id",
+                    "description": "The flow execution ID",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Name",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "FlowVersion",
+                    "description": "The version of the flow that was launched.",
+                    "dataType": "Domainentityref"
+                }, 
+                {
+                    "name": "FlowIsDebug",
+                    "description": "Whether the flow was launched as a test.",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "InvokingUser",
+                    "description": "The user that launched the flow. Not present if an OAuth client launched it with a client credentials grant.",
+                    "dataType": "Domainentityref"
+                }, 
+                {
+                    "name": "InvokingOauthClient",
+                    "description": "The OAuth client that made the launch request, if there was one.",
+                    "dataType": "Domainentityref"
+                }, 
+                {
+                    "name": "FlowInstanceName",
+                    "description": "The name the launch gave this flow instance, if it gave one.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Conversation",
+                    "description": "The conversation to which this flow execution is related, if the launch named one.",
+                    "dataType": "Domainentityref"
+                }, 
+                {
+                    "name": "DateStarted",
+                    "description": "The time the flow was launched. Date and time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "FlowStatus",
+                    "description": "The flow's running status, which indicates whether the flow is running normally or completed, etc.",
+                    "dataType": "string",
+                    "enum": ["UNKNOWN", "RUNNING", "ERROR", "TERMINATED", "COMPLETED", "FAILED"]
+                }, 
+                {
+                    "name": "DateEnded",
+                    "description": "The time the flow ended. Only present once the flow has ended. Date and time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "FlowOutcomeValue",
+                    "description": "Whether the flow achieved its outcome. Only present once the flow has ended.",
+                    "dataType": "string",
+                    "enum": ["SUCCESS", "FAILURE"]
+                }, 
+                {
+                    "name": "FlowErrorInfo",
+                    "description": "Additional information if the flow is in error or has failed.",
+                    "dataType": "Errorbody"
+                }, 
+                {
+                    "name": "OutputData",
+                    "description": "The current values of the flow's output variables, by variable name, whatever state the flow is in. While the flow is running, they can still change.",
+                    "dataType": "map[string]interface{}"
+                }, 
+                {
+                    "name": "SelfUri",
+                    "description": "The URI for this object",
+                    "readOnly": true,
+                    "dataType": "string"
+                }
+            ]
+        }, 
+        "businessprocessflowlaunchrequest": { 
+            "description": "Parameters for launching a business process flow.",
+            "properties": [
+                {
+                    "name": "FlowId",
+                    "description": "ID of the business process flow to launch.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "FlowVersion",
+                    "description": "The version of the flow to launch. Omit this value (or supply null/empty) to use the latest published version. Supply 'debug' to launch the flow's current debug version.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "InputData",
+                    "description": "Input values to the flow. Valid values are defined by a flow's input JSON schema.",
+                    "dataType": "map[string]interface{}"
+                }, 
+                {
+                    "name": "FlowInstanceName",
+                    "description": "The execution name to give this flow instance. Execution names can be given when launching workflows and business process flows at the time of launch. The name cannot be longer than 180 characters or contain any of these characters: . { } ?",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "ConversationId",
+                    "description": "The ID of the conversation this flow execution is related to.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Language",
+                    "description": "The language to run the flow in, specified as a language tag, for example en-US. The language tag is matched case-insensitively against the flow's supported languages. If no match is found, the flow's configured default language is used at runtime.",
+                    "dataType": "string"
+                }
+            ]
+        }, 
+        "businessprocessflowlaunchresponse": { 
+            "description": "Response object from launching a business process flow.",
+            "properties": [
+                {
+                    "name": "Id",
+                    "description": "The flow execution ID",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Name",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "FlowVersion",
+                    "description": "The version of the flow that launched",
+                    "dataType": "Domainentityref"
+                }, 
+                {
+                    "name": "FlowInstanceName",
+                    "description": "If available, the execution name for this flow instance. Execution names can be given when launching workflows and business process flows at the time of launch.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Conversation",
+                    "description": "The conversation to which this flow execution is related",
+                    "dataType": "Domainentityref"
+                }, 
+                {
+                    "name": "SelfUri",
+                    "description": "The URI for this object",
+                    "readOnly": true,
+                    "dataType": "string"
+                }
+            ]
+        }, 
         "businessrulesdataschema": { 
             "properties": [
                 {
@@ -28585,6 +28819,143 @@
                 }
             ]
         }, 
+        "campaigndiagnosticcurrentstate": { 
+            "properties": [
+                {
+                    "name": "Campaign",
+                    "description": "The campaign for which this is the current diagnostic state",
+                    "dataType": "Addressableentityref"
+                }, 
+                {
+                    "name": "Date",
+                    "description": "The timestamp when this state was captured. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "Division",
+                    "description": "The division this campaign belongs to",
+                    "dataType": "Addressableentityref"
+                }, 
+                {
+                    "name": "CampaignStatus",
+                    "description": "The current status of the campaign",
+                    "dataType": "string",
+                    "enum": ["on", "stopping", "off", "complete", "invalid", "forced_off", "forced_stopping"]
+                }, 
+                {
+                    "name": "DialingMode",
+                    "description": "The dialing mode of the campaign",
+                    "dataType": "string",
+                    "enum": ["agentless", "preview", "power", "predictive", "progressive", "external"]
+                }, 
+                {
+                    "name": "AlwaysRunning",
+                    "description": "Whether this campaign is set to always run",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "ConfiguredAbandonRate",
+                    "description": "The configured abandon rate for this campaign",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "InSchedule",
+                    "description": "Whether the campaign is executed by Schedule",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "InSequence",
+                    "description": "Whether the campaign is part of a sequence",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "WaitingForAgents",
+                    "description": "Whether the campaign is waiting for agents",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "WaitingForContacts",
+                    "description": "Whether the campaign is waiting for contacts",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "WaitingForLines",
+                    "description": "Whether the campaign is waiting for lines",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "WarnThresholdCPS",
+                    "description": "Whether the campaign is at the warning threshold for calls per second",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "WarnMaxCallsPerAgentAlarm",
+                    "description": "Whether the campaign triggered the max calls per agent alarm",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "ConfiguredCallsPerAgent",
+                    "description": "The configured calls per agent for this campaign",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "SharedList",
+                    "description": "Whether the contact list is shared across campaigns",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "OperationalAlert",
+                    "description": "Operational alert for this campaign is ON",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "ConfigurationAlert",
+                    "description": "Configuration alert for this campaign is ON",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "RelativeWeight",
+                    "description": "Relative weight of this campaign in dynamic line balancing",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "OutboundLineCount",
+                    "description": "The number of outbound lines to be concurrently dialed",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "ValidationReport",
+                    "description": "Structured validation results categorized into informational messages, operational alerts, and configuration alerts",
+                    "dataType": "Campaigndiagnosticvalidationreport"
+                }
+            ]
+        }, 
+        "campaigndiagnosticcurrentstatebulkretrievebody": { 
+            "properties": [
+                {
+                    "name": "CampaignIds",
+                    "description": "The IDs of the Campaigns to retrieve diagnostic state for.",
+                    "required": true,
+                    "dataType": "[]string"
+                }, 
+                {
+                    "name": "DivisionIds",
+                    "dataType": "[]string"
+                }
+            ]
+        }, 
+        "campaigndiagnosticcurrentstateentitylisting": { 
+            "properties": [
+                {
+                    "name": "Entities",
+                    "dataType": "[]Campaigndiagnosticcurrentstate"
+                }, 
+                {
+                    "name": "Total",
+                    "dataType": "int"
+                }
+            ]
+        }, 
         "campaigndiagnostics": { 
             "properties": [
                 {
@@ -28709,6 +29080,53 @@
                     "name": "ConfigChanges",
                     "description": "Configuration changes occurring within the time window",
                     "dataType": "[]Campaigndiagnosticconfigchange"
+                }
+            ]
+        }, 
+        "campaigndiagnosticuserparam": { 
+            "properties": [
+                {
+                    "name": "Key",
+                    "description": "Parameter name",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Value",
+                    "description": "Parameter value",
+                    "dataType": "string"
+                }
+            ]
+        }, 
+        "campaigndiagnosticvalidationreport": { 
+            "properties": [
+                {
+                    "name": "InfoMessageItems",
+                    "description": "Informational validation messages",
+                    "dataType": "[]Campaigndiagnosticvalidationreportitem"
+                }, 
+                {
+                    "name": "OperationalAlertItems",
+                    "description": "Validation entries that contribute to operational alerts",
+                    "dataType": "[]Campaigndiagnosticvalidationreportitem"
+                }, 
+                {
+                    "name": "ConfigurationAlertItems",
+                    "description": "Validation entries that contribute to configuration alerts",
+                    "dataType": "[]Campaigndiagnosticvalidationreportitem"
+                }
+            ]
+        }, 
+        "campaigndiagnosticvalidationreportitem": { 
+            "properties": [
+                {
+                    "name": "ErrorCode",
+                    "description": "Identifier of the validation rule that fired",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "UserParams",
+                    "description": "Templating parameters associated with this validation entry",
+                    "dataType": "[]Campaigndiagnosticuserparam"
                 }
             ]
         }, 
@@ -33440,7 +33858,7 @@
                     "name": "Name",
                     "description": "The attribute to sort by. The default is dateDue.",
                     "dataType": "string",
-                    "enum": ["dateCreated", "dateModified", "dateDue", "priority"]
+                    "enum": ["dateCreated", "dateModified", "dateDue", "dateDuePlanned", "dateDuePlannedDeviationSeconds", "priority"]
                 }, 
                 {
                     "name": "Ascending",
@@ -40659,6 +41077,28 @@
                 }
             ]
         }, 
+        "contactsearchcountrequest": { 
+            "properties": [
+                {
+                    "name": "ContactListFilterId",
+                    "description": "Contact List Filter ID. Either this property or criteria is required.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Criteria",
+                    "description": "Criteria to filter the contacts by. Either this property or contactListFilterId is required.",
+                    "dataType": "Contactbulksearchcriteria"
+                }
+            ]
+        }, 
+        "contactsearchcountresponse": { 
+            "properties": [
+                {
+                    "name": "FilteredContacts",
+                    "dataType": "int"
+                }
+            ]
+        }, 
         "contactsearchoperation": { 
             "properties": [
                 {
@@ -47246,6 +47686,46 @@
                 }
             ]
         }, 
+        "conversationcontentsurvey": { 
+            "description": "Survey invite content directing the customer to a Quality Management survey.",
+            "properties": [
+                {
+                    "name": "SurveyId",
+                    "description": "Unique identifier of the survey instance created by Quality Management.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SurveyFormId",
+                    "description": "Identifier of the published survey form version pinned to this survey, used to fetch the form from Composer.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "DateExpires",
+                    "description": "Time at which the survey closes. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "required": true,
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "InvitationTitle",
+                    "description": "Invitation headline, mapped to the native card title.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "InvitationButtonText",
+                    "description": "Call-to-action label for the survey button.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "InvitationMedia",
+                    "description": "Invitation header image, where the channel supports one.",
+                    "dataType": "Conversationcontentattachment"
+                }
+            ]
+        }, 
         "conversationcontenttext": { 
             "description": "Message content element containing text only.",
             "properties": [
@@ -50883,7 +51363,7 @@
                 {
                     "name": "TriggerType",
                     "dataType": "string",
-                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment"]
+                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment", "ConsultJoin"]
                 }, 
                 {
                     "name": "EngagementType",
@@ -51134,7 +51614,7 @@
                 {
                     "name": "TriggerType",
                     "dataType": "string",
-                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment"]
+                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment", "ConsultJoin"]
                 }, 
                 {
                     "name": "EngagementType",
@@ -51362,7 +51842,7 @@
                 {
                     "name": "TriggerType",
                     "dataType": "string",
-                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment"]
+                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment", "ConsultJoin"]
                 }, 
                 {
                     "name": "EngagementType",
@@ -51559,7 +52039,7 @@
                     "description": "Type of this content element.",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["Reactions", "Attachment", "Location", "QuickReply", "Notification", "ButtonResponse", "Story", "Mention", "Card", "Carousel", "Text", "QuickReplyV2", "DatePicker", "InteractiveApplication", "ListPicker", "PaymentRequest", "PaymentResponse", "Push", "Form", "RoadsideAssistance", "RichLink", "NotificationResponse", "Unknown"]
+                    "enum": ["Reactions", "Attachment", "Location", "QuickReply", "Notification", "ButtonResponse", "Story", "Mention", "Card", "Carousel", "Text", "QuickReplyV2", "DatePicker", "InteractiveApplication", "ListPicker", "PaymentRequest", "PaymentResponse", "Push", "Form", "RoadsideAssistance", "RichLink", "NotificationResponse", "Survey", "Unknown"]
                 }, 
                 {
                     "name": "Location",
@@ -52447,7 +52927,7 @@
                     "name": "ContentType",
                     "description": "Type of this content element.",
                     "dataType": "string",
-                    "enum": ["Reactions", "Attachment", "Location", "QuickReply", "Notification", "ButtonResponse", "Story", "Mention", "Card", "Carousel", "Text", "QuickReplyV2", "DatePicker", "InteractiveApplication", "ListPicker", "PaymentRequest", "PaymentResponse", "Push", "Form", "RoadsideAssistance", "RichLink", "NotificationResponse", "Unknown"]
+                    "enum": ["Reactions", "Attachment", "Location", "QuickReply", "Notification", "ButtonResponse", "Story", "Mention", "Card", "Carousel", "Text", "QuickReplyV2", "DatePicker", "InteractiveApplication", "ListPicker", "PaymentRequest", "PaymentResponse", "Push", "Form", "RoadsideAssistance", "RichLink", "NotificationResponse", "Survey", "Unknown"]
                 }, 
                 {
                     "name": "SubType",
@@ -53802,7 +54282,7 @@
                 {
                     "name": "TriggerType",
                     "dataType": "string",
-                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment"]
+                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment", "ConsultJoin"]
                 }, 
                 {
                     "name": "EngagementType",
@@ -54628,7 +55108,7 @@
                 {
                     "name": "TriggerType",
                     "dataType": "string",
-                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment"]
+                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment", "ConsultJoin"]
                 }, 
                 {
                     "name": "EngagementType",
@@ -56467,7 +56947,7 @@
                 {
                     "name": "TriggerType",
                     "dataType": "string",
-                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment"]
+                    "enum": ["Unknown", "Fallback", "ConversationStart", "ConversationTransfer", "ConversationEnd", "Intent", "Sentiment", "ConsultJoin"]
                 }, 
                 {
                     "name": "EngagementType",
@@ -76850,6 +77330,218 @@
                 }
             ]
         }, 
+        "effortscorebands": { 
+            "description": "Effort score band boundaries for the org",
+            "properties": [
+                {
+                    "name": "Min",
+                    "description": "Lower bound of the score range (inclusive), starts the veryLow band",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "VeryLow",
+                    "description": "Upper bound of the veryLow band (inclusive)",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "Low",
+                    "description": "Upper bound of the low band (inclusive)",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "High",
+                    "description": "Upper bound of the high band (inclusive)",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "VeryHigh",
+                    "description": "Upper bound of the veryHigh band (inclusive)",
+                    "dataType": "float64"
+                }
+            ]
+        }, 
+        "effortscorechange": { 
+            "description": "Effort score difference between the current and prior windows",
+            "properties": [
+                {
+                    "name": "Value",
+                    "description": "Absolute score difference (current effortScore minus prior effortScore)",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Direction",
+                    "description": "Direction of the effort score change",
+                    "dataType": "string",
+                    "enum": ["Up", "Down", "Flat"]
+                }
+            ]
+        }, 
+        "effortscorecontributors": { 
+            "description": "Effort driver contribution percentages that sum to 100",
+            "properties": [
+                {
+                    "name": "ElapsedTime",
+                    "description": "Percentage contribution of elapsed time to effort",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "WaitTime",
+                    "description": "Percentage contribution of wait time to effort",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "WastedEffort",
+                    "description": "Percentage contribution of wasted effort",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "SwitchTransfers",
+                    "description": "Percentage contribution of switches and transfers to effort",
+                    "dataType": "float64"
+                }
+            ]
+        }, 
+        "effortscoreflow": { 
+            "description": "A flow ranked within an effort score top flows panel",
+            "properties": [
+                {
+                    "name": "Flow",
+                    "description": "The flow",
+                    "dataType": "Addressableentityref"
+                }, 
+                {
+                    "name": "SchemaFlowType",
+                    "description": "The type of the flow",
+                    "dataType": "string",
+                    "enum": ["InboundShortMessage", "InboundChat", "InboundEmail", "InboundCall", "OutboundCall", "SecureCall", "Voice", "DigitalBot", "Bot"]
+                }, 
+                {
+                    "name": "Count",
+                    "description": "Conversations or customers that used the flow, depending on the containing ranking",
+                    "dataType": "int"
+                }
+            ]
+        }, 
+        "effortscoreresponse": { 
+            "description": "Effort score data",
+            "properties": [
+                {
+                    "name": "EffortScore",
+                    "description": "Average effort score for the filtered window",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Change",
+                    "description": "Comparison of the current effort score against the prior window",
+                    "dataType": "Effortscorechange"
+                }, 
+                {
+                    "name": "ConversationCount",
+                    "description": "Conversation count after filters are applied",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "CustomerCount",
+                    "description": "Distinct customer count after filters are applied",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "CustomerBandRatio",
+                    "description": "Percentage (0-100) of customers in the filtered band relative to all customers for the time range",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "Bands",
+                    "description": "Effort score band cutoffs for the org",
+                    "dataType": "Effortscorebands"
+                }, 
+                {
+                    "name": "Trends",
+                    "description": "Per-day effort score trends for the filtered window",
+                    "dataType": "Effortscoretrends"
+                }, 
+                {
+                    "name": "Contributors",
+                    "description": "Effort driver contribution percentages that sum to 100",
+                    "dataType": "Effortscorecontributors"
+                }, 
+                {
+                    "name": "DateWindowStart",
+                    "description": "Inclusive start date of the filtered window. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "DateWindowEnd",
+                    "description": "Inclusive end date of the filtered window. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "TopFlowsByConversation",
+                    "description": "Top flows for the filtered window ranked by distinct conversations",
+                    "dataType": "Effortscoretopflows"
+                }, 
+                {
+                    "name": "TopFlowsByCustomer",
+                    "description": "Top flows for the filtered window ranked by distinct customers",
+                    "dataType": "Effortscoretopflows"
+                }
+            ]
+        }, 
+        "effortscoretopflows": { 
+            "description": "Top flows for the filtered window, grouped by panel",
+            "properties": [
+                {
+                    "name": "Digital",
+                    "description": "Top digital flows, ordered by descending count. Empty when the panel has no qualifying flows; null only if the backend omitted the panel",
+                    "dataType": "[]Effortscoreflow"
+                }, 
+                {
+                    "name": "Voice",
+                    "description": "Top voice flows, ordered by descending count. Empty when the panel has no qualifying flows; null only if the backend omitted the panel",
+                    "dataType": "[]Effortscoreflow"
+                }, 
+                {
+                    "name": "DigitalBot",
+                    "description": "Top digital bot flows, ordered by descending count. Empty when the panel has no qualifying flows; null only if the backend omitted the panel",
+                    "dataType": "[]Effortscoreflow"
+                }, 
+                {
+                    "name": "Meta",
+                    "description": "Limits applied to this ranking. Not a panel - do not iterate it as one",
+                    "dataType": "Effortscoretopflowsmeta"
+                }
+            ]
+        }, 
+        "effortscoretopflowsmeta": { 
+            "description": "Limits applied to an effort score top flows ranking",
+            "properties": [
+                {
+                    "name": "Limit",
+                    "description": "Maximum number of flows returned per panel",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Truncated",
+                    "description": "True when any panel in this ranking had more flows than the limit",
+                    "dataType": "bool"
+                }
+            ]
+        }, 
+        "effortscoretrends": { 
+            "description": "Per-day effort score trends for the filtered window with dates and score aligned by position",
+            "properties": [
+                {
+                    "name": "Dates",
+                    "description": "Dates for each day in the filtered window",
+                    "dataType": "[]time.Time"
+                }, 
+                {
+                    "name": "Score",
+                    "description": "Per-day average effort score",
+                    "dataType": "[]int"
+                }
+            ]
+        }, 
         "email": { 
             "properties": [
                 {
@@ -78879,6 +79571,20 @@
                 }
             ]
         }, 
+        "emailsummarycustomlabel": { 
+            "properties": [
+                {
+                    "name": "Label",
+                    "description": "Label name",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Description",
+                    "description": "Describe the information to label",
+                    "dataType": "string"
+                }
+            ]
+        }, 
         "emailsummarygenerationconfig": { 
             "properties": [
                 {
@@ -78894,6 +79600,143 @@
                 }
             ]
         }, 
+        "emailsummarysetting": { 
+            "properties": [
+                {
+                    "name": "Id",
+                    "description": "The globally unique identifier for the object.",
+                    "readOnly": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Name",
+                    "description": "Name of the summary setting.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "DateModified",
+                    "description": "The date and time the setting was last modified. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "readOnly": true,
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "InteractionType",
+                    "description": "The interaction type the setting can be used for",
+                    "readOnly": true,
+                    "dataType": "string",
+                    "enum": ["Live", "Email"]
+                }, 
+                {
+                    "name": "Language",
+                    "description": "Language of the generated summary, e.g. en-US, it-IT.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SummaryType",
+                    "description": "Level of detail of the generated summary.",
+                    "dataType": "string",
+                    "enum": ["Concise", "Detailed"]
+                }, 
+                {
+                    "name": "Format",
+                    "description": "Format of the generated summary.",
+                    "dataType": "string",
+                    "enum": ["TextBlock", "BulletPoints", "GroupedTextBlocks", "GroupedBulletPoints"]
+                }, 
+                {
+                    "name": "MaskPII",
+                    "description": "Displaying PII in the generated summary.",
+                    "dataType": "Summarysettingpii"
+                }, 
+                {
+                    "name": "DateCreated",
+                    "description": "The date and time the setting was created. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "readOnly": true,
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "PredefinedInsights",
+                    "description": "Set which insights to include in the generated summary by default.",
+                    "dataType": "[]string"
+                }, 
+                {
+                    "name": "CustomLabels",
+                    "description": "Custom label definition.",
+                    "dataType": "[]Emailsummarycustomlabel"
+                }, 
+                {
+                    "name": "ParticipantLabels",
+                    "description": "How to refer to interaction participants in the generated summary.",
+                    "dataType": "Emailsummarysettingparticipantlabels"
+                }, 
+                {
+                    "name": "SelfUri",
+                    "description": "The URI for this object",
+                    "readOnly": true,
+                    "dataType": "string"
+                }
+            ]
+        }, 
+        "emailsummarysettingentitylisting": { 
+            "properties": [
+                {
+                    "name": "Entities",
+                    "dataType": "[]Emailsummarysetting"
+                }, 
+                {
+                    "name": "PageSize",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "PageNumber",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Total",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "NextUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "PreviousUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "LastUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "FirstUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SelfUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "PageCount",
+                    "dataType": "int"
+                }
+            ]
+        }, 
+        "emailsummarysettingparticipantlabels": { 
+            "properties": [
+                {
+                    "name": "Internal",
+                    "description": "Specify how to refer the internal participant of the interaction.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "External",
+                    "description": "Specify how to refer the external participant of the interaction.",
+                    "dataType": "string"
+                }
+            ]
+        }, 
         "emailsummarysettingsentity": { 
             "properties": [
                 {
@@ -78906,6 +79749,28 @@
                     "description": "The URI for this object",
                     "readOnly": true,
                     "dataType": "string"
+                }
+            ]
+        }, 
+        "emailsummarysettingwithtranscript": { 
+            "properties": [
+                {
+                    "name": "Transcript",
+                    "description": "Example transcript to preview with the setting.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SummaryPreviewSessionId",
+                    "description": "Session identifier of the summary preview.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SummarySetting",
+                    "description": "Email summary setting to preview on the transcript.",
+                    "required": true,
+                    "dataType": "Emailsummarysetting"
                 }
             ]
         }, 
@@ -80661,6 +81526,12 @@
                     "dataType": "Aiscoring"
                 }, 
                 {
+                    "name": "SystemSubmitted",
+                    "description": "Indicates whether the evaluation was submitted by a system",
+                    "readOnly": true,
+                    "dataType": "bool"
+                }, 
+                {
                     "name": "SelfUri",
                     "description": "The URI for this object",
                     "readOnly": true,
@@ -81306,6 +82177,12 @@
                     "dataType": "Aiscoringsettings"
                 }, 
                 {
+                    "name": "EvaluationFormType",
+                    "description": "The type of the evaluation form. Automated forms cannot have disputesEnabled or revisionsEnabled set to true in evaluationSettings.",
+                    "dataType": "string",
+                    "enum": ["Traditional", "Automated"]
+                }, 
+                {
                     "name": "Redacted",
                     "description": "Is this form redacted",
                     "dataType": "bool"
@@ -81487,6 +82364,12 @@
                     "dataType": "Aiscoringsettings"
                 }, 
                 {
+                    "name": "EvaluationFormType",
+                    "description": "The type of the evaluation form.",
+                    "dataType": "string",
+                    "enum": ["Traditional", "Automated"]
+                }, 
+                {
                     "name": "Dialect",
                     "description": "The language dialect for this evaluation form. Supported dialects: ar, cs, da, de, en-US, es, fi, fr, fr-CA, he, hi, it, ja, ko, nl, no, pl, pt-BR, pt-PT, ru, sv, th, tr, uk, zh-CN, zh-TW",
                     "dataType": "string"
@@ -81600,6 +82483,12 @@
                     "description": "AI scoring settings for the evaluation form.",
                     "readOnly": true,
                     "dataType": "Aiscoringsettings"
+                }, 
+                {
+                    "name": "EvaluationFormType",
+                    "description": "The type of the evaluation form.",
+                    "dataType": "string",
+                    "enum": ["Traditional", "Automated"]
                 }, 
                 {
                     "name": "Dialect",
@@ -82079,6 +82968,12 @@
                     "name": "MultipleSelectQuestionOptionScores",
                     "description": "Only applicable to Multiple Select questions. Scores corresponding to the options of Multiple Select questions.",
                     "dataType": "[]Evaluationquestionscore"
+                }, 
+                {
+                    "name": "AutomatedAnswer",
+                    "description": "Automated answer selected by the system",
+                    "readOnly": true,
+                    "dataType": "Automatedanswer"
                 }
             ]
         }, 
@@ -82304,6 +83199,12 @@
                     "description": "AI scoring details for the evaluation.",
                     "readOnly": true,
                     "dataType": "Aiscoring"
+                }, 
+                {
+                    "name": "SystemSubmitted",
+                    "description": "Indicates whether the evaluation was submitted by a system",
+                    "readOnly": true,
+                    "dataType": "bool"
                 }, 
                 {
                     "name": "SelfUri",
@@ -82788,6 +83689,12 @@
                     "description": "AI scoring details for the evaluation.",
                     "readOnly": true,
                     "dataType": "Aiscoring"
+                }, 
+                {
+                    "name": "SystemSubmitted",
+                    "description": "Indicates whether the evaluation was submitted by a system",
+                    "readOnly": true,
+                    "dataType": "bool"
                 }, 
                 {
                     "name": "SelfUri",
@@ -98462,11 +99369,11 @@
             ]
         }, 
         "icon": { 
-            "description": "The icon for the launcher button",
+            "description": "An icon used in messenger configuration",
             "properties": [
                 {
                     "name": "Url",
-                    "description": "Icon URL for the launcher button",
+                    "description": "URL for the icon image",
                     "dataType": "string"
                 }
             ]
@@ -99896,7 +100803,7 @@
                     "description": "Type of messaging platform being used",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["Phone", "SMS", "GenesysWebWidget", "FacebookMessenger", "WeChat", "Whatsapp", "AppleBusinessChat", "Apple", "Telegram", "Slack", "Signal", "Line", "Discord", "TwitterDirectMessage", "Open", "Instagram", "Other", "Unknown"]
+                    "enum": ["Phone", "SMS", "GenesysWebWidget", "FacebookMessenger", "WeChat", "Whatsapp", "AppleBusinessChat", "Apple", "Telegram", "Slack", "Signal", "Line", "Discord", "TwitterDirectMessage", "Open", "Instagram", "LinkedIn", "Other", "Unknown"]
                 }, 
                 {
                     "name": "Channels",
@@ -102636,7 +103543,7 @@
                 {
                     "name": "Service",
                     "dataType": "string",
-                    "enum": ["api", "data-actions", "smtp", "imap", "graphapi", "audiohook", "open-messaging", "tts-connector", "audio-connector", "byot-stt", "bot-connector", "byo-smpp", "encryption"]
+                    "enum": ["api", "data-actions", "smtp", "imap", "graphapi", "audiohook", "open-messaging", "tts-connector", "audio-connector", "byot-stt", "bot-connector", "byo-smpp", "encryption", "mcp-integrations", "a2a-integrations"]
                 }, 
                 {
                     "name": "Region",
@@ -103205,7 +104112,7 @@
                     "description": "Name of the metric used for sorting values.",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["nDistinctJourneyActions", "nDistinctJourneySessions", "nJourneyActionsBlocked", "nJourneyOutcomesAchieved", "nJourneyOutcomesAttributed", "nJourneySegmentsAssigned", "nJourneySessions", "nWebActionsAbandoned", "nWebActionsAccepted", "nWebActionsEngaged", "nWebActionsErrored", "nWebActionsFrequencyCapReached", "nWebActionsIgnored", "nWebActionsOffered", "nWebActionsOfferedOutsideSchedule", "nWebActionsQualified", "nWebActionsQualifiedOutsideSchedule", "nWebActionsRejected", "nWebActionsStarted", "oJourneyOutcomeTouchpointValue", "oJourneyOutcomeValue"]
+                    "enum": ["nDistinctJourneyActions", "nDistinctJourneySessions", "nJourneyActionsBlocked", "nJourneyOutcomesAttributed", "nJourneySegmentsAssigned", "nJourneySessions", "nWebActionsAbandoned", "nWebActionsAccepted", "nWebActionsEngaged", "nWebActionsErrored", "nWebActionsFrequencyCapReached", "nWebActionsIgnored", "nWebActionsOffered", "nWebActionsOfferedOutsideSchedule", "nWebActionsQualified", "nWebActionsQualifiedOutsideSchedule", "nWebActionsRejected", "nWebActionsStarted", "oJourneyOutcomeTouchpointValue", "oJourneyOutcomeValue"]
                 }, 
                 {
                     "name": "Function",
@@ -103223,7 +104130,7 @@
                     "description": "Target metric name",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["nDistinctJourneyActions", "nDistinctJourneySessions", "nJourneyActionsBlocked", "nJourneyOutcomesAchieved", "nJourneyOutcomesAttributed", "nJourneySegmentsAssigned", "nJourneySessions", "nWebActionsAbandoned", "nWebActionsAccepted", "nWebActionsEngaged", "nWebActionsErrored", "nWebActionsFrequencyCapReached", "nWebActionsIgnored", "nWebActionsOffered", "nWebActionsOfferedOutsideSchedule", "nWebActionsQualified", "nWebActionsQualifiedOutsideSchedule", "nWebActionsRejected", "nWebActionsStarted", "nWebActionsTimedout", "oJourneyOutcomeTouchpointValue", "oJourneyOutcomeValue"]
+                    "enum": ["nDistinctJourneyActions", "nDistinctJourneySessions", "nJourneyActionsBlocked", "nJourneyOutcomesAttributed", "nJourneySegmentsAssigned", "nJourneySessions", "nWebActionsAbandoned", "nWebActionsAccepted", "nWebActionsEngaged", "nWebActionsErrored", "nWebActionsFrequencyCapReached", "nWebActionsIgnored", "nWebActionsOffered", "nWebActionsOfferedOutsideSchedule", "nWebActionsQualified", "nWebActionsQualifiedOutsideSchedule", "nWebActionsRejected", "nWebActionsStarted", "nWebActionsTimedout", "oJourneyOutcomeTouchpointValue", "oJourneyOutcomeValue"]
                 }, 
                 {
                     "name": "Name",
@@ -105755,6 +106662,11 @@
                     "name": "Attribute",
                     "description": "Attribute name",
                     "dataType": "string"
+                }, 
+                {
+                    "name": "IsSecondaryAxis",
+                    "description": "If true, this metric is plotted on the secondary (right) Y-axis",
+                    "dataType": "bool"
                 }
             ]
         }, 
@@ -123220,6 +124132,50 @@
                 }
             ]
         }, 
+        "meteredappusagecreate": { 
+            "properties": [
+                {
+                    "name": "Id",
+                    "description": "The globally unique identifier for the object.",
+                    "readOnly": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Name",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "AppId",
+                    "description": "The ID of the app.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "UsageQuantity",
+                    "description": "The quantity of this usage entry.",
+                    "required": true,
+                    "dataType": "float32"
+                }, 
+                {
+                    "name": "DateOccurred",
+                    "description": "The date when this usage occurred. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "required": true,
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "Confirmation",
+                    "description": "A confirmation value assigned to this request for use in debugging or dispute settlement.",
+                    "readOnly": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SelfUri",
+                    "description": "The URI for this object",
+                    "readOnly": true,
+                    "dataType": "string"
+                }
+            ]
+        }, 
         "meteredassignmentbyagent": { 
             "properties": [
                 {
@@ -125596,6 +126552,11 @@
                     "description": "The notification content type settings for messenger",
                     "dataType": "string",
                     "enum": ["IncludeMessagesContent", "ExcludeMessagesContent"]
+                }, 
+                {
+                    "name": "Icon",
+                    "description": "The icon for the browser notification",
+                    "dataType": "Icon"
                 }
             ]
         }, 
@@ -126915,6 +127876,29 @@
                 {
                     "name": "Locale",
                     "description": "Locale for the summary (e.g. en-us).",
+                    "dataType": "string"
+                }
+            ]
+        }, 
+        "ondemandemailsummaryacceptedresponse": { 
+            "description": "Acknowledgement of an on-demand summary request.",
+            "properties": [
+                {
+                    "name": "Id",
+                    "description": "The id of the summary.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Status",
+                    "description": "Status of the summary request.",
+                    "required": true,
+                    "dataType": "string",
+                    "enum": ["Pending", "Queued", "Started", "Completed", "Error", "Processing"]
+                }, 
+                {
+                    "name": "SelfUri",
+                    "description": "The URI for this object",
+                    "readOnly": true,
                     "dataType": "string"
                 }
             ]
@@ -133429,80 +134413,6 @@
                 }
             ]
         }, 
-        "outcome": { 
-            "properties": [
-                {
-                    "name": "Id",
-                    "description": "ID of the outcome.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "IsActive",
-                    "description": "Whether or not the outcome is active.",
-                    "required": true,
-                    "dataType": "bool"
-                }, 
-                {
-                    "name": "DisplayName",
-                    "description": "The display name of the outcome.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "Version",
-                    "description": "The version of the outcome.",
-                    "required": true,
-                    "dataType": "int"
-                }, 
-                {
-                    "name": "Description",
-                    "description": "A description of the outcome.",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "IsPositive",
-                    "description": "Whether or not the outcome is positive.",
-                    "required": true,
-                    "dataType": "bool"
-                }, 
-                {
-                    "name": "Context",
-                    "description": "The context of the outcome.",
-                    "required": true,
-                    "dataType": "Context"
-                }, 
-                {
-                    "name": "Journey",
-                    "description": "The pattern of rules defining the filter of the outcome.",
-                    "required": true,
-                    "dataType": "Journey"
-                }, 
-                {
-                    "name": "AssociatedValueField",
-                    "description": "The field from the event indicating the associated value.",
-                    "dataType": "Associatedvaluefield"
-                }, 
-                {
-                    "name": "SelfUri",
-                    "description": "The URI for this object",
-                    "readOnly": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "CreatedDate",
-                    "description": "Timestamp indicating when the outcome was created. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
-                    "required": true,
-                    "dataType": "time.Time"
-                }, 
-                {
-                    "name": "ModifiedDate",
-                    "description": "Timestamp indicating when the outcome was last updated. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
-                    "required": true,
-                    "dataType": "time.Time"
-                }
-            ]
-        }, 
         "outcomeachievedevent": { 
             "properties": [
                 {
@@ -133769,71 +134679,6 @@
                 }
             ]
         }, 
-        "outcomelisting": { 
-            "properties": [
-                {
-                    "name": "Entities",
-                    "dataType": "[]Outcome"
-                }, 
-                {
-                    "name": "PageSize",
-                    "dataType": "int"
-                }, 
-                {
-                    "name": "PageNumber",
-                    "dataType": "int"
-                }, 
-                {
-                    "name": "Total",
-                    "dataType": "int"
-                }, 
-                {
-                    "name": "NextUri",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "PreviousUri",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "LastUri",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "FirstUri",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "SelfUri",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "PageCount",
-                    "dataType": "int"
-                }
-            ]
-        }, 
-        "outcomepercentilecondition": { 
-            "properties": [
-                {
-                    "name": "OutcomeId",
-                    "description": "The outcome ID.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "MaximumPercentile",
-                    "description": "Percentile value for the selected outcome, at or above which the action map will trigger.",
-                    "required": true,
-                    "dataType": "float32"
-                }, 
-                {
-                    "name": "FallbackPercentile",
-                    "description": "Additional percentile condition, where if set, the action map will trigger if the current outcome percentile is lower or equal to the value.",
-                    "dataType": "float32"
-                }
-            ]
-        }, 
         "outcomepredictor": { 
             "properties": [
                 {
@@ -133873,60 +134718,14 @@
                 }
             ]
         }, 
-        "outcomeprobabilitycondition": { 
-            "properties": [
-                {
-                    "name": "OutcomeId",
-                    "description": "The outcome ID.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "MaximumProbability",
-                    "description": "Probability value for the selected outcome at or above which the action map will trigger.",
-                    "required": true,
-                    "dataType": "float32"
-                }, 
-                {
-                    "name": "Probability",
-                    "description": "Additional probability condition, where if set, the action map will trigger if the current outcome probability is lower or equal to the value.",
-                    "dataType": "float32"
-                }
-            ]
-        }, 
-        "outcomequantilecondition": { 
-            "properties": [
-                {
-                    "name": "OutcomeId",
-                    "description": "The outcome ID.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "MaxQuantileThreshold",
-                    "description": "This Outcome Quantile Condition is met when sessionMaxQuantile of the OutcomeScore is above this value, (unless fallbackQuantile is set). Range 0.00-1.00",
-                    "required": true,
-                    "dataType": "float32"
-                }, 
-                {
-                    "name": "FallbackQuantileThreshold",
-                    "description": "(Optional) If set, this Condition is met when maxQuantileThreshold is met, AND the current quantile of the OutcomeScore is below this fallbackQuantileThreshold. Range 0.00-1.00",
-                    "dataType": "float32"
-                }
-            ]
-        }, 
         "outcomeref": { 
             "properties": [
                 {
                     "name": "Id",
-                    "description": "The globally unique identifier for the object.",
-                    "readOnly": true,
                     "dataType": "string"
                 }, 
                 {
                     "name": "SelfUri",
-                    "description": "The URI for this object",
-                    "readOnly": true,
                     "dataType": "string"
                 }
             ]
@@ -133938,51 +134737,6 @@
                     "description": "ID of outcome.",
                     "required": true,
                     "dataType": "string"
-                }
-            ]
-        }, 
-        "outcomerequest": { 
-            "properties": [
-                {
-                    "name": "IsActive",
-                    "description": "Whether or not the outcome is active.",
-                    "dataType": "bool"
-                }, 
-                {
-                    "name": "DisplayName",
-                    "description": "The display name of the outcome.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "Version",
-                    "description": "The version of the outcome.",
-                    "dataType": "int"
-                }, 
-                {
-                    "name": "Description",
-                    "description": "A description of the outcome.",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "IsPositive",
-                    "description": "Whether or not the outcome is positive.",
-                    "dataType": "bool"
-                }, 
-                {
-                    "name": "Context",
-                    "description": "The context of the outcome.",
-                    "dataType": "Requestcontext"
-                }, 
-                {
-                    "name": "Journey",
-                    "description": "The pattern of rules defining the filter of the outcome.",
-                    "dataType": "Requestjourney"
-                }, 
-                {
-                    "name": "AssociatedValueField",
-                    "description": "The field from the event indicating the associated value.",
-                    "dataType": "Associatedvaluefield"
                 }
             ]
         }, 
@@ -134465,6 +135219,26 @@
                     "description": "How many pages in",
                     "required": true,
                     "dataType": "int"
+                }
+            ]
+        }, 
+        "parkedsettings": { 
+            "properties": [
+                {
+                    "name": "Enabled",
+                    "description": "Enable the parked timer.",
+                    "dataType": "bool"
+                }, 
+                {
+                    "name": "MaxDurationSeconds",
+                    "description": "The time in seconds the Workitem will stay parked.",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "OnParkedTimerElapsed",
+                    "description": "The action taken when the parked timer elapses.",
+                    "dataType": "string",
+                    "enum": ["ReturnToAssignee", "RunWorkitemFlow"]
                 }
             ]
         }, 
@@ -135154,21 +135928,6 @@
                     "dataType": "[]Eventcondition"
                 }, 
                 {
-                    "name": "TriggerWithOutcomeProbabilityConditions",
-                    "description": "Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map.",
-                    "dataType": "[]Outcomeprobabilitycondition"
-                }, 
-                {
-                    "name": "TriggerWithOutcomePercentileConditions",
-                    "description": "Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map.",
-                    "dataType": "[]Outcomepercentilecondition"
-                }, 
-                {
-                    "name": "TriggerWithOutcomeQuantileConditions",
-                    "description": "Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/",
-                    "dataType": "[]Outcomequantilecondition"
-                }, 
-                {
                     "name": "PageUrlConditions",
                     "description": "URL conditions that a page must match for web actions to be displayable.",
                     "required": true,
@@ -135276,21 +136035,6 @@
                     "name": "ContentOffer",
                     "description": "Properties used to configure an action of type content offer",
                     "dataType": "Patchcontentoffer"
-                }
-            ]
-        }, 
-        "patchassociatedvaluefield": { 
-            "properties": [
-                {
-                    "name": "DataType",
-                    "description": "The data type of the value field.",
-                    "dataType": "string",
-                    "enum": ["Number", "Integer"]
-                }, 
-                {
-                    "name": "Name",
-                    "description": "The field name for extracting value from event.",
-                    "dataType": "string"
                 }
             ]
         }, 
@@ -135835,51 +136579,6 @@
                     "description": "The metadata for the opportunity",
                     "required": true,
                     "dataType": "Wfmversionedentitymetadata"
-                }
-            ]
-        }, 
-        "patchoutcome": { 
-            "properties": [
-                {
-                    "name": "IsActive",
-                    "description": "Whether or not the outcome is active.",
-                    "dataType": "bool"
-                }, 
-                {
-                    "name": "DisplayName",
-                    "description": "The display name of the outcome.",
-                    "required": true,
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "Version",
-                    "description": "The version of the outcome.",
-                    "dataType": "int"
-                }, 
-                {
-                    "name": "Description",
-                    "description": "A description of the outcome.",
-                    "dataType": "string"
-                }, 
-                {
-                    "name": "IsPositive",
-                    "description": "Whether or not the outcome is positive.",
-                    "dataType": "bool"
-                }, 
-                {
-                    "name": "Context",
-                    "description": "The context of the outcome.",
-                    "dataType": "Patchcontext"
-                }, 
-                {
-                    "name": "Journey",
-                    "description": "The pattern of rules defining the filter of the outcome.",
-                    "dataType": "Patchjourney"
-                }, 
-                {
-                    "name": "AssociatedValueField",
-                    "description": "The field from the event indicating the associated value.",
-                    "dataType": "Patchassociatedvaluefield"
                 }
             ]
         }, 
@@ -138695,7 +139394,7 @@
                     "name": "MessagingPlatformType",
                     "description": "If the channels list contains a 'Messaging' item and the messaging platform is known, include it here to get accurate analytics",
                     "dataType": "string",
-                    "enum": ["Phone", "SMS", "GenesysWebWidget", "FacebookMessenger", "WeChat", "Whatsapp", "AppleBusinessChat", "Apple", "Telegram", "Slack", "Signal", "Line", "Discord", "TwitterDirectMessage", "Open", "Instagram", "Other", "Unknown"]
+                    "enum": ["Phone", "SMS", "GenesysWebWidget", "FacebookMessenger", "WeChat", "Whatsapp", "AppleBusinessChat", "Apple", "Telegram", "Slack", "Signal", "Line", "Discord", "TwitterDirectMessage", "Open", "Instagram", "LinkedIn", "Other", "Unknown"]
                 }, 
                 {
                     "name": "AmazonLexRequest",
@@ -158720,6 +159419,10 @@
                 }
             ]
         }, 
+        "reportingturna2ametadata": { 
+            "properties": [
+            ]
+        }, 
         "reportingturnaction": { 
             "properties": [
                 {
@@ -159095,6 +159798,33 @@
                     "name": "AnswerDocumentId",
                     "description": "The document ID of the search answer.",
                     "dataType": "string"
+                }
+            ]
+        }, 
+        "reportingturnrepetitioncheckevent": { 
+            "properties": [
+                {
+                    "name": "VarType",
+                    "description": "Whether the check compared the user's messages or the virtual agent's responses.",
+                    "dataType": "string",
+                    "enum": ["User", "Agent", "Unknown"]
+                }, 
+                {
+                    "name": "Similarity",
+                    "description": "The configured similarity level of the check.",
+                    "dataType": "string",
+                    "enum": ["VeryLoose", "Loose", "Moderate", "Strict", "VeryStrict", "Unknown"]
+                }, 
+                {
+                    "name": "Instruction",
+                    "description": "The instruction added to the virtual agent's turn because the check fired.",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "ComparisonMethod",
+                    "description": "The comparison method that scored the check.",
+                    "dataType": "string",
+                    "enum": ["Text", "Semantic", "Unknown"]
                 }
             ]
         }, 
@@ -167482,6 +168212,33 @@
                     "name": "Insights",
                     "description": "The sentiment insights extracted from the conversation",
                     "dataType": "Sentimentinsights"
+                }, 
+                {
+                    "name": "Sentiments",
+                    "description": "The sentiment of each customer phrase in the conversation",
+                    "dataType": "[]Sentimentitem"
+                }, 
+                {
+                    "name": "Score",
+                    "description": "The overall sentiment score of the conversation",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "Trend",
+                    "description": "The sentiment trend of the conversation",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "TrendClass",
+                    "description": "The classification of the sentiment trend",
+                    "dataType": "string",
+                    "enum": ["NotCalculated", "Declining", "SlightlyDeclining", "NoChange", "SlightlyImproving", "Improving"]
+                }, 
+                {
+                    "name": "MediaType",
+                    "description": "The media type of the conversation",
+                    "dataType": "string",
+                    "enum": ["Unknown", "Message", "Call", "Email", "Chat"]
                 }
             ]
         }, 
@@ -167561,6 +168318,79 @@
                     "name": "NegativeSentimentReasons",
                     "description": "The reasons for negative sentiment found in the conversation",
                     "dataType": "[]Sentimentinsightentry"
+                }
+            ]
+        }, 
+        "sentimentitem": { 
+            "properties": [
+                {
+                    "name": "TranscriptId",
+                    "description": "The ID of the transcript the phrase belongs to",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Duration",
+                    "description": "The duration of the phrase",
+                    "dataType": "Sentimentitemduration"
+                }, 
+                {
+                    "name": "Score",
+                    "description": "The sentiment score of the phrase",
+                    "dataType": "float64"
+                }, 
+                {
+                    "name": "Phrase",
+                    "description": "The phrase text",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "StartTimeMs",
+                    "description": "The start time of the phrase in milliseconds",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Offset",
+                    "description": "The offset of the phrase within the transcript",
+                    "dataType": "Sentimentitemoffset"
+                }, 
+                {
+                    "name": "VarType",
+                    "description": "The part of the email the phrase belongs to. Only set for email interactions, null otherwise",
+                    "dataType": "string",
+                    "enum": ["Body", "Subject"]
+                }
+            ]
+        }, 
+        "sentimentitemduration": { 
+            "properties": [
+                {
+                    "name": "Milliseconds",
+                    "description": "The duration of the phrase in milliseconds",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "WordCount",
+                    "description": "The words count of the phrase",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "CharacterCount",
+                    "description": "The characters count of the phrase",
+                    "dataType": "int"
+                }
+            ]
+        }, 
+        "sentimentitemoffset": { 
+            "properties": [
+                {
+                    "name": "WordCount",
+                    "description": "The offset of the phrase from the start of the transcript in words",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "CharacterCount",
+                    "description": "The offset of the phrase from the start of the transcript in characters",
+                    "dataType": "int"
                 }
             ]
         }, 
@@ -176124,6 +176954,85 @@
                 }
             ]
         }, 
+        "summarysettingslist": { 
+            "properties": [
+                {
+                    "name": "Entities",
+                    "dataType": "[]Summarysettingslistitem"
+                }, 
+                {
+                    "name": "PageSize",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "PageNumber",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "Total",
+                    "dataType": "int"
+                }, 
+                {
+                    "name": "NextUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "PreviousUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "LastUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "FirstUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "SelfUri",
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "PageCount",
+                    "dataType": "int"
+                }
+            ]
+        }, 
+        "summarysettingslistitem": { 
+            "properties": [
+                {
+                    "name": "Id",
+                    "description": "The globally unique identifier for the object.",
+                    "readOnly": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "Name",
+                    "description": "Name of the summary setting.",
+                    "required": true,
+                    "dataType": "string"
+                }, 
+                {
+                    "name": "DateModified",
+                    "description": "The date and time the setting was last modified. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "readOnly": true,
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "InteractionType",
+                    "description": "The interaction type the setting can be used for",
+                    "readOnly": true,
+                    "dataType": "string",
+                    "enum": ["Live", "Email"]
+                }, 
+                {
+                    "name": "SelfUri",
+                    "description": "The URI for this object",
+                    "readOnly": true,
+                    "dataType": "string"
+                }
+            ]
+        }, 
         "summarysettingwithtranscript": { 
             "properties": [
                 {
@@ -180149,7 +181058,7 @@
                     "description": "The name of the user agent.",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["Phone", "SMS", "GenesysWebWidget", "FacebookMessenger", "WeChat", "Whatsapp", "AppleBusinessChat", "Apple", "Telegram", "Slack", "Signal", "Line", "Discord", "TwitterDirectMessage", "Open", "Instagram", "Other", "Unknown"]
+                    "enum": ["Phone", "SMS", "GenesysWebWidget", "FacebookMessenger", "WeChat", "Whatsapp", "AppleBusinessChat", "Apple", "Telegram", "Slack", "Signal", "Line", "Discord", "TwitterDirectMessage", "Open", "Instagram", "LinkedIn", "Other", "Unknown"]
                 }
             ]
         }, 
@@ -195670,10 +196579,6 @@
         "v2starealtimecustomersentimenttopicrealtimecustomersentimentmessage": { 
             "properties": [
                 {
-                    "name": "OrganizationId",
-                    "dataType": "string"
-                }, 
-                {
                     "name": "ConversationId",
                     "dataType": "string"
                 }, 
@@ -195773,10 +196678,6 @@
                 {
                     "name": "MatchedTranscript",
                     "dataType": "string"
-                }, 
-                {
-                    "name": "Confidence",
-                    "dataType": "int"
                 }
             ]
         }, 
@@ -201247,7 +202148,7 @@
                 }, 
                 {
                     "name": "EventName",
-                    "description": "Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment and outcome conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered.",
+                    "description": "Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered.",
                     "required": true,
                     "dataType": "string"
                 }, 
@@ -201320,7 +202221,7 @@
                 }, 
                 {
                     "name": "EventName",
-                    "description": "Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment and outcome conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered.",
+                    "description": "Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered.",
                     "required": true,
                     "dataType": "string"
                 }, 
@@ -210564,7 +211465,7 @@
                     "description": "The name of the workitem attribute whose change will be evaluated as part of the rule.",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["statusId", "priority", "queueId", "assigneeId", "assignmentState", "languageId", "externalTag"]
+                    "enum": ["statusId", "priority", "assignmentState"]
                 }, 
                 {
                     "name": "NewValue",
@@ -210608,7 +211509,7 @@
                     "description": "The name of the workitem attribute whose change will be evaluated as part of the rule.",
                     "required": true,
                     "dataType": "string",
-                    "enum": ["statusId", "priority", "queueId", "assigneeId", "assignmentState", "languageId", "externalTag"]
+                    "enum": ["statusId", "priority", "assignmentState"]
                 }, 
                 {
                     "name": "NewValue",
@@ -210854,6 +211755,25 @@
                 {
                     "name": "PageCount",
                     "dataType": "int"
+                }
+            ]
+        }, 
+        "workitemparkdetail": { 
+            "properties": [
+                {
+                    "name": "DateUnpark",
+                    "description": "The date and time the Workitem will be unparked. It is set only when the Workitem is Parked with Timer. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "DateParked",
+                    "description": "The date and time the Workitem was parked. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+                    "dataType": "time.Time"
+                }, 
+                {
+                    "name": "ParkedBy",
+                    "description": "The user who parked the Workitem.",
+                    "dataType": "Userreference"
                 }
             ]
         }, 
@@ -211318,6 +212238,20 @@
                     "name": "OldValue",
                     "description": "Old property value",
                     "dataType": "map[string]interface{}"
+                }
+            ]
+        }, 
+        "workitemsattributechangeparkedsettings": { 
+            "properties": [
+                {
+                    "name": "NewValue",
+                    "description": "New property value",
+                    "dataType": "Parkedsettings"
+                }, 
+                {
+                    "name": "OldValue",
+                    "description": "Old property value",
+                    "dataType": "Parkedsettings"
                 }
             ]
         }, 
@@ -216122,6 +217056,19 @@
             ],
             "return": "Agenticvirtualagentjob"
         },
+        "DELETE /api/v2/conversations/emails/summaries/settings/{summarySettingId}": {
+            "className": "AIStudioApi",
+            "operationId": "deleteconversationsemailssummariessetting",
+            "functionName": "DeleteConversationsEmailsSummariesSetting",
+            "signature": "DeleteConversationsEmailsSummariesSetting(summarySettingId)",
+            "parameters": [
+                {
+                    "name": "summarySettingId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ]
+        },
         "DELETE /api/v2/conversations/summaries/settings/{summarySettingId}": {
             "className": "AIStudioApi",
             "operationId": "deleteconversationssummariessetting",
@@ -216225,6 +217172,93 @@
                 }
             ],
             "return": "Agenticvirtualagententitylisting"
+        },
+        "GET /api/v2/conversations/all/summaries/settings": {
+            "className": "AIStudioApi",
+            "operationId": "getconversationsallsummariessettings",
+            "functionName": "GetConversationsAllSummariesSettings",
+            "signature": "GetConversationsAllSummariesSettings(pageNumber, pageSize, name, sortOrder, sortBy)",
+            "parameters": [
+                {
+                    "name": "pageNumber",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "pageSize",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortBy",
+                    "type": "string",
+                    "required": "false"
+                }
+            ],
+            "return": "Summarysettingslist"
+        },
+        "GET /api/v2/conversations/emails/summaries/settings/{summarySettingId}": {
+            "className": "AIStudioApi",
+            "operationId": "getconversationsemailssummariessetting",
+            "functionName": "GetConversationsEmailsSummariesSetting",
+            "signature": "GetConversationsEmailsSummariesSetting(summarySettingId)",
+            "parameters": [
+                {
+                    "name": "summarySettingId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Emailsummarysetting"
+        },
+        "GET /api/v2/conversations/emails/summaries/settings": {
+            "className": "AIStudioApi",
+            "operationId": "getconversationsemailssummariessettings",
+            "functionName": "GetConversationsEmailsSummariesSettings",
+            "signature": "GetConversationsEmailsSummariesSettings(pageNumber, pageSize, name, sortOrder, language, sortBy)",
+            "parameters": [
+                {
+                    "name": "pageNumber",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "pageSize",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "language",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortBy",
+                    "type": "string",
+                    "required": "false"
+                }
+            ],
+            "return": "Emailsummarysettingentitylisting"
         },
         "GET /api/v2/conversations/summaries/settings/{summarySettingId}": {
             "className": "AIStudioApi",
@@ -216546,6 +217580,33 @@
             ],
             "return": "Agenticvirtualagent"
         },
+        "POST /api/v2/conversations/emails/summaries/preview": {
+            "className": "AIStudioApi",
+            "operationId": "postconversationsemailssummariespreview",
+            "functionName": "PostConversationsEmailsSummariesPreview",
+            "signature": "PostConversationsEmailsSummariesPreview(body)",
+            "parameters": [
+                {
+                    "name": "body",
+                    "type": "Emailsummarysettingwithtranscript",
+                    "required": "true"
+                }
+            ]
+        },
+        "POST /api/v2/conversations/emails/summaries/settings": {
+            "className": "AIStudioApi",
+            "operationId": "postconversationsemailssummariessettings",
+            "functionName": "PostConversationsEmailsSummariesSettings",
+            "signature": "PostConversationsEmailsSummariesSettings(body)",
+            "parameters": [
+                {
+                    "name": "body",
+                    "type": "Emailsummarysetting",
+                    "required": "true"
+                }
+            ],
+            "return": "Emailsummarysetting"
+        },
         "POST /api/v2/conversations/summaries/preview": {
             "className": "AIStudioApi",
             "operationId": "postconversationssummariespreview",
@@ -216714,6 +217775,25 @@
                 }
             ],
             "return": "Uploadurlresponse"
+        },
+        "PUT /api/v2/conversations/emails/summaries/settings/{summarySettingId}": {
+            "className": "AIStudioApi",
+            "operationId": "putconversationsemailssummariessetting",
+            "functionName": "PutConversationsEmailsSummariesSetting",
+            "signature": "PutConversationsEmailsSummariesSetting(summarySettingId, body)",
+            "parameters": [
+                {
+                    "name": "summarySettingId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Emailsummarysetting",
+                    "required": "true"
+                }
+            ],
+            "return": "Emailsummarysetting"
         },
         "PUT /api/v2/conversations/summaries/settings/{summarySettingId}": {
             "className": "AIStudioApi",
@@ -222075,6 +223155,20 @@
             ],
             "return": "Flowentitylisting"
         },
+        "GET /api/v2/flows/businessprocess/executions/{flowExecutionId}": {
+            "className": "ArchitectApi",
+            "operationId": "getflowsbusinessprocessexecution",
+            "functionName": "GetFlowsBusinessprocessExecution",
+            "signature": "GetFlowsBusinessprocessExecution(flowExecutionId)",
+            "parameters": [
+                {
+                    "name": "flowExecutionId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Businessprocessflowexecution"
+        },
         "GET /api/v2/flows/datatables/{datatableId}": {
             "className": "ArchitectApi",
             "operationId": "getflowsdatatable",
@@ -223303,6 +224397,20 @@
                 }
             ],
             "return": "Flow"
+        },
+        "POST /api/v2/flows/businessprocess/executions": {
+            "className": "ArchitectApi",
+            "operationId": "postflowsbusinessprocessexecutions",
+            "functionName": "PostFlowsBusinessprocessExecutions",
+            "signature": "PostFlowsBusinessprocessExecutions(launchRequest)",
+            "parameters": [
+                {
+                    "name": "launchRequest",
+                    "type": "Businessprocessflowlaunchrequest",
+                    "required": "true"
+                }
+            ],
+            "return": "Businessprocessflowlaunchresponse"
         },
         "POST /api/v2/flows/datatables/{datatableId}/export/jobs": {
             "className": "ArchitectApi",
@@ -225358,12 +226466,17 @@
             "className": "BillingApi",
             "operationId": "getbillingcontract",
             "functionName": "GetBillingContract",
-            "signature": "GetBillingContract(contractId)",
+            "signature": "GetBillingContract(contractId, includeAiSubItemCharges)",
             "parameters": [
                 {
                     "name": "contractId",
                     "type": "string",
                     "required": "true"
+                },
+                {
+                    "name": "includeAiSubItemCharges",
+                    "type": "bool",
+                    "required": "false"
                 }
             ],
             "return": "Billingcontract"
@@ -225555,6 +226668,25 @@
                 }
             ],
             "return": "Trusteebillingoverview"
+        },
+        "POST /api/v2/billing/vendorusage/organizations/{organizationId}": {
+            "className": "BillingApi",
+            "operationId": "postbillingvendorusageorganization",
+            "functionName": "PostBillingVendorusageOrganization",
+            "signature": "PostBillingVendorusageOrganization(organizationId, body)",
+            "parameters": [
+                {
+                    "name": "organizationId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Meteredappusagecreate",
+                    "required": "false"
+                }
+            ],
+            "return": "Meteredappusagecreate"
         }
     , 
         "DELETE /api/v2/businessrules/decisiontables/{tableId}": {
@@ -230329,6 +231461,25 @@
             ],
             "return": "Conversationsummariesgetresponse"
         },
+        "GET /api/v2/conversations/{conversationId}/summaries/{summaryId}": {
+            "className": "ConversationsApi",
+            "operationId": "getconversationsummary",
+            "functionName": "GetConversationSummary",
+            "signature": "GetConversationSummary(conversationId, summaryId)",
+            "parameters": [
+                {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "summaryId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Conversationsummary"
+        },
         "GET /api/v2/conversations": {
             "className": "ConversationsApi",
             "operationId": "getconversations",
@@ -234401,6 +235552,25 @@
                     "required": "true"
                 }
             ]
+        },
+        "POST /api/v2/conversations/emails/{conversationId}/summaries": {
+            "className": "ConversationsApi",
+            "operationId": "postconversationsemailsummaries",
+            "functionName": "PostConversationsEmailSummaries",
+            "signature": "PostConversationsEmailSummaries(conversationId, body)",
+            "parameters": [
+                {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Ondemandconversationsummaryrequest",
+                    "required": "false"
+                }
+            ],
+            "return": "Ondemandemailsummaryacceptedresponse"
         },
         "POST /api/v2/conversations/emails": {
             "className": "ConversationsApi",
@@ -244675,19 +245845,6 @@
                 }
             ]
         },
-        "DELETE /api/v2/journey/outcomes/{outcomeId}": {
-            "className": "JourneyApi",
-            "operationId": "deletejourneyoutcome",
-            "functionName": "DeleteJourneyOutcome",
-            "signature": "DeleteJourneyOutcome(outcomeId)",
-            "parameters": [
-                {
-                    "name": "outcomeId",
-                    "type": "string",
-                    "required": "true"
-                }
-            ]
-        },
         "DELETE /api/v2/journey/outcomes/predictors/{predictorId}": {
             "className": "JourneyApi",
             "operationId": "deletejourneyoutcomespredictor",
@@ -245181,59 +246338,6 @@
             
             "return": "Schemaquantitylimits"
         },
-        "GET /api/v2/journey/outcomes/{outcomeId}": {
-            "className": "JourneyApi",
-            "operationId": "getjourneyoutcome",
-            "functionName": "GetJourneyOutcome",
-            "signature": "GetJourneyOutcome(outcomeId)",
-            "parameters": [
-                {
-                    "name": "outcomeId",
-                    "type": "string",
-                    "required": "true"
-                }
-            ],
-            "return": "Outcome"
-        },
-        "GET /api/v2/journey/outcomes": {
-            "className": "JourneyApi",
-            "operationId": "getjourneyoutcomes",
-            "functionName": "GetJourneyOutcomes",
-            "signature": "GetJourneyOutcomes(pageNumber, pageSize, sortBy, outcomeIds, queryFields, queryValue)",
-            "parameters": [
-                {
-                    "name": "pageNumber",
-                    "type": "int",
-                    "required": "false"
-                },
-                {
-                    "name": "pageSize",
-                    "type": "int",
-                    "required": "false"
-                },
-                {
-                    "name": "sortBy",
-                    "type": "string",
-                    "required": "false"
-                },
-                {
-                    "name": "outcomeIds",
-                    "type": "[]string",
-                    "required": "false"
-                },
-                {
-                    "name": "queryFields",
-                    "type": "[]string",
-                    "required": "false"
-                },
-                {
-                    "name": "queryValue",
-                    "type": "string",
-                    "required": "false"
-                }
-            ],
-            "return": "Outcomelisting"
-        },
         "GET /api/v2/journey/outcomes/attributions/jobs/{jobId}": {
             "className": "JourneyApi",
             "operationId": "getjourneyoutcomesattributionsjob",
@@ -245642,6 +246746,25 @@
             
             "return": "Datarange"
         },
+        "GET /api/v2/journey/views/effort/scores": {
+            "className": "JourneyApi",
+            "operationId": "getjourneyviewseffortscores",
+            "functionName": "GetJourneyViewsEffortScores",
+            "signature": "GetJourneyViewsEffortScores(days, band)",
+            "parameters": [
+                {
+                    "name": "days",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "band",
+                    "type": "string",
+                    "required": "false"
+                }
+            ],
+            "return": "Effortscoreresponse"
+        },
         "GET /api/v2/journey/views/eventdefinitions/{eventDefinitionId}": {
             "className": "JourneyApi",
             "operationId": "getjourneyviewseventdefinition",
@@ -245813,25 +246936,6 @@
                 }
             ],
             "return": "Externaleventsconfiguration"
-        },
-        "PATCH /api/v2/journey/outcomes/{outcomeId}": {
-            "className": "JourneyApi",
-            "operationId": "patchjourneyoutcome",
-            "functionName": "PatchJourneyOutcome",
-            "signature": "PatchJourneyOutcome(outcomeId, body)",
-            "parameters": [
-                {
-                    "name": "outcomeId",
-                    "type": "string",
-                    "required": "true"
-                },
-                {
-                    "name": "body",
-                    "type": "Patchoutcome",
-                    "required": "false"
-                }
-            ],
-            "return": "Outcome"
         },
         "PATCH /api/v2/journey/segments/{segmentId}": {
             "className": "JourneyApi",
@@ -246086,20 +247190,6 @@
                 }
             ],
             "return": "Flowpaths"
-        },
-        "POST /api/v2/journey/outcomes": {
-            "className": "JourneyApi",
-            "operationId": "postjourneyoutcomes",
-            "functionName": "PostJourneyOutcomes",
-            "signature": "PostJourneyOutcomes(body)",
-            "parameters": [
-                {
-                    "name": "body",
-                    "type": "Outcomerequest",
-                    "required": "false"
-                }
-            ],
-            "return": "Outcome"
         },
         "POST /api/v2/journey/outcomes/attributions/jobs": {
             "className": "JourneyApi",
@@ -255201,6 +256291,20 @@
             ],
             "return": "Contactlisttemplateentitylisting"
         },
+        "GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate": {
+            "className": "OutboundApi",
+            "operationId": "getoutbounddiagnosticscampaigncurrentstate",
+            "functionName": "GetOutboundDiagnosticsCampaignCurrentstate",
+            "signature": "GetOutboundDiagnosticsCampaignCurrentstate(campaignId)",
+            "parameters": [
+                {
+                    "name": "campaignId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Campaigndiagnosticcurrentstate"
+        },
         "GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/summary": {
             "className": "OutboundApi",
             "operationId": "getoutbounddiagnosticscampaignsummary",
@@ -256509,6 +257613,25 @@
             ],
             "return": "Contactlistingresponse"
         },
+        "POST /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts": {
+            "className": "OutboundApi",
+            "operationId": "postoutboundcontactlistcontactssearchcounts",
+            "functionName": "PostOutboundContactlistContactsSearchCounts",
+            "signature": "PostOutboundContactlistContactsSearchCounts(contactListId, body)",
+            "parameters": [
+                {
+                    "name": "contactListId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Contactsearchcountrequest",
+                    "required": "true"
+                }
+            ],
+            "return": "Contactsearchcountresponse"
+        },
         "POST /api/v2/outbound/contactlists/{contactListId}/export": {
             "className": "OutboundApi",
             "operationId": "postoutboundcontactlistexport",
@@ -256666,6 +257789,20 @@
                     "required": "true"
                 }
             ]
+        },
+        "POST /api/v2/outbound/diagnostics/campaigns/currentstate/bulk": {
+            "className": "OutboundApi",
+            "operationId": "postoutbounddiagnosticscampaignscurrentstatebulk",
+            "functionName": "PostOutboundDiagnosticsCampaignsCurrentstateBulk",
+            "signature": "PostOutboundDiagnosticsCampaignsCurrentstateBulk(body)",
+            "parameters": [
+                {
+                    "name": "body",
+                    "type": "Campaigndiagnosticcurrentstatebulkretrievebody",
+                    "required": "true"
+                }
+            ],
+            "return": "Campaigndiagnosticcurrentstateentitylisting"
         },
         "POST /api/v2/outbound/digitalrulesets": {
             "className": "OutboundApi",
@@ -258696,7 +259833,7 @@
             "className": "QualityApi",
             "operationId": "getqualityforms",
             "functionName": "GetQualityForms",
-            "signature": "GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+            "signature": "GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -258735,6 +259872,11 @@
                 },
                 {
                     "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
                     "type": "string",
                     "required": "false"
                 }
@@ -258788,7 +259930,7 @@
             "className": "QualityApi",
             "operationId": "getqualityformsevaluations",
             "functionName": "GetQualityFormsEvaluations",
-            "signature": "GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+            "signature": "GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -258827,6 +259969,11 @@
                 },
                 {
                     "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
                     "type": "string",
                     "required": "false"
                 }
@@ -259037,7 +260184,7 @@
             "className": "QualityApi",
             "operationId": "getqualitypublishedforms",
             "functionName": "GetQualityPublishedforms",
-            "signature": "GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext)",
+            "signature": "GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -259057,6 +260204,11 @@
                 {
                     "name": "onlyLatestPerContext",
                     "type": "bool",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
+                    "type": "string",
                     "required": "false"
                 }
             ],
@@ -259080,7 +260232,7 @@
             "className": "QualityApi",
             "operationId": "getqualitypublishedformsevaluations",
             "functionName": "GetQualityPublishedformsEvaluations",
-            "signature": "GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext)",
+            "signature": "GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -259100,6 +260252,11 @@
                 {
                     "name": "onlyLatestPerContext",
                     "type": "bool",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
+                    "type": "string",
                     "required": "false"
                 }
             ],
@@ -259123,7 +260280,7 @@
             "className": "QualityApi",
             "operationId": "getqualitypublishedformsevaluationsdivisionviews",
             "functionName": "GetQualityPublishedformsEvaluationsDivisionviews",
-            "signature": "GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, divisionId)",
+            "signature": "GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId)",
             "parameters": [
                 {
                     "name": "id",
@@ -259142,6 +260299,11 @@
                 },
                 {
                     "name": "name",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
                     "type": "string",
                     "required": "false"
                 },
@@ -286655,6 +287817,19 @@
             ],
             "return": "Agenticvirtualagentjob"
         },
+        "DELETE /api/v2/conversations/emails/summaries/settings/{summarySettingId}": {
+            "className": "AIStudioApi",
+            "operationId": "deleteconversationsemailssummariessetting",
+            "functionName": "DeleteConversationsEmailsSummariesSetting",
+            "signature": "DeleteConversationsEmailsSummariesSetting(summarySettingId)",
+            "parameters": [
+                {
+                    "name": "summarySettingId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ]
+        },
         "DELETE /api/v2/conversations/summaries/settings/{summarySettingId}": {
             "className": "AIStudioApi",
             "operationId": "deleteconversationssummariessetting",
@@ -286758,6 +287933,93 @@
                 }
             ],
             "return": "Agenticvirtualagententitylisting"
+        },
+        "GET /api/v2/conversations/all/summaries/settings": {
+            "className": "AIStudioApi",
+            "operationId": "getconversationsallsummariessettings",
+            "functionName": "GetConversationsAllSummariesSettings",
+            "signature": "GetConversationsAllSummariesSettings(pageNumber, pageSize, name, sortOrder, sortBy)",
+            "parameters": [
+                {
+                    "name": "pageNumber",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "pageSize",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortBy",
+                    "type": "string",
+                    "required": "false"
+                }
+            ],
+            "return": "Summarysettingslist"
+        },
+        "GET /api/v2/conversations/emails/summaries/settings/{summarySettingId}": {
+            "className": "AIStudioApi",
+            "operationId": "getconversationsemailssummariessetting",
+            "functionName": "GetConversationsEmailsSummariesSetting",
+            "signature": "GetConversationsEmailsSummariesSetting(summarySettingId)",
+            "parameters": [
+                {
+                    "name": "summarySettingId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Emailsummarysetting"
+        },
+        "GET /api/v2/conversations/emails/summaries/settings": {
+            "className": "AIStudioApi",
+            "operationId": "getconversationsemailssummariessettings",
+            "functionName": "GetConversationsEmailsSummariesSettings",
+            "signature": "GetConversationsEmailsSummariesSettings(pageNumber, pageSize, name, sortOrder, language, sortBy)",
+            "parameters": [
+                {
+                    "name": "pageNumber",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "pageSize",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "language",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "sortBy",
+                    "type": "string",
+                    "required": "false"
+                }
+            ],
+            "return": "Emailsummarysettingentitylisting"
         },
         "GET /api/v2/conversations/summaries/settings/{summarySettingId}": {
             "className": "AIStudioApi",
@@ -287079,6 +288341,33 @@
             ],
             "return": "Agenticvirtualagent"
         },
+        "POST /api/v2/conversations/emails/summaries/preview": {
+            "className": "AIStudioApi",
+            "operationId": "postconversationsemailssummariespreview",
+            "functionName": "PostConversationsEmailsSummariesPreview",
+            "signature": "PostConversationsEmailsSummariesPreview(body)",
+            "parameters": [
+                {
+                    "name": "body",
+                    "type": "Emailsummarysettingwithtranscript",
+                    "required": "true"
+                }
+            ]
+        },
+        "POST /api/v2/conversations/emails/summaries/settings": {
+            "className": "AIStudioApi",
+            "operationId": "postconversationsemailssummariessettings",
+            "functionName": "PostConversationsEmailsSummariesSettings",
+            "signature": "PostConversationsEmailsSummariesSettings(body)",
+            "parameters": [
+                {
+                    "name": "body",
+                    "type": "Emailsummarysetting",
+                    "required": "true"
+                }
+            ],
+            "return": "Emailsummarysetting"
+        },
         "POST /api/v2/conversations/summaries/preview": {
             "className": "AIStudioApi",
             "operationId": "postconversationssummariespreview",
@@ -287247,6 +288536,25 @@
                 }
             ],
             "return": "Uploadurlresponse"
+        },
+        "PUT /api/v2/conversations/emails/summaries/settings/{summarySettingId}": {
+            "className": "AIStudioApi",
+            "operationId": "putconversationsemailssummariessetting",
+            "functionName": "PutConversationsEmailsSummariesSetting",
+            "signature": "PutConversationsEmailsSummariesSetting(summarySettingId, body)",
+            "parameters": [
+                {
+                    "name": "summarySettingId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Emailsummarysetting",
+                    "required": "true"
+                }
+            ],
+            "return": "Emailsummarysetting"
         },
         "PUT /api/v2/conversations/summaries/settings/{summarySettingId}": {
             "className": "AIStudioApi",
@@ -292608,6 +293916,20 @@
             ],
             "return": "Flowentitylisting"
         },
+        "GET /api/v2/flows/businessprocess/executions/{flowExecutionId}": {
+            "className": "ArchitectApi",
+            "operationId": "getflowsbusinessprocessexecution",
+            "functionName": "GetFlowsBusinessprocessExecution",
+            "signature": "GetFlowsBusinessprocessExecution(flowExecutionId)",
+            "parameters": [
+                {
+                    "name": "flowExecutionId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Businessprocessflowexecution"
+        },
         "GET /api/v2/flows/datatables/{datatableId}": {
             "className": "ArchitectApi",
             "operationId": "getflowsdatatable",
@@ -293836,6 +295158,20 @@
                 }
             ],
             "return": "Flow"
+        },
+        "POST /api/v2/flows/businessprocess/executions": {
+            "className": "ArchitectApi",
+            "operationId": "postflowsbusinessprocessexecutions",
+            "functionName": "PostFlowsBusinessprocessExecutions",
+            "signature": "PostFlowsBusinessprocessExecutions(launchRequest)",
+            "parameters": [
+                {
+                    "name": "launchRequest",
+                    "type": "Businessprocessflowlaunchrequest",
+                    "required": "true"
+                }
+            ],
+            "return": "Businessprocessflowlaunchresponse"
         },
         "POST /api/v2/flows/datatables/{datatableId}/export/jobs": {
             "className": "ArchitectApi",
@@ -295891,12 +297227,17 @@
             "className": "BillingApi",
             "operationId": "getbillingcontract",
             "functionName": "GetBillingContract",
-            "signature": "GetBillingContract(contractId)",
+            "signature": "GetBillingContract(contractId, includeAiSubItemCharges)",
             "parameters": [
                 {
                     "name": "contractId",
                     "type": "string",
                     "required": "true"
+                },
+                {
+                    "name": "includeAiSubItemCharges",
+                    "type": "bool",
+                    "required": "false"
                 }
             ],
             "return": "Billingcontract"
@@ -296088,6 +297429,25 @@
                 }
             ],
             "return": "Trusteebillingoverview"
+        },
+        "POST /api/v2/billing/vendorusage/organizations/{organizationId}": {
+            "className": "BillingApi",
+            "operationId": "postbillingvendorusageorganization",
+            "functionName": "PostBillingVendorusageOrganization",
+            "signature": "PostBillingVendorusageOrganization(organizationId, body)",
+            "parameters": [
+                {
+                    "name": "organizationId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Meteredappusagecreate",
+                    "required": "false"
+                }
+            ],
+            "return": "Meteredappusagecreate"
         }
     , 
         "DELETE /api/v2/businessrules/decisiontables/{tableId}": {
@@ -300862,6 +302222,25 @@
             ],
             "return": "Conversationsummariesgetresponse"
         },
+        "GET /api/v2/conversations/{conversationId}/summaries/{summaryId}": {
+            "className": "ConversationsApi",
+            "operationId": "getconversationsummary",
+            "functionName": "GetConversationSummary",
+            "signature": "GetConversationSummary(conversationId, summaryId)",
+            "parameters": [
+                {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "summaryId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Conversationsummary"
+        },
         "GET /api/v2/conversations": {
             "className": "ConversationsApi",
             "operationId": "getconversations",
@@ -304934,6 +306313,25 @@
                     "required": "true"
                 }
             ]
+        },
+        "POST /api/v2/conversations/emails/{conversationId}/summaries": {
+            "className": "ConversationsApi",
+            "operationId": "postconversationsemailsummaries",
+            "functionName": "PostConversationsEmailSummaries",
+            "signature": "PostConversationsEmailSummaries(conversationId, body)",
+            "parameters": [
+                {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Ondemandconversationsummaryrequest",
+                    "required": "false"
+                }
+            ],
+            "return": "Ondemandemailsummaryacceptedresponse"
         },
         "POST /api/v2/conversations/emails": {
             "className": "ConversationsApi",
@@ -315208,19 +316606,6 @@
                 }
             ]
         },
-        "DELETE /api/v2/journey/outcomes/{outcomeId}": {
-            "className": "JourneyApi",
-            "operationId": "deletejourneyoutcome",
-            "functionName": "DeleteJourneyOutcome",
-            "signature": "DeleteJourneyOutcome(outcomeId)",
-            "parameters": [
-                {
-                    "name": "outcomeId",
-                    "type": "string",
-                    "required": "true"
-                }
-            ]
-        },
         "DELETE /api/v2/journey/outcomes/predictors/{predictorId}": {
             "className": "JourneyApi",
             "operationId": "deletejourneyoutcomespredictor",
@@ -315714,59 +317099,6 @@
             
             "return": "Schemaquantitylimits"
         },
-        "GET /api/v2/journey/outcomes/{outcomeId}": {
-            "className": "JourneyApi",
-            "operationId": "getjourneyoutcome",
-            "functionName": "GetJourneyOutcome",
-            "signature": "GetJourneyOutcome(outcomeId)",
-            "parameters": [
-                {
-                    "name": "outcomeId",
-                    "type": "string",
-                    "required": "true"
-                }
-            ],
-            "return": "Outcome"
-        },
-        "GET /api/v2/journey/outcomes": {
-            "className": "JourneyApi",
-            "operationId": "getjourneyoutcomes",
-            "functionName": "GetJourneyOutcomes",
-            "signature": "GetJourneyOutcomes(pageNumber, pageSize, sortBy, outcomeIds, queryFields, queryValue)",
-            "parameters": [
-                {
-                    "name": "pageNumber",
-                    "type": "int",
-                    "required": "false"
-                },
-                {
-                    "name": "pageSize",
-                    "type": "int",
-                    "required": "false"
-                },
-                {
-                    "name": "sortBy",
-                    "type": "string",
-                    "required": "false"
-                },
-                {
-                    "name": "outcomeIds",
-                    "type": "[]string",
-                    "required": "false"
-                },
-                {
-                    "name": "queryFields",
-                    "type": "[]string",
-                    "required": "false"
-                },
-                {
-                    "name": "queryValue",
-                    "type": "string",
-                    "required": "false"
-                }
-            ],
-            "return": "Outcomelisting"
-        },
         "GET /api/v2/journey/outcomes/attributions/jobs/{jobId}": {
             "className": "JourneyApi",
             "operationId": "getjourneyoutcomesattributionsjob",
@@ -316175,6 +317507,25 @@
             
             "return": "Datarange"
         },
+        "GET /api/v2/journey/views/effort/scores": {
+            "className": "JourneyApi",
+            "operationId": "getjourneyviewseffortscores",
+            "functionName": "GetJourneyViewsEffortScores",
+            "signature": "GetJourneyViewsEffortScores(days, band)",
+            "parameters": [
+                {
+                    "name": "days",
+                    "type": "int",
+                    "required": "false"
+                },
+                {
+                    "name": "band",
+                    "type": "string",
+                    "required": "false"
+                }
+            ],
+            "return": "Effortscoreresponse"
+        },
         "GET /api/v2/journey/views/eventdefinitions/{eventDefinitionId}": {
             "className": "JourneyApi",
             "operationId": "getjourneyviewseventdefinition",
@@ -316346,25 +317697,6 @@
                 }
             ],
             "return": "Externaleventsconfiguration"
-        },
-        "PATCH /api/v2/journey/outcomes/{outcomeId}": {
-            "className": "JourneyApi",
-            "operationId": "patchjourneyoutcome",
-            "functionName": "PatchJourneyOutcome",
-            "signature": "PatchJourneyOutcome(outcomeId, body)",
-            "parameters": [
-                {
-                    "name": "outcomeId",
-                    "type": "string",
-                    "required": "true"
-                },
-                {
-                    "name": "body",
-                    "type": "Patchoutcome",
-                    "required": "false"
-                }
-            ],
-            "return": "Outcome"
         },
         "PATCH /api/v2/journey/segments/{segmentId}": {
             "className": "JourneyApi",
@@ -316619,20 +317951,6 @@
                 }
             ],
             "return": "Flowpaths"
-        },
-        "POST /api/v2/journey/outcomes": {
-            "className": "JourneyApi",
-            "operationId": "postjourneyoutcomes",
-            "functionName": "PostJourneyOutcomes",
-            "signature": "PostJourneyOutcomes(body)",
-            "parameters": [
-                {
-                    "name": "body",
-                    "type": "Outcomerequest",
-                    "required": "false"
-                }
-            ],
-            "return": "Outcome"
         },
         "POST /api/v2/journey/outcomes/attributions/jobs": {
             "className": "JourneyApi",
@@ -325734,6 +327052,20 @@
             ],
             "return": "Contactlisttemplateentitylisting"
         },
+        "GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate": {
+            "className": "OutboundApi",
+            "operationId": "getoutbounddiagnosticscampaigncurrentstate",
+            "functionName": "GetOutboundDiagnosticsCampaignCurrentstate",
+            "signature": "GetOutboundDiagnosticsCampaignCurrentstate(campaignId)",
+            "parameters": [
+                {
+                    "name": "campaignId",
+                    "type": "string",
+                    "required": "true"
+                }
+            ],
+            "return": "Campaigndiagnosticcurrentstate"
+        },
         "GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/summary": {
             "className": "OutboundApi",
             "operationId": "getoutbounddiagnosticscampaignsummary",
@@ -327042,6 +328374,25 @@
             ],
             "return": "Contactlistingresponse"
         },
+        "POST /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts": {
+            "className": "OutboundApi",
+            "operationId": "postoutboundcontactlistcontactssearchcounts",
+            "functionName": "PostOutboundContactlistContactsSearchCounts",
+            "signature": "PostOutboundContactlistContactsSearchCounts(contactListId, body)",
+            "parameters": [
+                {
+                    "name": "contactListId",
+                    "type": "string",
+                    "required": "true"
+                },
+                {
+                    "name": "body",
+                    "type": "Contactsearchcountrequest",
+                    "required": "true"
+                }
+            ],
+            "return": "Contactsearchcountresponse"
+        },
         "POST /api/v2/outbound/contactlists/{contactListId}/export": {
             "className": "OutboundApi",
             "operationId": "postoutboundcontactlistexport",
@@ -327199,6 +328550,20 @@
                     "required": "true"
                 }
             ]
+        },
+        "POST /api/v2/outbound/diagnostics/campaigns/currentstate/bulk": {
+            "className": "OutboundApi",
+            "operationId": "postoutbounddiagnosticscampaignscurrentstatebulk",
+            "functionName": "PostOutboundDiagnosticsCampaignsCurrentstateBulk",
+            "signature": "PostOutboundDiagnosticsCampaignsCurrentstateBulk(body)",
+            "parameters": [
+                {
+                    "name": "body",
+                    "type": "Campaigndiagnosticcurrentstatebulkretrievebody",
+                    "required": "true"
+                }
+            ],
+            "return": "Campaigndiagnosticcurrentstateentitylisting"
         },
         "POST /api/v2/outbound/digitalrulesets": {
             "className": "OutboundApi",
@@ -329229,7 +330594,7 @@
             "className": "QualityApi",
             "operationId": "getqualityforms",
             "functionName": "GetQualityForms",
-            "signature": "GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+            "signature": "GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -329268,6 +330633,11 @@
                 },
                 {
                     "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
                     "type": "string",
                     "required": "false"
                 }
@@ -329321,7 +330691,7 @@
             "className": "QualityApi",
             "operationId": "getqualityformsevaluations",
             "functionName": "GetQualityFormsEvaluations",
-            "signature": "GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+            "signature": "GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -329360,6 +330730,11 @@
                 },
                 {
                     "name": "sortOrder",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
                     "type": "string",
                     "required": "false"
                 }
@@ -329570,7 +330945,7 @@
             "className": "QualityApi",
             "operationId": "getqualitypublishedforms",
             "functionName": "GetQualityPublishedforms",
-            "signature": "GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext)",
+            "signature": "GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -329590,6 +330965,11 @@
                 {
                     "name": "onlyLatestPerContext",
                     "type": "bool",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
+                    "type": "string",
                     "required": "false"
                 }
             ],
@@ -329613,7 +330993,7 @@
             "className": "QualityApi",
             "operationId": "getqualitypublishedformsevaluations",
             "functionName": "GetQualityPublishedformsEvaluations",
-            "signature": "GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext)",
+            "signature": "GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
             "parameters": [
                 {
                     "name": "pageSize",
@@ -329633,6 +331013,11 @@
                 {
                     "name": "onlyLatestPerContext",
                     "type": "bool",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
+                    "type": "string",
                     "required": "false"
                 }
             ],
@@ -329656,7 +331041,7 @@
             "className": "QualityApi",
             "operationId": "getqualitypublishedformsevaluationsdivisionviews",
             "functionName": "GetQualityPublishedformsEvaluationsDivisionviews",
-            "signature": "GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, divisionId)",
+            "signature": "GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId)",
             "parameters": [
                 {
                     "name": "id",
@@ -329675,6 +331060,11 @@
                 },
                 {
                     "name": "name",
+                    "type": "string",
+                    "required": "false"
+                },
+                {
+                    "name": "evaluationFormType",
                     "type": "string",
                     "required": "false"
                 },

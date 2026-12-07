@@ -28,6 +28,15 @@ type Agentstatequeryrequest struct {
 
 	// SessionOrder - Search session order direction; default to asc
 	SessionOrder *string `json:"sessionOrder,omitempty"`
+
+	// WorkitemFilter - Filters that target workitem-level data
+	WorkitemFilter *Agentstateworkitemfilter `json:"workitemFilter,omitempty"`
+
+	// WorkitemOrderBy - Search workitem order dimension names; default to dateCreated
+	WorkitemOrderBy *string `json:"workitemOrderBy,omitempty"`
+
+	// WorkitemOrder - Search workitem order direction; default to asc
+	WorkitemOrder *string `json:"workitemOrder,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -104,6 +113,12 @@ func (o Agentstatequeryrequest) MarshalJSON() ([]byte, error) {
 		SessionOrderBy *string `json:"sessionOrderBy,omitempty"`
 		
 		SessionOrder *string `json:"sessionOrder,omitempty"`
+		
+		WorkitemFilter *Agentstateworkitemfilter `json:"workitemFilter,omitempty"`
+		
+		WorkitemOrderBy *string `json:"workitemOrderBy,omitempty"`
+		
+		WorkitemOrder *string `json:"workitemOrder,omitempty"`
 		Alias
 	}{ 
 		UserFilter: o.UserFilter,
@@ -117,6 +132,12 @@ func (o Agentstatequeryrequest) MarshalJSON() ([]byte, error) {
 		SessionOrderBy: o.SessionOrderBy,
 		
 		SessionOrder: o.SessionOrder,
+		
+		WorkitemFilter: o.WorkitemFilter,
+		
+		WorkitemOrderBy: o.WorkitemOrderBy,
+		
+		WorkitemOrder: o.WorkitemOrder,
 		Alias:    (Alias)(o),
 	})
 }
@@ -152,6 +173,19 @@ func (o *Agentstatequeryrequest) UnmarshalJSON(b []byte) error {
     
 	if SessionOrder, ok := AgentstatequeryrequestMap["sessionOrder"].(string); ok {
 		o.SessionOrder = &SessionOrder
+	}
+    
+	if WorkitemFilter, ok := AgentstatequeryrequestMap["workitemFilter"].(map[string]interface{}); ok {
+		WorkitemFilterString, _ := json.Marshal(WorkitemFilter)
+		json.Unmarshal(WorkitemFilterString, &o.WorkitemFilter)
+	}
+	
+	if WorkitemOrderBy, ok := AgentstatequeryrequestMap["workitemOrderBy"].(string); ok {
+		o.WorkitemOrderBy = &WorkitemOrderBy
+	}
+    
+	if WorkitemOrder, ok := AgentstatequeryrequestMap["workitemOrder"].(string); ok {
+		o.WorkitemOrder = &WorkitemOrder
 	}
     
 

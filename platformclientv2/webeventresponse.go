@@ -15,7 +15,7 @@ type Webeventresponse struct {
 	// CustomerId - Identifier of the customer in the source of the event.
 	CustomerId *string `json:"customerId,omitempty"`
 
-	// EventName - Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment and outcome conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered.
+	// EventName - Represents the action the customer performed. Event types are created for each unique event name and can be faceted on in segment conditions. A valid event name must only contain alphanumeric characters and underscores. A good event name is typically an object followed by the action performed in past tense, e.g. page_viewed, order_completed, user_registered.
 	EventName *string `json:"eventName,omitempty"`
 
 	// CustomerIdType - Type of identifier for the customer ID (e.g., cookie).

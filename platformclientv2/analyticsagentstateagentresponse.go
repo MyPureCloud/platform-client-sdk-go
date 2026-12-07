@@ -71,6 +71,12 @@ type Analyticsagentstateagentresponse struct {
 
 	// ActualActivityCategory - The user's actual activity category
 	ActualActivityCategory *string `json:"actualActivityCategory,omitempty"`
+
+	// WorkitemCount - The count of workitems assigned to the user
+	WorkitemCount *int `json:"workitemCount,omitempty"`
+
+	// Workitems - List of workitems assigned to the user
+	Workitems *[]Analyticsagentstateagentworkitemresult `json:"workitems,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -199,6 +205,10 @@ func (o Analyticsagentstateagentresponse) MarshalJSON() ([]byte, error) {
 		ScheduledActivityCategory *string `json:"scheduledActivityCategory,omitempty"`
 		
 		ActualActivityCategory *string `json:"actualActivityCategory,omitempty"`
+		
+		WorkitemCount *int `json:"workitemCount,omitempty"`
+		
+		Workitems *[]Analyticsagentstateagentworkitemresult `json:"workitems,omitempty"`
 		Alias
 	}{ 
 		UserId: o.UserId,
@@ -240,6 +250,10 @@ func (o Analyticsagentstateagentresponse) MarshalJSON() ([]byte, error) {
 		ScheduledActivityCategory: o.ScheduledActivityCategory,
 		
 		ActualActivityCategory: o.ActualActivityCategory,
+		
+		WorkitemCount: o.WorkitemCount,
+		
+		Workitems: o.Workitems,
 		Alias:    (Alias)(o),
 	})
 }
@@ -336,6 +350,16 @@ func (o *Analyticsagentstateagentresponse) UnmarshalJSON(b []byte) error {
 		o.ActualActivityCategory = &ActualActivityCategory
 	}
     
+	if WorkitemCount, ok := AnalyticsagentstateagentresponseMap["workitemCount"].(float64); ok {
+		WorkitemCountInt := int(WorkitemCount)
+		o.WorkitemCount = &WorkitemCountInt
+	}
+	
+	if Workitems, ok := AnalyticsagentstateagentresponseMap["workitems"].([]interface{}); ok {
+		WorkitemsString, _ := json.Marshal(Workitems)
+		json.Unmarshal(WorkitemsString, &o.Workitems)
+	}
+	
 
 	return nil
 }

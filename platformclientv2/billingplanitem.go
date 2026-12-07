@@ -36,11 +36,14 @@ type Billingplanitem struct {
 	// DiscountAmount - The amount of the discount.
 	DiscountAmount *float32 `json:"discountAmount,omitempty"`
 
-	// DateEffectiveStart - The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+	// DateEffectiveStart - The date when the item becomes effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
 	DateEffectiveStart *time.Time `json:"dateEffectiveStart,omitempty"`
 
-	// DateEffectiveEnd - The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+	// DateEffectiveEnd - The date when the item stops being effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
 	DateEffectiveEnd *time.Time `json:"dateEffectiveEnd,omitempty"`
+
+	// DateFreeUntil - The last day of the item's free trial. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+	DateFreeUntil *time.Time `json:"dateFreeUntil,omitempty"`
 
 	// OveragePrice - The price for units over the allowed amount.
 	OveragePrice *float32 `json:"overagePrice,omitempty"`
@@ -86,7 +89,7 @@ func (o Billingplanitem) MarshalJSON() ([]byte, error) {
 		// Known field names that require type overrides
 		dateTimeFields := []string{  }
 		localDateTimeFields := []string{  }
-		dateFields := []string{ "DateChargedThrough","DateEffectiveStart","DateEffectiveEnd", }
+		dateFields := []string{ "DateChargedThrough","DateEffectiveStart","DateEffectiveEnd","DateFreeUntil", }
 
 		// Construct object
 		newObj := make(map[string]interface{})
@@ -138,6 +141,13 @@ func (o Billingplanitem) MarshalJSON() ([]byte, error) {
 		DateEffectiveEnd = nil
 	}
 	
+	DateFreeUntil := new(string)
+	if o.DateFreeUntil != nil {
+		*DateFreeUntil = timeutil.Strftime(o.DateFreeUntil, "%Y-%m-%d")
+	} else {
+		DateFreeUntil = nil
+	}
+	
 	return json.Marshal(&struct { 
 		ItemNumber *string `json:"itemNumber,omitempty"`
 		
@@ -158,6 +168,8 @@ func (o Billingplanitem) MarshalJSON() ([]byte, error) {
 		DateEffectiveStart *string `json:"dateEffectiveStart,omitempty"`
 		
 		DateEffectiveEnd *string `json:"dateEffectiveEnd,omitempty"`
+		
+		DateFreeUntil *string `json:"dateFreeUntil,omitempty"`
 		
 		OveragePrice *float32 `json:"overagePrice,omitempty"`
 		
@@ -187,6 +199,8 @@ func (o Billingplanitem) MarshalJSON() ([]byte, error) {
 		DateEffectiveStart: DateEffectiveStart,
 		
 		DateEffectiveEnd: DateEffectiveEnd,
+		
+		DateFreeUntil: DateFreeUntil,
 		
 		OveragePrice: o.OveragePrice,
 		
@@ -248,6 +262,11 @@ func (o *Billingplanitem) UnmarshalJSON(b []byte) error {
 	if dateEffectiveEndString, ok := BillingplanitemMap["dateEffectiveEnd"].(string); ok {
 		DateEffectiveEnd, _ := time.Parse("2006-01-02", dateEffectiveEndString)
 		o.DateEffectiveEnd = &DateEffectiveEnd
+	}
+	
+	if dateFreeUntilString, ok := BillingplanitemMap["dateFreeUntil"].(string); ok {
+		DateFreeUntil, _ := time.Parse("2006-01-02", dateFreeUntilString)
+		o.DateFreeUntil = &DateFreeUntil
 	}
 	
 	if OveragePrice, ok := BillingplanitemMap["overagePrice"].(float64); ok {

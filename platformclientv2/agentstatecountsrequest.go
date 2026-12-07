@@ -16,6 +16,9 @@ type Agentstatecountsrequest struct {
 
 	// SessionFilter - Filters that target session-level data
 	SessionFilter *Agentstatesessionfilter `json:"sessionFilter,omitempty"`
+
+	// WorkitemFilter - Filters that target workitem-level data
+	WorkitemFilter *Agentstateworkitemfilter `json:"workitemFilter,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -84,11 +87,15 @@ func (o Agentstatecountsrequest) MarshalJSON() ([]byte, error) {
 		UserFilter *Agentstateuserfilter `json:"userFilter,omitempty"`
 		
 		SessionFilter *Agentstatesessionfilter `json:"sessionFilter,omitempty"`
+		
+		WorkitemFilter *Agentstateworkitemfilter `json:"workitemFilter,omitempty"`
 		Alias
 	}{ 
 		UserFilter: o.UserFilter,
 		
 		SessionFilter: o.SessionFilter,
+		
+		WorkitemFilter: o.WorkitemFilter,
 		Alias:    (Alias)(o),
 	})
 }
@@ -108,6 +115,11 @@ func (o *Agentstatecountsrequest) UnmarshalJSON(b []byte) error {
 	if SessionFilter, ok := AgentstatecountsrequestMap["sessionFilter"].(map[string]interface{}); ok {
 		SessionFilterString, _ := json.Marshal(SessionFilter)
 		json.Unmarshal(SessionFilterString, &o.SessionFilter)
+	}
+	
+	if WorkitemFilter, ok := AgentstatecountsrequestMap["workitemFilter"].(map[string]interface{}); ok {
+		WorkitemFilterString, _ := json.Marshal(WorkitemFilter)
+		json.Unmarshal(WorkitemFilterString, &o.WorkitemFilter)
 	}
 	
 

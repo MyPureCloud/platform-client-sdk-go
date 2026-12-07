@@ -7,19 +7,19 @@ import (
 	"strings"
 )
 
-// Associatedvaluefield
-type Associatedvaluefield struct { 
+// Emailsummarysettingparticipantlabels
+type Emailsummarysettingparticipantlabels struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// DataType - The data type of the value field.
-	DataType *string `json:"dataType,omitempty"`
+	// Internal - Specify how to refer the internal participant of the interaction.
+	Internal *string `json:"internal,omitempty"`
 
-	// Name - The field name for extracting value from event.
-	Name *string `json:"name,omitempty"`
+	// External - Specify how to refer the external participant of the interaction.
+	External *string `json:"external,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Associatedvaluefield) SetField(field string, fieldValue interface{}) {
+func (o *Emailsummarysettingparticipantlabels) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -40,7 +40,7 @@ func (o *Associatedvaluefield) SetField(field string, fieldValue interface{}) {
 	o.SetFieldNames[field] = true
 }
 
-func (o Associatedvaluefield) MarshalJSON() ([]byte, error) {
+func (o Emailsummarysettingparticipantlabels) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -78,34 +78,34 @@ func (o Associatedvaluefield) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Associatedvaluefield
+	type Alias Emailsummarysettingparticipantlabels
 	
 	return json.Marshal(&struct { 
-		DataType *string `json:"dataType,omitempty"`
+		Internal *string `json:"internal,omitempty"`
 		
-		Name *string `json:"name,omitempty"`
+		External *string `json:"external,omitempty"`
 		Alias
 	}{ 
-		DataType: o.DataType,
+		Internal: o.Internal,
 		
-		Name: o.Name,
+		External: o.External,
 		Alias:    (Alias)(o),
 	})
 }
 
-func (o *Associatedvaluefield) UnmarshalJSON(b []byte) error {
-	var AssociatedvaluefieldMap map[string]interface{}
-	err := json.Unmarshal(b, &AssociatedvaluefieldMap)
+func (o *Emailsummarysettingparticipantlabels) UnmarshalJSON(b []byte) error {
+	var EmailsummarysettingparticipantlabelsMap map[string]interface{}
+	err := json.Unmarshal(b, &EmailsummarysettingparticipantlabelsMap)
 	if err != nil {
 		return err
 	}
 	
-	if DataType, ok := AssociatedvaluefieldMap["dataType"].(string); ok {
-		o.DataType = &DataType
+	if Internal, ok := EmailsummarysettingparticipantlabelsMap["internal"].(string); ok {
+		o.Internal = &Internal
 	}
     
-	if Name, ok := AssociatedvaluefieldMap["name"].(string); ok {
-		o.Name = &Name
+	if External, ok := EmailsummarysettingparticipantlabelsMap["external"].(string); ok {
+		o.External = &External
 	}
     
 
@@ -113,7 +113,7 @@ func (o *Associatedvaluefield) UnmarshalJSON(b []byte) error {
 }
 
 // String returns a JSON representation of the model
-func (o *Associatedvaluefield) String() string {
+func (o *Emailsummarysettingparticipantlabels) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

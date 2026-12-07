@@ -31,6 +31,12 @@ type Analyticsagentstatecountsresponse struct {
 
 	// ActualActivityCategoryCounts - List of count by actual activity category
 	ActualActivityCategoryCounts *[]Agentstateactivitycategorycount `json:"actualActivityCategoryCounts,omitempty"`
+
+	// WorkitemStatusCategoryCounts - List of workitem count by status category
+	WorkitemStatusCategoryCounts *[]Agentstateworkitemstatuscategorycount `json:"workitemStatusCategoryCounts,omitempty"`
+
+	// WorkitemAssignmentStateCounts - List of workitem count by assignment state
+	WorkitemAssignmentStateCounts *[]Agentstateworkitemassignmentstatecount `json:"workitemAssignmentStateCounts,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -109,6 +115,10 @@ func (o Analyticsagentstatecountsresponse) MarshalJSON() ([]byte, error) {
 		ScheduledActivityCategoryCounts *[]Agentstateactivitycategorycount `json:"scheduledActivityCategoryCounts,omitempty"`
 		
 		ActualActivityCategoryCounts *[]Agentstateactivitycategorycount `json:"actualActivityCategoryCounts,omitempty"`
+		
+		WorkitemStatusCategoryCounts *[]Agentstateworkitemstatuscategorycount `json:"workitemStatusCategoryCounts,omitempty"`
+		
+		WorkitemAssignmentStateCounts *[]Agentstateworkitemassignmentstatecount `json:"workitemAssignmentStateCounts,omitempty"`
 		Alias
 	}{ 
 		SegmentCounts: o.SegmentCounts,
@@ -124,6 +134,10 @@ func (o Analyticsagentstatecountsresponse) MarshalJSON() ([]byte, error) {
 		ScheduledActivityCategoryCounts: o.ScheduledActivityCategoryCounts,
 		
 		ActualActivityCategoryCounts: o.ActualActivityCategoryCounts,
+		
+		WorkitemStatusCategoryCounts: o.WorkitemStatusCategoryCounts,
+		
+		WorkitemAssignmentStateCounts: o.WorkitemAssignmentStateCounts,
 		Alias:    (Alias)(o),
 	})
 }
@@ -168,6 +182,16 @@ func (o *Analyticsagentstatecountsresponse) UnmarshalJSON(b []byte) error {
 	if ActualActivityCategoryCounts, ok := AnalyticsagentstatecountsresponseMap["actualActivityCategoryCounts"].([]interface{}); ok {
 		ActualActivityCategoryCountsString, _ := json.Marshal(ActualActivityCategoryCounts)
 		json.Unmarshal(ActualActivityCategoryCountsString, &o.ActualActivityCategoryCounts)
+	}
+	
+	if WorkitemStatusCategoryCounts, ok := AnalyticsagentstatecountsresponseMap["workitemStatusCategoryCounts"].([]interface{}); ok {
+		WorkitemStatusCategoryCountsString, _ := json.Marshal(WorkitemStatusCategoryCounts)
+		json.Unmarshal(WorkitemStatusCategoryCountsString, &o.WorkitemStatusCategoryCounts)
+	}
+	
+	if WorkitemAssignmentStateCounts, ok := AnalyticsagentstatecountsresponseMap["workitemAssignmentStateCounts"].([]interface{}); ok {
+		WorkitemAssignmentStateCountsString, _ := json.Marshal(WorkitemAssignmentStateCounts)
+		json.Unmarshal(WorkitemAssignmentStateCountsString, &o.WorkitemAssignmentStateCounts)
 	}
 	
 

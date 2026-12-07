@@ -135,6 +135,9 @@ type Evaluationresponse struct {
 	// AiScoring - AI scoring details for the evaluation.
 	AiScoring *Aiscoring `json:"aiScoring,omitempty"`
 
+	// SystemSubmitted - Indicates whether the evaluation was submitted by a system
+	SystemSubmitted *bool `json:"systemSubmitted,omitempty"`
+
 	// SelfUri - The URI for this object
 	SelfUri *string `json:"selfUri,omitempty"`
 }
@@ -356,6 +359,8 @@ func (o Evaluationresponse) MarshalJSON() ([]byte, error) {
 		
 		AiScoring *Aiscoring `json:"aiScoring,omitempty"`
 		
+		SystemSubmitted *bool `json:"systemSubmitted,omitempty"`
+		
 		SelfUri *string `json:"selfUri,omitempty"`
 		Alias
 	}{ 
@@ -440,6 +445,8 @@ func (o Evaluationresponse) MarshalJSON() ([]byte, error) {
 		RetractedEvaluation: o.RetractedEvaluation,
 		
 		AiScoring: o.AiScoring,
+		
+		SystemSubmitted: o.SystemSubmitted,
 		
 		SelfUri: o.SelfUri,
 		Alias:    (Alias)(o),
@@ -643,6 +650,10 @@ func (o *Evaluationresponse) UnmarshalJSON(b []byte) error {
 		json.Unmarshal(AiScoringString, &o.AiScoring)
 	}
 	
+	if SystemSubmitted, ok := EvaluationresponseMap["systemSubmitted"].(bool); ok {
+		o.SystemSubmitted = &SystemSubmitted
+	}
+    
 	if SelfUri, ok := EvaluationresponseMap["selfUri"].(string); ok {
 		o.SelfUri = &SelfUri
 	}

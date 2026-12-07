@@ -7,37 +7,19 @@ import (
 	"strings"
 )
 
-// Patchoutcome
-type Patchoutcome struct { 
+// Emailsummarycustomlabel
+type Emailsummarycustomlabel struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
 	SetFieldNames map[string]bool `json:"-"`
-	// IsActive - Whether or not the outcome is active.
-	IsActive *bool `json:"isActive,omitempty"`
+	// Label - Label name
+	Label *string `json:"label,omitempty"`
 
-	// DisplayName - The display name of the outcome.
-	DisplayName *string `json:"displayName,omitempty"`
-
-	// Version - The version of the outcome.
-	Version *int `json:"version,omitempty"`
-
-	// Description - A description of the outcome.
+	// Description - Describe the information to label
 	Description *string `json:"description,omitempty"`
-
-	// IsPositive - Whether or not the outcome is positive.
-	IsPositive *bool `json:"isPositive,omitempty"`
-
-	// Context - The context of the outcome.
-	Context *Patchcontext `json:"context,omitempty"`
-
-	// Journey - The pattern of rules defining the filter of the outcome.
-	Journey *Patchjourney `json:"journey,omitempty"`
-
-	// AssociatedValueField - The field from the event indicating the associated value.
-	AssociatedValueField *Patchassociatedvaluefield `json:"associatedValueField,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Patchoutcome) SetField(field string, fieldValue interface{}) {
+func (o *Emailsummarycustomlabel) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -58,7 +40,7 @@ func (o *Patchoutcome) SetField(field string, fieldValue interface{}) {
 	o.SetFieldNames[field] = true
 }
 
-func (o Patchoutcome) MarshalJSON() ([]byte, error) {
+func (o Emailsummarycustomlabel) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -96,94 +78,42 @@ func (o Patchoutcome) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Patchoutcome
+	type Alias Emailsummarycustomlabel
 	
 	return json.Marshal(&struct { 
-		IsActive *bool `json:"isActive,omitempty"`
-		
-		DisplayName *string `json:"displayName,omitempty"`
-		
-		Version *int `json:"version,omitempty"`
+		Label *string `json:"label,omitempty"`
 		
 		Description *string `json:"description,omitempty"`
-		
-		IsPositive *bool `json:"isPositive,omitempty"`
-		
-		Context *Patchcontext `json:"context,omitempty"`
-		
-		Journey *Patchjourney `json:"journey,omitempty"`
-		
-		AssociatedValueField *Patchassociatedvaluefield `json:"associatedValueField,omitempty"`
 		Alias
 	}{ 
-		IsActive: o.IsActive,
-		
-		DisplayName: o.DisplayName,
-		
-		Version: o.Version,
+		Label: o.Label,
 		
 		Description: o.Description,
-		
-		IsPositive: o.IsPositive,
-		
-		Context: o.Context,
-		
-		Journey: o.Journey,
-		
-		AssociatedValueField: o.AssociatedValueField,
 		Alias:    (Alias)(o),
 	})
 }
 
-func (o *Patchoutcome) UnmarshalJSON(b []byte) error {
-	var PatchoutcomeMap map[string]interface{}
-	err := json.Unmarshal(b, &PatchoutcomeMap)
+func (o *Emailsummarycustomlabel) UnmarshalJSON(b []byte) error {
+	var EmailsummarycustomlabelMap map[string]interface{}
+	err := json.Unmarshal(b, &EmailsummarycustomlabelMap)
 	if err != nil {
 		return err
 	}
 	
-	if IsActive, ok := PatchoutcomeMap["isActive"].(bool); ok {
-		o.IsActive = &IsActive
+	if Label, ok := EmailsummarycustomlabelMap["label"].(string); ok {
+		o.Label = &Label
 	}
     
-	if DisplayName, ok := PatchoutcomeMap["displayName"].(string); ok {
-		o.DisplayName = &DisplayName
-	}
-    
-	if Version, ok := PatchoutcomeMap["version"].(float64); ok {
-		VersionInt := int(Version)
-		o.Version = &VersionInt
-	}
-	
-	if Description, ok := PatchoutcomeMap["description"].(string); ok {
+	if Description, ok := EmailsummarycustomlabelMap["description"].(string); ok {
 		o.Description = &Description
 	}
     
-	if IsPositive, ok := PatchoutcomeMap["isPositive"].(bool); ok {
-		o.IsPositive = &IsPositive
-	}
-    
-	if Context, ok := PatchoutcomeMap["context"].(map[string]interface{}); ok {
-		ContextString, _ := json.Marshal(Context)
-		json.Unmarshal(ContextString, &o.Context)
-	}
-	
-	if Journey, ok := PatchoutcomeMap["journey"].(map[string]interface{}); ok {
-		JourneyString, _ := json.Marshal(Journey)
-		json.Unmarshal(JourneyString, &o.Journey)
-	}
-	
-	if AssociatedValueField, ok := PatchoutcomeMap["associatedValueField"].(map[string]interface{}); ok {
-		AssociatedValueFieldString, _ := json.Marshal(AssociatedValueField)
-		json.Unmarshal(AssociatedValueFieldString, &o.AssociatedValueField)
-	}
-	
 
 	return nil
 }
 
 // String returns a JSON representation of the model
-func (o *Patchoutcome) String() string {
+func (o *Emailsummarycustomlabel) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

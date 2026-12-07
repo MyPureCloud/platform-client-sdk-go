@@ -7,19 +7,13 @@ import (
 	"strings"
 )
 
-// Patchassociatedvaluefield
-type Patchassociatedvaluefield struct { 
+// Agentscoringrulepublisheventaction
+type Agentscoringrulepublisheventaction struct { 
 	// SetFieldNames defines the list of fields to use for controlled JSON serialization
-	SetFieldNames map[string]bool `json:"-"`
-	// DataType - The data type of the value field.
-	DataType *string `json:"dataType,omitempty"`
-
-	// Name - The field name for extracting value from event.
-	Name *string `json:"name,omitempty"`
-}
+	SetFieldNames map[string]bool `json:"-"`}
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
-func (o *Patchassociatedvaluefield) SetField(field string, fieldValue interface{}) {
+func (o *Agentscoringrulepublisheventaction) SetField(field string, fieldValue interface{}) {
 	// Get Value object for field
 	target := reflect.ValueOf(o)
 	targetField := reflect.Indirect(target).FieldByName(field)
@@ -40,7 +34,7 @@ func (o *Patchassociatedvaluefield) SetField(field string, fieldValue interface{
 	o.SetFieldNames[field] = true
 }
 
-func (o Patchassociatedvaluefield) MarshalJSON() ([]byte, error) {
+func (o Agentscoringrulepublisheventaction) MarshalJSON() ([]byte, error) {
 	// Special processing to dynamically construct object using only field names that have been set using SetField. This generates payloads suitable for use with PATCH API endpoints.
 	if len(o.SetFieldNames) > 0 {
 		// Get reflection Value
@@ -78,42 +72,26 @@ func (o Patchassociatedvaluefield) MarshalJSON() ([]byte, error) {
 
 	// Redundant initialization to avoid unused import errors for models with no Time values
 	_  = timeutil.Timedelta{}
-	type Alias Patchassociatedvaluefield
+	type Alias Agentscoringrulepublisheventaction
 	
-	return json.Marshal(&struct { 
-		DataType *string `json:"dataType,omitempty"`
-		
-		Name *string `json:"name,omitempty"`
-		Alias
-	}{ 
-		DataType: o.DataType,
-		
-		Name: o.Name,
-		Alias:    (Alias)(o),
+	return json.Marshal(&struct { Alias
+	}{ Alias:    (Alias)(o),
 	})
 }
 
-func (o *Patchassociatedvaluefield) UnmarshalJSON(b []byte) error {
-	var PatchassociatedvaluefieldMap map[string]interface{}
-	err := json.Unmarshal(b, &PatchassociatedvaluefieldMap)
+func (o *Agentscoringrulepublisheventaction) UnmarshalJSON(b []byte) error {
+	var AgentscoringrulepublisheventactionMap map[string]interface{}
+	err := json.Unmarshal(b, &AgentscoringrulepublisheventactionMap)
 	if err != nil {
 		return err
 	}
 	
-	if DataType, ok := PatchassociatedvaluefieldMap["dataType"].(string); ok {
-		o.DataType = &DataType
-	}
-    
-	if Name, ok := PatchassociatedvaluefieldMap["name"].(string); ok {
-		o.Name = &Name
-	}
-    
 
 	return nil
 }
 
 // String returns a JSON representation of the model
-func (o *Patchassociatedvaluefield) String() string {
+func (o *Agentscoringrulepublisheventaction) String() string {
 	j, _ := json.Marshal(o)
 	str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
 

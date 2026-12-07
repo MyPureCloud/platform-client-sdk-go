@@ -16,6 +16,9 @@ type Notificationssettings struct {
 
 	// NotificationContentType - The notification content type settings for messenger
 	NotificationContentType *string `json:"notificationContentType,omitempty"`
+
+	// Icon - The icon for the browser notification
+	Icon *Icon `json:"icon,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -84,11 +87,15 @@ func (o Notificationssettings) MarshalJSON() ([]byte, error) {
 		Enabled *bool `json:"enabled,omitempty"`
 		
 		NotificationContentType *string `json:"notificationContentType,omitempty"`
+		
+		Icon *Icon `json:"icon,omitempty"`
 		Alias
 	}{ 
 		Enabled: o.Enabled,
 		
 		NotificationContentType: o.NotificationContentType,
+		
+		Icon: o.Icon,
 		Alias:    (Alias)(o),
 	})
 }
@@ -108,6 +115,11 @@ func (o *Notificationssettings) UnmarshalJSON(b []byte) error {
 		o.NotificationContentType = &NotificationContentType
 	}
     
+	if Icon, ok := NotificationssettingsMap["icon"].(map[string]interface{}); ok {
+		IconString, _ := json.Marshal(Icon)
+		json.Unmarshal(IconString, &o.Icon)
+	}
+	
 
 	return nil
 }

@@ -40,6 +40,9 @@ type Evaluationquestionscore struct {
 
 	// MultipleSelectQuestionOptionScores - Only applicable to Multiple Select questions. Scores corresponding to the options of Multiple Select questions.
 	MultipleSelectQuestionOptionScores *[]Evaluationquestionscore `json:"multipleSelectQuestionOptionScores,omitempty"`
+
+	// AutomatedAnswer - Automated answer selected by the system
+	AutomatedAnswer *Automatedanswer `json:"automatedAnswer,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -124,6 +127,8 @@ func (o Evaluationquestionscore) MarshalJSON() ([]byte, error) {
 		AiAnswer *Aianswer `json:"aiAnswer,omitempty"`
 		
 		MultipleSelectQuestionOptionScores *[]Evaluationquestionscore `json:"multipleSelectQuestionOptionScores,omitempty"`
+		
+		AutomatedAnswer *Automatedanswer `json:"automatedAnswer,omitempty"`
 		Alias
 	}{ 
 		QuestionId: o.QuestionId,
@@ -145,6 +150,8 @@ func (o Evaluationquestionscore) MarshalJSON() ([]byte, error) {
 		AiAnswer: o.AiAnswer,
 		
 		MultipleSelectQuestionOptionScores: o.MultipleSelectQuestionOptionScores,
+		
+		AutomatedAnswer: o.AutomatedAnswer,
 		Alias:    (Alias)(o),
 	})
 }
@@ -197,6 +204,11 @@ func (o *Evaluationquestionscore) UnmarshalJSON(b []byte) error {
 	if MultipleSelectQuestionOptionScores, ok := EvaluationquestionscoreMap["multipleSelectQuestionOptionScores"].([]interface{}); ok {
 		MultipleSelectQuestionOptionScoresString, _ := json.Marshal(MultipleSelectQuestionOptionScores)
 		json.Unmarshal(MultipleSelectQuestionOptionScoresString, &o.MultipleSelectQuestionOptionScores)
+	}
+	
+	if AutomatedAnswer, ok := EvaluationquestionscoreMap["automatedAnswer"].(map[string]interface{}); ok {
+		AutomatedAnswerString, _ := json.Marshal(AutomatedAnswer)
+		json.Unmarshal(AutomatedAnswerString, &o.AutomatedAnswer)
 	}
 	
 

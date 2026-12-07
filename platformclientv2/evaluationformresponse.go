@@ -48,6 +48,9 @@ type Evaluationformresponse struct {
 	// AiScoring - AI scoring settings for the evaluation form.
 	AiScoring *Aiscoringsettings `json:"aiScoring,omitempty"`
 
+	// EvaluationFormType - The type of the evaluation form.
+	EvaluationFormType *string `json:"evaluationFormType,omitempty"`
+
 	// Dialect - The language dialect for this evaluation form. Supported dialects: ar, cs, da, de, en-US, es, fi, fr, fr-CA, he, hi, it, ja, ko, nl, no, pl, pt-BR, pt-PT, ru, sv, th, tr, uk, zh-CN, zh-TW
 	Dialect *string `json:"dialect,omitempty"`
 
@@ -150,6 +153,8 @@ func (o Evaluationformresponse) MarshalJSON() ([]byte, error) {
 		
 		AiScoring *Aiscoringsettings `json:"aiScoring,omitempty"`
 		
+		EvaluationFormType *string `json:"evaluationFormType,omitempty"`
+		
 		Dialect *string `json:"dialect,omitempty"`
 		
 		SelfUri *string `json:"selfUri,omitempty"`
@@ -178,6 +183,8 @@ func (o Evaluationformresponse) MarshalJSON() ([]byte, error) {
 		LatestVersionFormName: o.LatestVersionFormName,
 		
 		AiScoring: o.AiScoring,
+		
+		EvaluationFormType: o.EvaluationFormType,
 		
 		Dialect: o.Dialect,
 		
@@ -247,6 +254,10 @@ func (o *Evaluationformresponse) UnmarshalJSON(b []byte) error {
 		json.Unmarshal(AiScoringString, &o.AiScoring)
 	}
 	
+	if EvaluationFormType, ok := EvaluationformresponseMap["evaluationFormType"].(string); ok {
+		o.EvaluationFormType = &EvaluationFormType
+	}
+    
 	if Dialect, ok := EvaluationformresponseMap["dialect"].(string); ok {
 		o.Dialect = &Dialect
 	}
