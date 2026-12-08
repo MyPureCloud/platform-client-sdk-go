@@ -26,6 +26,12 @@ type Scriptentitylisting struct {
 	// TruncatedDivisions
 	TruncatedDivisions *bool `json:"truncatedDivisions,omitempty"`
 
+	// FirstUri
+	FirstUri *string `json:"firstUri,omitempty"`
+
+	// SelfUri
+	SelfUri *string `json:"selfUri,omitempty"`
+
 	// NextUri
 	NextUri *string `json:"nextUri,omitempty"`
 
@@ -34,12 +40,6 @@ type Scriptentitylisting struct {
 
 	// LastUri
 	LastUri *string `json:"lastUri,omitempty"`
-
-	// FirstUri
-	FirstUri *string `json:"firstUri,omitempty"`
-
-	// SelfUri
-	SelfUri *string `json:"selfUri,omitempty"`
 
 	// PageCount
 	PageCount *int `json:"pageCount,omitempty"`
@@ -118,15 +118,15 @@ func (o Scriptentitylisting) MarshalJSON() ([]byte, error) {
 		
 		TruncatedDivisions *bool `json:"truncatedDivisions,omitempty"`
 		
+		FirstUri *string `json:"firstUri,omitempty"`
+		
+		SelfUri *string `json:"selfUri,omitempty"`
+		
 		NextUri *string `json:"nextUri,omitempty"`
 		
 		PreviousUri *string `json:"previousUri,omitempty"`
 		
 		LastUri *string `json:"lastUri,omitempty"`
-		
-		FirstUri *string `json:"firstUri,omitempty"`
-		
-		SelfUri *string `json:"selfUri,omitempty"`
 		
 		PageCount *int `json:"pageCount,omitempty"`
 		Alias
@@ -141,15 +141,15 @@ func (o Scriptentitylisting) MarshalJSON() ([]byte, error) {
 		
 		TruncatedDivisions: o.TruncatedDivisions,
 		
+		FirstUri: o.FirstUri,
+		
+		SelfUri: o.SelfUri,
+		
 		NextUri: o.NextUri,
 		
 		PreviousUri: o.PreviousUri,
 		
 		LastUri: o.LastUri,
-		
-		FirstUri: o.FirstUri,
-		
-		SelfUri: o.SelfUri,
 		
 		PageCount: o.PageCount,
 		Alias:    (Alias)(o),
@@ -187,6 +187,14 @@ func (o *Scriptentitylisting) UnmarshalJSON(b []byte) error {
 		o.TruncatedDivisions = &TruncatedDivisions
 	}
     
+	if FirstUri, ok := ScriptentitylistingMap["firstUri"].(string); ok {
+		o.FirstUri = &FirstUri
+	}
+    
+	if SelfUri, ok := ScriptentitylistingMap["selfUri"].(string); ok {
+		o.SelfUri = &SelfUri
+	}
+    
 	if NextUri, ok := ScriptentitylistingMap["nextUri"].(string); ok {
 		o.NextUri = &NextUri
 	}
@@ -197,14 +205,6 @@ func (o *Scriptentitylisting) UnmarshalJSON(b []byte) error {
     
 	if LastUri, ok := ScriptentitylistingMap["lastUri"].(string); ok {
 		o.LastUri = &LastUri
-	}
-    
-	if FirstUri, ok := ScriptentitylistingMap["firstUri"].(string); ok {
-		o.FirstUri = &FirstUri
-	}
-    
-	if SelfUri, ok := ScriptentitylistingMap["selfUri"].(string); ok {
-		o.SelfUri = &SelfUri
 	}
     
 	if PageCount, ok := ScriptentitylistingMap["pageCount"].(float64); ok {

@@ -26,6 +26,12 @@ type Responseentitylist struct {
 	// PageCount - Total number of pages
 	PageCount *int `json:"pageCount,omitempty"`
 
+	// FirstUri
+	FirstUri *string `json:"firstUri,omitempty"`
+
+	// SelfUri
+	SelfUri *string `json:"selfUri,omitempty"`
+
 	// NextUri
 	NextUri *string `json:"nextUri,omitempty"`
 
@@ -34,12 +40,6 @@ type Responseentitylist struct {
 
 	// LastUri
 	LastUri *string `json:"lastUri,omitempty"`
-
-	// FirstUri
-	FirstUri *string `json:"firstUri,omitempty"`
-
-	// SelfUri
-	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -115,15 +115,15 @@ func (o Responseentitylist) MarshalJSON() ([]byte, error) {
 		
 		PageCount *int `json:"pageCount,omitempty"`
 		
+		FirstUri *string `json:"firstUri,omitempty"`
+		
+		SelfUri *string `json:"selfUri,omitempty"`
+		
 		NextUri *string `json:"nextUri,omitempty"`
 		
 		PreviousUri *string `json:"previousUri,omitempty"`
 		
 		LastUri *string `json:"lastUri,omitempty"`
-		
-		FirstUri *string `json:"firstUri,omitempty"`
-		
-		SelfUri *string `json:"selfUri,omitempty"`
 		Alias
 	}{ 
 		Entities: o.Entities,
@@ -136,15 +136,15 @@ func (o Responseentitylist) MarshalJSON() ([]byte, error) {
 		
 		PageCount: o.PageCount,
 		
+		FirstUri: o.FirstUri,
+		
+		SelfUri: o.SelfUri,
+		
 		NextUri: o.NextUri,
 		
 		PreviousUri: o.PreviousUri,
 		
 		LastUri: o.LastUri,
-		
-		FirstUri: o.FirstUri,
-		
-		SelfUri: o.SelfUri,
 		Alias:    (Alias)(o),
 	})
 }
@@ -181,6 +181,14 @@ func (o *Responseentitylist) UnmarshalJSON(b []byte) error {
 		o.PageCount = &PageCountInt
 	}
 	
+	if FirstUri, ok := ResponseentitylistMap["firstUri"].(string); ok {
+		o.FirstUri = &FirstUri
+	}
+    
+	if SelfUri, ok := ResponseentitylistMap["selfUri"].(string); ok {
+		o.SelfUri = &SelfUri
+	}
+    
 	if NextUri, ok := ResponseentitylistMap["nextUri"].(string); ok {
 		o.NextUri = &NextUri
 	}
@@ -191,14 +199,6 @@ func (o *Responseentitylist) UnmarshalJSON(b []byte) error {
     
 	if LastUri, ok := ResponseentitylistMap["lastUri"].(string); ok {
 		o.LastUri = &LastUri
-	}
-    
-	if FirstUri, ok := ResponseentitylistMap["firstUri"].(string); ok {
-		o.FirstUri = &FirstUri
-	}
-    
-	if SelfUri, ok := ResponseentitylistMap["selfUri"].(string); ok {
-		o.SelfUri = &SelfUri
 	}
     
 

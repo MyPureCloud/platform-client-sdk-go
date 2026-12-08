@@ -16,6 +16,9 @@ type Selectedcolumns struct {
 
 	// ColumnName - Indicates enum name of the column from the export view
 	ColumnName *string `json:"columnName,omitempty"`
+
+	// ColumnWidth - Optional width of the column in pixels, used by saved table configurations and ignored for exports
+	ColumnWidth *int `json:"columnWidth,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -84,11 +87,15 @@ func (o Selectedcolumns) MarshalJSON() ([]byte, error) {
 		ColumnOrder *int `json:"columnOrder,omitempty"`
 		
 		ColumnName *string `json:"columnName,omitempty"`
+		
+		ColumnWidth *int `json:"columnWidth,omitempty"`
 		Alias
 	}{ 
 		ColumnOrder: o.ColumnOrder,
 		
 		ColumnName: o.ColumnName,
+		
+		ColumnWidth: o.ColumnWidth,
 		Alias:    (Alias)(o),
 	})
 }
@@ -109,6 +116,11 @@ func (o *Selectedcolumns) UnmarshalJSON(b []byte) error {
 		o.ColumnName = &ColumnName
 	}
     
+	if ColumnWidth, ok := SelectedcolumnsMap["columnWidth"].(float64); ok {
+		ColumnWidthInt := int(ColumnWidth)
+		o.ColumnWidth = &ColumnWidthInt
+	}
+	
 
 	return nil
 }

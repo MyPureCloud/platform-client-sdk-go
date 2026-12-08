@@ -23,6 +23,9 @@ type Agentqueryadherenceadjustmentsrequest struct {
 
 	// Statuses - A filter for which adherence adjustment statuses to include. Leave empty or omit entirely for all statuses
 	Statuses *[]string `json:"statuses,omitempty"`
+
+	// SubmitterIds - A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters
+	SubmitterIds *[]string `json:"submitterIds,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -111,6 +114,8 @@ func (o Agentqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
 		ReasonCodeIds *[]string `json:"reasonCodeIds,omitempty"`
 		
 		Statuses *[]string `json:"statuses,omitempty"`
+		
+		SubmitterIds *[]string `json:"submitterIds,omitempty"`
 		Alias
 	}{ 
 		StartDate: StartDate,
@@ -120,6 +125,8 @@ func (o Agentqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
 		ReasonCodeIds: o.ReasonCodeIds,
 		
 		Statuses: o.Statuses,
+		
+		SubmitterIds: o.SubmitterIds,
 		Alias:    (Alias)(o),
 	})
 }
@@ -149,6 +156,11 @@ func (o *Agentqueryadherenceadjustmentsrequest) UnmarshalJSON(b []byte) error {
 	if Statuses, ok := AgentqueryadherenceadjustmentsrequestMap["statuses"].([]interface{}); ok {
 		StatusesString, _ := json.Marshal(Statuses)
 		json.Unmarshal(StatusesString, &o.Statuses)
+	}
+	
+	if SubmitterIds, ok := AgentqueryadherenceadjustmentsrequestMap["submitterIds"].([]interface{}); ok {
+		SubmitterIdsString, _ := json.Marshal(SubmitterIds)
+		json.Unmarshal(SubmitterIdsString, &o.SubmitterIds)
 	}
 	
 

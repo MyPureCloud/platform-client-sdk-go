@@ -15,7 +15,7 @@ type Relationshipsexport struct {
 	// Id - The globally unique identifier for the object.
 	Id *string `json:"id,omitempty"`
 
-	// DivisionIds - Division IDs of entities
+	// DivisionIds - Division IDs of entities. If omitted or empty on create, the caller's divisions are used. In responses, an empty list means all divisions. * means the Unassigned division
 	DivisionIds *[]string `json:"divisionIds,omitempty"`
 
 	// CreatedBy - The user that created this request

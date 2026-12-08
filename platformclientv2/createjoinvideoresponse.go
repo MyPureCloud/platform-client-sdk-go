@@ -1,5 +1,6 @@
 package platformclientv2
 import (
+	"time"
 	"github.com/leekchan/timeutil"
 	"reflect"
 	"encoding/json"
@@ -17,8 +18,14 @@ type Createjoinvideoresponse struct {
 	// ConversationId - The conversation id for the conversation created or modified by the command.
 	ConversationId *string `json:"conversationId,omitempty"`
 
-	// JoinCode - The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until the voice-to-video offer expires (default 5 minutes) or until used by a guest. One-time use.
+	// JoinCode - The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until dateJoinCodeExpires or until a guest uses it. One-time use.
 	JoinCode *string `json:"joinCode,omitempty"`
+
+	// DateJoinCodeExpires - When the join code expires. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z. Present only when joinCode is present.
+	DateJoinCodeExpires *time.Time `json:"dateJoinCodeExpires,omitempty"`
+
+	// JoinCodeExpiresInMs - Milliseconds until the join code expires, measured when the response was sent. Unlike dateJoinCodeExpires, it doesn't depend on the client's clock. Present only when joinCode is present.
+	JoinCodeExpiresInMs *int `json:"joinCodeExpiresInMs,omitempty"`
 }
 
 // SetField uses reflection to set a field on the model if the model has a property SetFieldNames, and triggers custom JSON serialization logic to only serialize properties that have been set using this function.
@@ -50,7 +57,7 @@ func (o Createjoinvideoresponse) MarshalJSON() ([]byte, error) {
 		val := reflect.ValueOf(o)
 
 		// Known field names that require type overrides
-		dateTimeFields := []string{  }
+		dateTimeFields := []string{ "DateJoinCodeExpires", }
 		localDateTimeFields := []string{  }
 		dateFields := []string{  }
 
@@ -83,12 +90,24 @@ func (o Createjoinvideoresponse) MarshalJSON() ([]byte, error) {
 	_  = timeutil.Timedelta{}
 	type Alias Createjoinvideoresponse
 	
+	DateJoinCodeExpires := new(string)
+	if o.DateJoinCodeExpires != nil {
+		
+		*DateJoinCodeExpires = timeutil.Strftime(o.DateJoinCodeExpires, "%Y-%m-%dT%H:%M:%S.%fZ")
+	} else {
+		DateJoinCodeExpires = nil
+	}
+	
 	return json.Marshal(&struct { 
 		CommunicationId *string `json:"communicationId,omitempty"`
 		
 		ConversationId *string `json:"conversationId,omitempty"`
 		
 		JoinCode *string `json:"joinCode,omitempty"`
+		
+		DateJoinCodeExpires *string `json:"dateJoinCodeExpires,omitempty"`
+		
+		JoinCodeExpiresInMs *int `json:"joinCodeExpiresInMs,omitempty"`
 		Alias
 	}{ 
 		CommunicationId: o.CommunicationId,
@@ -96,6 +115,10 @@ func (o Createjoinvideoresponse) MarshalJSON() ([]byte, error) {
 		ConversationId: o.ConversationId,
 		
 		JoinCode: o.JoinCode,
+		
+		DateJoinCodeExpires: DateJoinCodeExpires,
+		
+		JoinCodeExpiresInMs: o.JoinCodeExpiresInMs,
 		Alias:    (Alias)(o),
 	})
 }
@@ -119,6 +142,16 @@ func (o *Createjoinvideoresponse) UnmarshalJSON(b []byte) error {
 		o.JoinCode = &JoinCode
 	}
     
+	if dateJoinCodeExpiresString, ok := CreatejoinvideoresponseMap["dateJoinCodeExpires"].(string); ok {
+		DateJoinCodeExpires, _ := time.Parse("2006-01-02T15:04:05.999999Z", dateJoinCodeExpiresString)
+		o.DateJoinCodeExpires = &DateJoinCodeExpires
+	}
+	
+	if JoinCodeExpiresInMs, ok := CreatejoinvideoresponseMap["joinCodeExpiresInMs"].(float64); ok {
+		JoinCodeExpiresInMsInt := int(JoinCodeExpiresInMs)
+		o.JoinCodeExpiresInMs = &JoinCodeExpiresInMsInt
+	}
+	
 
 	return nil
 }

@@ -29,6 +29,12 @@ type Queueanomalyquerylisting struct {
 	// TimeZone - The time zone identifier for the organization, in IANA format
 	TimeZone *string `json:"timeZone,omitempty"`
 
+	// FirstUri
+	FirstUri *string `json:"firstUri,omitempty"`
+
+	// SelfUri
+	SelfUri *string `json:"selfUri,omitempty"`
+
 	// NextUri
 	NextUri *string `json:"nextUri,omitempty"`
 
@@ -37,12 +43,6 @@ type Queueanomalyquerylisting struct {
 
 	// LastUri
 	LastUri *string `json:"lastUri,omitempty"`
-
-	// FirstUri
-	FirstUri *string `json:"firstUri,omitempty"`
-
-	// SelfUri
-	SelfUri *string `json:"selfUri,omitempty"`
 
 	// PageCount
 	PageCount *int `json:"pageCount,omitempty"`
@@ -123,15 +123,15 @@ func (o Queueanomalyquerylisting) MarshalJSON() ([]byte, error) {
 		
 		TimeZone *string `json:"timeZone,omitempty"`
 		
+		FirstUri *string `json:"firstUri,omitempty"`
+		
+		SelfUri *string `json:"selfUri,omitempty"`
+		
 		NextUri *string `json:"nextUri,omitempty"`
 		
 		PreviousUri *string `json:"previousUri,omitempty"`
 		
 		LastUri *string `json:"lastUri,omitempty"`
-		
-		FirstUri *string `json:"firstUri,omitempty"`
-		
-		SelfUri *string `json:"selfUri,omitempty"`
 		
 		PageCount *int `json:"pageCount,omitempty"`
 		Alias
@@ -148,15 +148,15 @@ func (o Queueanomalyquerylisting) MarshalJSON() ([]byte, error) {
 		
 		TimeZone: o.TimeZone,
 		
+		FirstUri: o.FirstUri,
+		
+		SelfUri: o.SelfUri,
+		
 		NextUri: o.NextUri,
 		
 		PreviousUri: o.PreviousUri,
 		
 		LastUri: o.LastUri,
-		
-		FirstUri: o.FirstUri,
-		
-		SelfUri: o.SelfUri,
 		
 		PageCount: o.PageCount,
 		Alias:    (Alias)(o),
@@ -198,6 +198,14 @@ func (o *Queueanomalyquerylisting) UnmarshalJSON(b []byte) error {
 		o.TimeZone = &TimeZone
 	}
     
+	if FirstUri, ok := QueueanomalyquerylistingMap["firstUri"].(string); ok {
+		o.FirstUri = &FirstUri
+	}
+    
+	if SelfUri, ok := QueueanomalyquerylistingMap["selfUri"].(string); ok {
+		o.SelfUri = &SelfUri
+	}
+    
 	if NextUri, ok := QueueanomalyquerylistingMap["nextUri"].(string); ok {
 		o.NextUri = &NextUri
 	}
@@ -208,14 +216,6 @@ func (o *Queueanomalyquerylisting) UnmarshalJSON(b []byte) error {
     
 	if LastUri, ok := QueueanomalyquerylistingMap["lastUri"].(string); ok {
 		o.LastUri = &LastUri
-	}
-    
-	if FirstUri, ok := QueueanomalyquerylistingMap["firstUri"].(string); ok {
-		o.FirstUri = &FirstUri
-	}
-    
-	if SelfUri, ok := QueueanomalyquerylistingMap["selfUri"].(string); ok {
-		o.SelfUri = &SelfUri
 	}
     
 	if PageCount, ok := QueueanomalyquerylistingMap["pageCount"].(float64); ok {

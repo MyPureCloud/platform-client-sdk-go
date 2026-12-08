@@ -20303,7 +20303,7 @@
       }
     ],
     "return": "Contactsexportlisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List contact exports for organization\ndata, response, err := apiInstance.GetExternalcontactsContactsExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsContactsExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List contact exports for organization\ndata, response, err := apiInstance.GetExternalcontactsContactsExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsContactsExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getexternalcontactscontactsschema": {
     "operationId": "getexternalcontactscontactsschema",
@@ -20766,7 +20766,7 @@
       }
     ],
     "return": "Notesexportlisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List note exports for organization\ndata, response, err := apiInstance.GetExternalcontactsNotesExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsNotesExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List note exports for organization\ndata, response, err := apiInstance.GetExternalcontactsNotesExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsNotesExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getexternalcontactsorganization": {
     "operationId": "getexternalcontactsorganization",
@@ -21022,7 +21022,7 @@
       }
     ],
     "return": "Organizationsexportlisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List organization exports for organization\ndata, response, err := apiInstance.GetExternalcontactsOrganizationsExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsOrganizationsExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List organization exports for organization\ndata, response, err := apiInstance.GetExternalcontactsOrganizationsExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsOrganizationsExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getexternalcontactsorganizationsschema": {
     "operationId": "getexternalcontactsorganizationsschema",
@@ -21161,7 +21161,7 @@
       }
     ],
     "return": "Relationshipsexportlisting",
-    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List relationship exports for organization\ndata, response, err := apiInstance.GetExternalcontactsRelationshipsExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsRelationshipsExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewExternalContactsApiWithConfig(config)\n\nvar divisionIds []string // Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\nvar after string // The cursor that points to the end of the set of entities\nvar pageSize int // Number of entities to return\n// List relationship exports for organization\ndata, response, err := apiInstance.GetExternalcontactsRelationshipsExports(divisionIds, after, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling GetExternalcontactsRelationshipsExports: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "getexternalcontactsreversewhitepageslookup": {
     "operationId": "getexternalcontactsreversewhitepageslookup",
@@ -44183,6 +44183,30 @@
     "return": "Libraryentitylisting",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewResponseManagementApiWithConfig(config)\n\nvar body platformclientv2.Librarybatchrequest // LibraryIDs (max allowed 50)\n// Get response libraries.\ndata, response, err := apiInstance.PostResponsemanagementLibrariesBulk(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostResponsemanagementLibrariesBulk: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "postresponsemanagementlibrariesdivisionviewsquery": {
+    "operationId": "postresponsemanagementlibrariesdivisionviewsquery",
+    "functionName": "PostResponsemanagementLibrariesDivisionviewsQuery",
+    "signature": "PostResponsemanagementLibrariesDivisionviewsQuery(body, pageNumber, pageSize)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Querycriteriaquery",
+        "required": "true"
+      },
+      {
+        "name": "pageNumber",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "int",
+        "required": "false"
+      }
+    ],
+    "return": "Librarydivisionviewentitylisting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewResponseManagementApiWithConfig(config)\n\nvar body platformclientv2.Querycriteriaquery // Query libraries.\nvar pageNumber int // Page number\nvar pageSize int // Page size\n// Query libraries using criteria.\ndata, response, err := apiInstance.PostResponsemanagementLibrariesDivisionviewsQuery(body, pageNumber, pageSize)\nif err != nil {\n\tfmt.Printf(\"Error calling PostResponsemanagementLibrariesDivisionviewsQuery: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "postresponsemanagementlibrariesquery": {
     "operationId": "postresponsemanagementlibrariesquery",
     "functionName": "PostResponsemanagementLibrariesQuery",
@@ -53569,6 +53593,19 @@
     "return": "Team",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTeamsApiWithConfig(config)\n\nvar body platformclientv2.Team // Team\n// Create a team\ndata, response, err := apiInstance.PostTeams(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostTeams: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
+  "deletetelephonycalleridgroup": {
+    "operationId": "deletetelephonycalleridgroup",
+    "functionName": "DeleteTelephonyCalleridgroup",
+    "signature": "DeleteTelephonyCalleridgroup(callerIdGroupId)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar callerIdGroupId string // caller id group id\n// Deletes a caller id group.\nresponse, err := apiInstance.DeleteTelephonyCalleridgroup(callerIdGroupId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteTelephonyCalleridgroup: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
   "deletetelephonyorganizationlinktargetorganizationid": {
     "operationId": "deletetelephonyorganizationlinktargetorganizationid",
     "functionName": "DeleteTelephonyOrganizationLinkTargetOrganizationId",
@@ -53602,6 +53639,63 @@
     "signature": "GetTelephonyAgentsGreetingsMe()",
     "return": "Selfagentgreeting",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\n// Get the agent's own greetings.\ndata, response, err := apiInstance.GetTelephonyAgentsGreetingsMe()\nif err != nil {\n\tfmt.Printf(\"Error calling GetTelephonyAgentsGreetingsMe: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "gettelephonycalleridgroup": {
+    "operationId": "gettelephonycalleridgroup",
+    "functionName": "GetTelephonyCalleridgroup",
+    "signature": "GetTelephonyCalleridgroup(callerIdGroupId)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "return": "Calleridgroup",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar callerIdGroupId string // caller id group id\n// Gets a caller id group.\ndata, response, err := apiInstance.GetTelephonyCalleridgroup(callerIdGroupId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetTelephonyCalleridgroup: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "gettelephonycalleridgroups": {
+    "operationId": "gettelephonycalleridgroups",
+    "functionName": "GetTelephonyCalleridgroups",
+    "signature": "GetTelephonyCalleridgroups(pageSize, pageNumber, divisionId)",
+    "parameters": [
+      {
+        "name": "pageSize",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "pageNumber",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "divisionId",
+        "type": "[]string",
+        "required": "false"
+      }
+    ],
+    "return": "Calleridgroupentitylisting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar pageSize int // Page size\nvar pageNumber int // Page number\nvar divisionId []string // List of divisionIds on which to filter.\n// Lists caller id groups.\ndata, response, err := apiInstance.GetTelephonyCalleridgroups(pageSize, pageNumber, divisionId)\nif err != nil {\n\tfmt.Printf(\"Error calling GetTelephonyCalleridgroups: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "gettelephonycalleridgroupseffectiveme": {
+    "operationId": "gettelephonycalleridgroupseffectiveme",
+    "functionName": "GetTelephonyCalleridgroupsEffectiveMe",
+    "signature": "GetTelephonyCalleridgroupsEffectiveMe(pageSize, pageNumber)",
+    "parameters": [
+      {
+        "name": "pageSize",
+        "type": "int",
+        "required": "false"
+      },
+      {
+        "name": "pageNumber",
+        "type": "int",
+        "required": "false"
+      }
+    ],
+    "return": "Ownedcalleridpagedentitylisting",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar pageSize int // Page size\nvar pageNumber int // Page number\n// Gets current user's effective list of caller ids.\ndata, response, err := apiInstance.GetTelephonyCalleridgroupsEffectiveMe(pageSize, pageNumber)\nif err != nil {\n\tfmt.Printf(\"Error calling GetTelephonyCalleridgroupsEffectiveMe: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "gettelephonycallsmetrics": {
     "operationId": "gettelephonycallsmetrics",
@@ -53841,6 +53935,39 @@
     ],
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar requestingOrganizationId string // requestingOrganizationId\nvar body platformclientv2.Organizationlinkapprovalrequest // Approval request body\n// Approving a requested link\nresponse, err := apiInstance.PatchTelephonyOrganizationLinkApproveRequestingOrganizationId(requestingOrganizationId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PatchTelephonyOrganizationLinkApproveRequestingOrganizationId: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
   },
+  "posttelephonycalleridgroups": {
+    "operationId": "posttelephonycalleridgroups",
+    "functionName": "PostTelephonyCalleridgroups",
+    "signature": "PostTelephonyCalleridgroups(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Calleridgroup",
+        "required": "true"
+      }
+    ],
+    "return": "Calleridgroup",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar body platformclientv2.Calleridgroup // Caller ID Group\n// Creates a caller id group.\ndata, response, err := apiInstance.PostTelephonyCalleridgroups(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostTelephonyCalleridgroups: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "posttelephonycalleridgroupssearch": {
+    "operationId": "posttelephonycalleridgroupssearch",
+    "functionName": "PostTelephonyCalleridgroupsSearch",
+    "signature": "PostTelephonyCalleridgroupsSearch(body, divisionId)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Calleridgroupsearchrequest",
+        "required": "true"
+      },
+      {
+        "name": "divisionId",
+        "type": "[]string",
+        "required": "false"
+      }
+    ],
+    "return": "Calleridgroupssearchresponse",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar body platformclientv2.Calleridgroupsearchrequest // Search request options\nvar divisionId []string // List of divisionIds on which to filter.\n// Searches caller id groups.\ndata, response, err := apiInstance.PostTelephonyCalleridgroupsSearch(body, divisionId)\nif err != nil {\n\tfmt.Printf(\"Error calling PostTelephonyCalleridgroupsSearch: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
   "posttelephonynumbersrouting": {
     "operationId": "posttelephonynumbersrouting",
     "functionName": "PostTelephonyNumbersRouting",
@@ -53954,6 +54081,25 @@
     ],
     "return": "Selfagentgreeting",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar body platformclientv2.Selfagentgreeting // Agent Greeting\n// Updates the agent's own greetings.\ndata, response, err := apiInstance.PutTelephonyAgentsGreetingsMe(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PutTelephonyAgentsGreetingsMe: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "puttelephonycalleridgroup": {
+    "operationId": "puttelephonycalleridgroup",
+    "functionName": "PutTelephonyCalleridgroup",
+    "signature": "PutTelephonyCalleridgroup(callerIdGroupId, body)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Calleridgroup",
+        "required": "true"
+      }
+    ],
+    "return": "Calleridgroup",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewTelephonyApiWithConfig(config)\n\nvar callerIdGroupId string // caller id group id\nvar body platformclientv2.Calleridgroup // Caller ID Group\n// Updates a caller id group.\ndata, response, err := apiInstance.PutTelephonyCalleridgroup(callerIdGroupId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PutTelephonyCalleridgroup: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "puttelephonysettings": {
     "operationId": "puttelephonysettings",
@@ -59583,6 +59729,24 @@
     ],
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewWorkforceManagementApiWithConfig(config)\n\nvar adjustmentId string // The ID of the adherence adjustment to delete\n// Delete an adherence adjustment for the current user\nresponse, err := apiInstance.DeleteWorkforcemanagementAdherenceAdjustment(adjustmentId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteWorkforcemanagementAdherenceAdjustment: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
   },
+  "deleteworkforcemanagementagentadherenceadjustment": {
+    "operationId": "deleteworkforcemanagementagentadherenceadjustment",
+    "functionName": "DeleteWorkforcemanagementAgentAdherenceAdjustment",
+    "signature": "DeleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId)",
+    "parameters": [
+      {
+        "name": "agentId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "adjustmentId",
+        "type": "string",
+        "required": "true"
+      }
+    ],
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewWorkforceManagementApiWithConfig(config)\n\nvar agentId string // The ID of the agent\nvar adjustmentId string // The ID of the adherence adjustment\n// Delete an adherence adjustment for the requested agent\nresponse, err := apiInstance.DeleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteWorkforcemanagementAgentAdherenceAdjustment: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
   "deleteworkforcemanagementbusinessunit": {
     "operationId": "deleteworkforcemanagementbusinessunit",
     "functionName": "DeleteWorkforcemanagementBusinessunit",
@@ -59613,6 +59777,24 @@
       }
     ],
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewWorkforceManagementApiWithConfig(config)\n\nvar businessUnitId string // The ID of the business unit, or 'mine' for the business unit of the logged-in user.\nvar activityCodeId string // The ID of the activity code to delete\n// Deletes an activity code\nresponse, err := apiInstance.DeleteWorkforcemanagementBusinessunitActivitycode(businessUnitId, activityCodeId)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteWorkforcemanagementBusinessunitActivitycode: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
+  },
+  "deleteworkforcemanagementbusinessunitadherenceadjustmentsbulk": {
+    "operationId": "deleteworkforcemanagementbusinessunitadherenceadjustmentsbulk",
+    "functionName": "DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk",
+    "signature": "DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds)",
+    "parameters": [
+      {
+        "name": "businessUnitId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "adjustmentIds",
+        "type": "[]string",
+        "required": "true"
+      }
+    ],
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewWorkforceManagementApiWithConfig(config)\n\nvar businessUnitId string // The ID of the business unit\nvar adjustmentIds []string // The IDs of the adherence adjustments to delete\n// Delete adherence adjustments in bulk for a business unit\nresponse, err := apiInstance.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds)\nif err != nil {\n\tfmt.Printf(\"Error calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID)\n}"
   },
   "deleteworkforcemanagementbusinessunitadherenceadjustmentsreasoncode": {
     "operationId": "deleteworkforcemanagementbusinessunitadherenceadjustmentsreasoncode",
@@ -64390,6 +64572,25 @@
     ],
     "return": "Wfmhistoricaladherencebulkresponse",
     "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewWorkforceManagementApiWithConfig(config)\n\nvar body platformclientv2.Wfmhistoricaladherencebulkquery // body\n// Request a historical adherence report in bulk\ndata, response, err := apiInstance.PostWorkforcemanagementAdherenceHistoricalBulk(body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostWorkforcemanagementAdherenceHistoricalBulk: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
+  },
+  "postworkforcemanagementagentadherenceadjustments": {
+    "operationId": "postworkforcemanagementagentadherenceadjustments",
+    "functionName": "PostWorkforcemanagementAgentAdherenceAdjustments",
+    "signature": "PostWorkforcemanagementAgentAdherenceAdjustments(agentId, body)",
+    "parameters": [
+      {
+        "name": "agentId",
+        "type": "string",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Addadherenceadjustmentadminrequest",
+        "required": "true"
+      }
+    ],
+    "return": "Adherenceadjustment",
+    "example": "config := platformclientv2.GetDefaultConfiguration()\nconfig.BasePath = \"\"    // expected format: https://api.mypurecloud.com\nconfig.AccessToken = \"your_access_token\" // or use AuthorizeClientCredentials(...), AuthorizeCodeGrant(...) or AuthorizePKCEGrant(...)\n\napiInstance := platformclientv2.NewWorkforceManagementApiWithConfig(config)\n\nvar agentId string // The ID of the agent\nvar body platformclientv2.Addadherenceadjustmentadminrequest // body\n// Submit an adherence adjustment on behalf of the requested agent\ndata, response, err := apiInstance.PostWorkforcemanagementAgentAdherenceAdjustments(agentId, body)\nif err != nil {\n\tfmt.Printf(\"Error calling PostWorkforcemanagementAgentAdherenceAdjustments: %v\\n\", err)\n} else {\n\tfmt.Printf(\"Response:\\n  Success: %v\\n  Status code: %v\\n  Correlation ID: %v\\n  Body: %v\\n\", response.IsSuccess, response.StatusCode, response.CorrelationID, data.String())\n}"
   },
   "postworkforcemanagementagentadherenceadjustmentsquery": {
     "operationId": "postworkforcemanagementagentadherenceadjustmentsquery",

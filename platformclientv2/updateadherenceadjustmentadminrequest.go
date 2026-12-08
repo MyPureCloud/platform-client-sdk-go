@@ -27,6 +27,9 @@ type Updateadherenceadjustmentadminrequest struct {
 	// ReviewerNotes - Notes provided by the reviewer for this adherence adjustment
 	ReviewerNotes *string `json:"reviewerNotes,omitempty"`
 
+	// SubmitterNotes - Notes provided by the submitter for this adherence adjustment
+	SubmitterNotes *string `json:"submitterNotes,omitempty"`
+
 	// Status - The new status for the adherence adjustment
 	Status *string `json:"status,omitempty"`
 }
@@ -112,6 +115,8 @@ func (o Updateadherenceadjustmentadminrequest) MarshalJSON() ([]byte, error) {
 		
 		ReviewerNotes *string `json:"reviewerNotes,omitempty"`
 		
+		SubmitterNotes *string `json:"submitterNotes,omitempty"`
+		
 		Status *string `json:"status,omitempty"`
 		Alias
 	}{ 
@@ -124,6 +129,8 @@ func (o Updateadherenceadjustmentadminrequest) MarshalJSON() ([]byte, error) {
 		Metadata: o.Metadata,
 		
 		ReviewerNotes: o.ReviewerNotes,
+		
+		SubmitterNotes: o.SubmitterNotes,
 		
 		Status: o.Status,
 		Alias:    (Alias)(o),
@@ -158,6 +165,10 @@ func (o *Updateadherenceadjustmentadminrequest) UnmarshalJSON(b []byte) error {
 	
 	if ReviewerNotes, ok := UpdateadherenceadjustmentadminrequestMap["reviewerNotes"].(string); ok {
 		o.ReviewerNotes = &ReviewerNotes
+	}
+    
+	if SubmitterNotes, ok := UpdateadherenceadjustmentadminrequestMap["submitterNotes"].(string); ok {
+		o.SubmitterNotes = &SubmitterNotes
 	}
     
 	if Status, ok := UpdateadherenceadjustmentadminrequestMap["status"].(string); ok {

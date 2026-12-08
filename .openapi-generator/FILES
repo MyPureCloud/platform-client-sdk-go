@@ -343,6 +343,7 @@ docs/DeleteTaskmanagementWorktypeFlowsOncreateRule-example.txt
 docs/DeleteTaskmanagementWorktypeStatus-example.txt
 docs/DeleteTeam-example.txt
 docs/DeleteTeamMembers-example.txt
+docs/DeleteTelephonyCalleridgroup-example.txt
 docs/DeleteTelephonyOrganizationLinkTargetOrganizationId-example.txt
 docs/DeleteTelephonyProvidersEdge-example.txt
 docs/DeleteTelephonyProvidersEdgeLogicalinterface-example.txt
@@ -385,8 +386,10 @@ docs/DeleteWebdeploymentsDeploymentCobrowseSessionId-example.txt
 docs/DeleteWebdeploymentsTokenRevoke-example.txt
 docs/DeleteWebmessagingDeploymentPushdevice-example.txt
 docs/DeleteWorkforcemanagementAdherenceAdjustment-example.txt
+docs/DeleteWorkforcemanagementAgentAdherenceAdjustment-example.txt
 docs/DeleteWorkforcemanagementBusinessunit-example.txt
 docs/DeleteWorkforcemanagementBusinessunitActivitycode-example.txt
+docs/DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk-example.txt
 docs/DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode-example.txt
 docs/DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk-example.txt
 docs/DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory-example.txt
@@ -1710,6 +1713,9 @@ docs/GetTeamMembers-example.txt
 docs/GetTeams-example.txt
 docs/GetTelephonyAgentGreetings-example.txt
 docs/GetTelephonyAgentsGreetingsMe-example.txt
+docs/GetTelephonyCalleridgroup-example.txt
+docs/GetTelephonyCalleridgroups-example.txt
+docs/GetTelephonyCalleridgroupsEffectiveMe-example.txt
 docs/GetTelephonyCallsMetrics-example.txt
 docs/GetTelephonyMediaregions-example.txt
 docs/GetTelephonyNumbersRouting-example.txt
@@ -3029,6 +3035,7 @@ docs/PostRecordingsScreensessionsAcknowledge-example.txt
 docs/PostRecordingsScreensessionsMetadata-example.txt
 docs/PostResponsemanagementLibraries-example.txt
 docs/PostResponsemanagementLibrariesBulk-example.txt
+docs/PostResponsemanagementLibrariesDivisionviewsQuery-example.txt
 docs/PostResponsemanagementLibrariesQuery-example.txt
 docs/PostResponsemanagementResponseassetsBulk-example.txt
 docs/PostResponsemanagementResponseassetsSearch-example.txt
@@ -3125,6 +3132,8 @@ docs/PostTeamMembers-example.txt
 docs/PostTeams-example.txt
 docs/PostTeamsSearch-example.txt
 docs/PostTeamsSearch-example.txt
+docs/PostTelephonyCalleridgroups-example.txt
+docs/PostTelephonyCalleridgroupsSearch-example.txt
 docs/PostTelephonyNumbersRouting-example.txt
 docs/PostTelephonyNumbersRoutingAll-example.txt
 docs/PostTelephonyNumbersRoutingReset-example.txt
@@ -3214,6 +3223,7 @@ docs/PostWorkforcemanagementAdherenceAdjustmentsQuery-example.txt
 docs/PostWorkforcemanagementAdherenceExplanations-example.txt
 docs/PostWorkforcemanagementAdherenceExplanationsQuery-example.txt
 docs/PostWorkforcemanagementAdherenceHistoricalBulk-example.txt
+docs/PostWorkforcemanagementAgentAdherenceAdjustments-example.txt
 docs/PostWorkforcemanagementAgentAdherenceAdjustmentsQuery-example.txt
 docs/PostWorkforcemanagementAgentAdherenceExplanations-example.txt
 docs/PostWorkforcemanagementAgentAdherenceExplanationsQuery-example.txt
@@ -3600,6 +3610,7 @@ docs/PutTaskmanagementWorkitemAccessattributes-example.txt
 docs/PutTaskmanagementWorkitemsSchema-example.txt
 docs/PutTelephonyAgentGreetings-example.txt
 docs/PutTelephonyAgentsGreetingsMe-example.txt
+docs/PutTelephonyCalleridgroup-example.txt
 docs/PutTelephonyProvidersEdge-example.txt
 docs/PutTelephonyProvidersEdgeLogicalinterface-example.txt
 docs/PutTelephonyProvidersEdgesAlertablepresences-example.txt
@@ -3768,6 +3779,7 @@ platformclientv2/activityplanunscheduledattendee.go
 platformclientv2/activityplanviolationdetails.go
 platformclientv2/acwdetaileventtopicaftercallworkevent.go
 platformclientv2/acwsettings.go
+platformclientv2/addadherenceadjustmentadminrequest.go
 platformclientv2/addadherenceadjustmentagentrequest.go
 platformclientv2/addadherenceexplanationadminrequest.go
 platformclientv2/addadherenceexplanationagentrequest.go
@@ -4624,6 +4636,13 @@ platformclientv2/callbasic.go
 platformclientv2/callcommand.go
 platformclientv2/callconversation.go
 platformclientv2/callconversationentitylisting.go
+platformclientv2/callerid.go
+platformclientv2/calleridgroup.go
+platformclientv2/calleridgroupentitylisting.go
+platformclientv2/calleridgroupsearchcriteria.go
+platformclientv2/calleridgroupsearchrequest.go
+platformclientv2/calleridgroupssearchresponse.go
+platformclientv2/calleridownerdomainentityref.go
 platformclientv2/callforwarding.go
 platformclientv2/callforwardingeventcall.go
 platformclientv2/callforwardingeventcallforwarding.go
@@ -7322,6 +7341,7 @@ platformclientv2/knowledgesearchdocumentresponse.go
 platformclientv2/knowledgesearchpreviewrequest.go
 platformclientv2/knowledgesearchpreviewresponse.go
 platformclientv2/knowledgesearchresult.go
+platformclientv2/knowledgesearchsetting.go
 platformclientv2/knowledgesetting.go
 platformclientv2/knowledgesettingdynamicfilter.go
 platformclientv2/knowledgesettinglisting.go
@@ -7894,6 +7914,8 @@ platformclientv2/opportunityenrollmentcounts.go
 platformclientv2/opportunityreference.go
 platformclientv2/opportunityresult.go
 platformclientv2/opportunityresultwithagentids.go
+platformclientv2/opportunityschedulechangeconstraintevaluation.go
+platformclientv2/opportunityshiftactivityruleevaluation.go
 platformclientv2/optinsettings.go
 platformclientv2/organization.go
 platformclientv2/organizationapi.go
@@ -8045,6 +8067,8 @@ platformclientv2/overallbestpoints.go
 platformclientv2/overallbestpointsitem.go
 platformclientv2/overridedate.go
 platformclientv2/overrideescalationtarget.go
+platformclientv2/ownedcallerid.go
+platformclientv2/ownedcalleridpagedentitylisting.go
 platformclientv2/page.go
 platformclientv2/pagednamespacelisting.go
 platformclientv2/pagedskillcombinationlisting.go

@@ -29,6 +29,12 @@ type Queryopportunityenrollmentresult struct {
 	// SystemMessageCode - The system-generated message code about enrollment processing results or failures
 	SystemMessageCode *string `json:"systemMessageCode,omitempty"`
 
+	// ShiftActivityRuleEvaluation - The evaluation of the shift activity rule for the enrollment. Absent when the evaluation did not run or the business unit mode is off
+	ShiftActivityRuleEvaluation *Opportunityshiftactivityruleevaluation `json:"shiftActivityRuleEvaluation,omitempty"`
+
+	// ScheduleChangeConstraintEvaluation - The evaluation of the schedule change constraint for the enrollment. Absent when the evaluation did not run or the business unit mode is off
+	ScheduleChangeConstraintEvaluation *Opportunityschedulechangeconstraintevaluation `json:"scheduleChangeConstraintEvaluation,omitempty"`
+
 	// ReviewNote - Supervisor's note explaining the agent's enrollment status change
 	ReviewNote *string `json:"reviewNote,omitempty"`
 
@@ -114,6 +120,10 @@ func (o Queryopportunityenrollmentresult) MarshalJSON() ([]byte, error) {
 		
 		SystemMessageCode *string `json:"systemMessageCode,omitempty"`
 		
+		ShiftActivityRuleEvaluation *Opportunityshiftactivityruleevaluation `json:"shiftActivityRuleEvaluation,omitempty"`
+		
+		ScheduleChangeConstraintEvaluation *Opportunityschedulechangeconstraintevaluation `json:"scheduleChangeConstraintEvaluation,omitempty"`
+		
 		ReviewNote *string `json:"reviewNote,omitempty"`
 		
 		DenialCode *string `json:"denialCode,omitempty"`
@@ -132,6 +142,10 @@ func (o Queryopportunityenrollmentresult) MarshalJSON() ([]byte, error) {
 		Schedule: o.Schedule,
 		
 		SystemMessageCode: o.SystemMessageCode,
+		
+		ShiftActivityRuleEvaluation: o.ShiftActivityRuleEvaluation,
+		
+		ScheduleChangeConstraintEvaluation: o.ScheduleChangeConstraintEvaluation,
 		
 		ReviewNote: o.ReviewNote,
 		
@@ -175,6 +189,16 @@ func (o *Queryopportunityenrollmentresult) UnmarshalJSON(b []byte) error {
 		o.SystemMessageCode = &SystemMessageCode
 	}
     
+	if ShiftActivityRuleEvaluation, ok := QueryopportunityenrollmentresultMap["shiftActivityRuleEvaluation"].(map[string]interface{}); ok {
+		ShiftActivityRuleEvaluationString, _ := json.Marshal(ShiftActivityRuleEvaluation)
+		json.Unmarshal(ShiftActivityRuleEvaluationString, &o.ShiftActivityRuleEvaluation)
+	}
+	
+	if ScheduleChangeConstraintEvaluation, ok := QueryopportunityenrollmentresultMap["scheduleChangeConstraintEvaluation"].(map[string]interface{}); ok {
+		ScheduleChangeConstraintEvaluationString, _ := json.Marshal(ScheduleChangeConstraintEvaluation)
+		json.Unmarshal(ScheduleChangeConstraintEvaluationString, &o.ScheduleChangeConstraintEvaluation)
+	}
+	
 	if ReviewNote, ok := QueryopportunityenrollmentresultMap["reviewNote"].(string); ok {
 		o.ReviewNote = &ReviewNote
 	}

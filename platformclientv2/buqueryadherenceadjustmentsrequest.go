@@ -24,6 +24,9 @@ type Buqueryadherenceadjustmentsrequest struct {
 	// Statuses - A filter for which adherence adjustment statuses to include. Leave empty or omit entirely for all statuses
 	Statuses *[]string `json:"statuses,omitempty"`
 
+	// SubmitterIds - A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters
+	SubmitterIds *[]string `json:"submitterIds,omitempty"`
+
 	// UserIds - A filter for which users within the business unit to query. Leave empty or omit entirely for all users
 	UserIds *[]string `json:"userIds,omitempty"`
 
@@ -118,6 +121,8 @@ func (o Buqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
 		
 		Statuses *[]string `json:"statuses,omitempty"`
 		
+		SubmitterIds *[]string `json:"submitterIds,omitempty"`
+		
 		UserIds *[]string `json:"userIds,omitempty"`
 		
 		ManagementUnitIds *[]string `json:"managementUnitIds,omitempty"`
@@ -130,6 +135,8 @@ func (o Buqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
 		ReasonCodeIds: o.ReasonCodeIds,
 		
 		Statuses: o.Statuses,
+		
+		SubmitterIds: o.SubmitterIds,
 		
 		UserIds: o.UserIds,
 		
@@ -163,6 +170,11 @@ func (o *Buqueryadherenceadjustmentsrequest) UnmarshalJSON(b []byte) error {
 	if Statuses, ok := BuqueryadherenceadjustmentsrequestMap["statuses"].([]interface{}); ok {
 		StatusesString, _ := json.Marshal(Statuses)
 		json.Unmarshal(StatusesString, &o.Statuses)
+	}
+	
+	if SubmitterIds, ok := BuqueryadherenceadjustmentsrequestMap["submitterIds"].([]interface{}); ok {
+		SubmitterIdsString, _ := json.Marshal(SubmitterIds)
+		json.Unmarshal(SubmitterIdsString, &o.SubmitterIds)
 	}
 	
 	if UserIds, ok := BuqueryadherenceadjustmentsrequestMap["userIds"].([]interface{}); ok {
